@@ -1,0 +1,124 @@
+{
+ "title": "Watch That ESP Header Voltage #shorts",
+ "description": "Keep your board safe by watching the voltage levels.\nLearn how to avoid damaging your hardware.",
+ "hashtags": [
+  "Arduino",
+  "Electronics",
+  "Microcontroller",
+  "Hardware",
+  "Maker"
+ ],
+ "beats": [
+  {
+   "say": "Keep the 3.3 volt pins away from 5 volt pins.",
+   "show": "Keep the 3.3 V pins away from 5 V pins.",
+   "head": "<em>Voltage</em> Trap",
+   "cards": [
+    {
+     "k": "ESP32-S3",
+     "v": "3.3 V",
+     "tone": "ok"
+    },
+    {
+     "k": "RA4M1 side",
+     "v": "5 V",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "The ESP header goes straight to the ESP32-S3.",
+   "show": "The ESP header goes straight to the ESP32-S3.",
+   "head": "<em>Direct</em> Wiring",
+   "cam": {
+    "part": "wifi"
+   },
+   "end": false
+  },
+  {
+   "say": "This chip runs at 3.3 volts.",
+   "show": "This chip runs at 3.3 V.",
+   "head": "<em>Chip</em> Power",
+   "cards": [
+    {
+     "k": "Logic level",
+     "v": "3.3 V",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "regulator"
+   },
+   "end": false
+  },
+  {
+   "say": "The RA4M1 side uses 5 volts.",
+   "show": "The RA4M1 side uses 5 V.",
+   "head": "<em>Header</em> Side",
+   "cards": [
+    {
+     "k": "Headers",
+     "v": "5 V",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "pin": "ESP_IO42"
+   },
+   "end": false
+  },
+  {
+   "say": "Arduino warns these pins must never touch any RA4M1 pin.",
+   "show": "Arduino warns these pins must never touch any RA4M1 pin.",
+   "head": "<em>Safety</em> Warning",
+   "cam": {
+    "part": "esp_header"
+   },
+   "end": false
+  },
+  {
+   "say": "IO42 is a debug pin you must watch.",
+   "show": "IO42 is a debug pin you must watch.",
+   "head": "<em>Pin</em> IO42",
+   "cards": [
+    {
+     "k": "Debug pin",
+     "v": "IO42",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "pin": "ESP_IO42"
+   },
+   "end": false
+  },
+  {
+   "say": "Has ESP IO42 ever bitten you? Tell me below, then follow for one every day.",
+   "show": "Has ESP IO42 ever bitten you? Tell me below, then follow for one every day.",
+   "head": "<em>Join</em> In",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "pin trap",
+ "part": "arduino-uno-r4-wifi",
+ "topic": "chip:ra4m1:esp",
+ "source": "UNO R4 WiFi datasheet ABX00087 · Arduino ABX00087 Section 6.1 ESP Header",
+ "facts": [
+  {
+   "text": "3.3 V ESP32-S3 pins: keep away from the 5 V pins: The ESP header goes straight to the ESP32-S3, which runs at 3.3 V while the RA4M1 side is 5 V. Arduino warns that these pins must not touch any RA4M1 pin or the board can be damaged. IO42 and IO41 are the MTMS/MTDI debug pins, TXD0/RXD0 the serial pins, and DOWNLOAD the boot-mode pin.",
+   "ref": "Arduino ABX00087 Section 6.1 ESP Header; Section 11.2 Pin Voltage",
+   "source": "UNO R4 WiFi datasheet ABX00087 (Arduino)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701012003-1-arduino-uno-r4-wifi"
+}
