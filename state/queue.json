@@ -291,10 +291,19 @@
    "music": "Electro Chill A.mp3",
    "duration": 31.07,
    "created": "2027-01-01T12:48:38.748005+00:00",
-   "posted": {},
+   "posted": {
+    "youtube": {
+     "url": "https://youtube.com/shorts/MavFyzRlVO0",
+     "at": "2027-01-01T16:43:26.523129+00:00"
+    }
+   },
    "msg_id": 15,
    "file_id": "BAACAgUAAxkDAAMPazegqUfy3GD-Jlokky61nB5w4Z8AArkjAALMQLlV-vZ0LIHT7vE9BA",
-   "decided": "2027-01-01T14:09:45.066610+00:00"
+   "decided": "2027-01-01T14:09:45.066610+00:00",
+   "errors": {
+    "instagram": "ig container: {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AswmDYSTBINJQImjLiDmqcv'}}",
+    "x": "x init: {'title': 'Forbidden', 'type': 'about:blank', 'status': 403, 'detail': 'Forbidden'}"
+   }
   },
   "2701011940-1-hc-sr501": {
    "id": "2701011940-1-hc-sr501",
@@ -501,6 +510,7 @@
   }
  },
  "slots_done": [
-  "2027-01-01 20:30"
+  "2027-01-01 20:30",
+  "2027-01-01 22:00"
  ]
 }
