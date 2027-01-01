@@ -54,7 +54,7 @@ def voice(spec, out):
 
 
 class CDP:
-    def __init__(self, root): self.root = root
+    def __init__(self, root, w=1080, h=1920): self.root, self.w, self.h = root, w, h
 
     async def __aenter__(self):
         import websockets
@@ -74,7 +74,7 @@ class CDP:
         self.n, self.pending, self.logs = 0, {}, []
         self.reader = asyncio.create_task(self._read())
         await self.cmd("Runtime.enable"); await self.cmd("Page.enable")
-        await self.cmd("Emulation.setDeviceMetricsOverride", width=1080, height=1920, deviceScaleFactor=1, mobile=False)
+        await self.cmd("Emulation.setDeviceMetricsOverride", width=self.w, height=self.h, deviceScaleFactor=1, mobile=False)
         return self
 
     async def _read(self):
@@ -104,10 +104,15 @@ class CDP:
 
 
 async def frames(spec, tl, total, comp, mp4, wav, only=None):
-    S = {"spec": spec, "tl": tl, "total": total, "pins": comp["pins"], "camera": comp.get("camera"),
-         "modelUrl": f"{SITE}components/{spec['part']}/model.glb"}
-    async with CDP(HERE / "stage") as c:
-        await c.cmd("Page.navigate", url=f"http://127.0.0.1:{c.srv.server_address[1]}/stage.html")
+    wide = spec.get("aspect") == "16:9"
+    if spec.get("kind") == "eng":
+        m = json.loads((HERE / "data" / "eng_models.json").read_text(encoding="utf-8"))[spec["model"]]
+        S, page = {"spec": spec, "tl": tl, "total": total, "model": {"url": m["url"], "rig": m.get("rig", {})}}, "eng.html"
+    else:
+        S, page = {"spec": spec, "tl": tl, "total": total, "pins": comp["pins"], "camera": comp.get("camera"),
+                   "modelUrl": f"{SITE}components/{spec['part']}/model.glb"}, "stage.html"
+    async with CDP(HERE / "stage", *((1920, 1080) if wide else (1080, 1920))) as c:
+        await c.cmd("Page.navigate", url=f"http://127.0.0.1:{c.srv.server_address[1]}/{page}")
         for _ in range(240):
             await asyncio.sleep(.25)
             try:
@@ -135,7 +140,10 @@ async def frames(spec, tl, total, comp, mp4, wav, only=None):
 def sfx_events(spec, tl):
     ev, prev = [(0.05, "boom", .7)], None
     for i, (b, T) in enumerate(zip(spec["beats"], tl)):
-        cam = json.dumps(b.get("cam") or {}, sort_keys=True)
+        cam = json.dumps(b.get("cam") or [a for a in b.get("do") or [] if "cam" in a], sort_keys=True)
+        acts = {k for a in b.get("do") or [] for k in a}
+        if acts & {"lift", "drop"} and i: ev.append((T["start"] + .1, "boom", .9))
+        if "explode" in acts and i: ev.append((T["start"], "riser", .5))
         pin, ppin = (b.get("cam") or {}).get("pin"), (spec["beats"][i - 1].get("cam") or {}).get("pin") if i else None
         if i and cam != prev and not b.get("end"): ev.append((T["start"] - .12, "whoosh", .8 if pin != ppin else .45))
         if pin and pin != ppin: ev.append((T["start"] + .5, "ding", .8))
@@ -149,9 +157,9 @@ def main():
     spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     out = HERE / "out" / spec["id"]; out.mkdir(parents=True, exist_ok=True)
     (out / "spec.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
-    comp = repo_json(f"components/{spec['part']}/component.json")
+    comp = repo_json(f"components/{spec['part']}/component.json") if spec.get("kind") != "eng" else {"pins": []}
     pins = {p["id"] for p in comp["pins"]}
-    for b in spec["beats"]:
+    for b in spec["beats"] if spec.get("kind") != "eng" else []:
         p = (b.get("cam") or {}).get("pin")
         if p and p not in pins: raise SystemExit(f"unknown pin {p}")
     wav = out / "voice.wav"
@@ -171,13 +179,24 @@ def main():
     print(f"audio: music '{track}', {lufs} LUFS")
     video = out / "short.mp4"; tmp = out / "video_only.mp4"; video.replace(tmp)
     audio.ffmpeg("-i", str(tmp), "-i", str(mixwav), "-map", "0:v", "-map", "1:a", "-c:v", "copy", *AENC, "-shortest", "-movflags", "+faststart", str(video))
+    if spec.get("long"):
+        prev = out / "preview.mp4"      # what Telegram shows you; the full file goes to YouTube as private
+        audio.ffmpeg("-i", str(video), "-vf", "scale=640:360", "-c:v", "libx264", "-crf", "30", "-preset", "fast", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(prev))
+        (out / "meta.json").write_text(json.dumps({"id": spec["id"], "title": spec.get("title"), "music": track, "duration": round(total, 2), "long": True,
+                                                   "files": {"youtube": "short.mp4", "preview": "preview.mp4"}}, indent=1))
+        tmp.unlink(missing_ok=True)
+        ok = specs.check(video, ["youtube_long"])
+        print("wrote", video, "| platform checks:", "PASS" if ok else "FAIL")
+        if not ok: raise SystemExit(1)
+        return
     if video.stat().st_size > 19e6:          # Telegram bots can only download files up to 20 MB, and the review copy is the one that gets posted
         kbps = int(18.5e6 * 8 / total / 1000) - 140
         tmp2 = out / "big.mp4"; video.replace(tmp2)
         audio.ffmpeg("-i", str(tmp2), *[a for a in VENC if a not in ("-crf", "19")], "-b:v", f"{kbps}k", *AENC, "-movflags", "+faststart", str(video))
         tmp2.unlink()
     xv = out / "short_x.mp4"      # X's API caps portrait video at 1200x1900, so it gets a 720x1280 copy
-    audio.ffmpeg("-i", str(video), "-vf", "scale=720:1280:flags=lanczos:out_range=tv,format=yuv420p", *VENC, *AENC, "-movflags", "+faststart", str(xv))
+    xs = "1280:720" if spec.get("aspect") == "16:9" else "720:1280"
+    audio.ffmpeg("-i", str(video), "-vf", f"scale={xs}:flags=lanczos:out_range=tv,format=yuv420p", *VENC, *AENC, "-movflags", "+faststart", str(xv))
     tmp.unlink()
     (out / "meta.json").write_text(json.dumps({"id": spec["id"], "title": spec.get("title"), "music": track, "duration": round(total, 2),
                                                "files": {"youtube": "short.mp4", "instagram": "short.mp4", "x": "short_x.mp4"}}, indent=1))

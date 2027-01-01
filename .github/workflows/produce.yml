@@ -42,6 +42,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BROWSER: /usr/bin/google-chrome
         run: python run.py produce ${{ github.event.inputs.count || vars.DAILY_COUNT || '1' }}
+      - name: Report failure to Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -c "import review; review.tell('⚠️ The produce job failed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"
       - name: Save state
         if: always()
         run: |

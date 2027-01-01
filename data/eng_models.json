@@ -1,0 +1,59 @@
+{
+ "_comment": "Public-domain NASA models (github.com/nasa/NASA-3D-Resources). rig: upright = stand the longest axis up; slices = stacked sections for 'spread'/'drop'; groups = name regex -> part; plume = exhaust length as a fraction of height.",
+ "saturn-v": {
+  "name": "Saturn V",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Saturn%20V/Saturn%20V.glb",
+  "wiki": "Saturn_V",
+  "kind": "rocket",
+  "rig": {
+   "upright": true,
+   "slices": 5,
+   "plume": 0.55
+  }
+ },
+ "space-shuttle": {
+  "name": "Space Shuttle",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20%28A%29/Space%20Shuttle%20%28A%29.glb",
+  "wiki": "Space_Shuttle",
+  "kind": "rocket",
+  "rig": {
+   "upright": true,
+   "slices": 3,
+   "plume": 0.5
+  }
+ },
+ "perseverance": {
+  "name": "Perseverance rover",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb",
+  "wiki": "Perseverance_(rover)",
+  "kind": "rover",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "jwst": {
+  "name": "James Webb Space Telescope",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/James%20Webb%20Space%20Telescope%20%28A%29/James%20Webb%20Space%20Telescope%20%28A%29.glb",
+  "wiki": "James_Webb_Space_Telescope",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "ingenuity": {
+  "name": "Ingenuity Mars helicopter",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb",
+  "wiki": "Ingenuity_(helicopter)",
+  "kind": "aircraft",
+  "rig": {
+   "slices": 3,
+   "groups": {
+    "rotor_top": "rotors_01",
+    "rotor_bottom": "rotors_02",
+    "solar_panel": "solar_panel",
+    "body": "bus",
+    "legs": "leg_"
+   }
+  }
+ }
+}

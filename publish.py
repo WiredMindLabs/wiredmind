@@ -25,6 +25,39 @@ def text_for(s, limit=None):
 
 
 # ---------- YouTube ----------
+def _yt():
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    info = json.loads(os.environ["YT_TOKEN"]) if os.environ.get("YT_TOKEN") else json.loads((HERE / "token_youtube.json").read_text())
+    c = Credentials.from_authorized_user_info(info); c.refresh(Request())
+    return build("youtube", "v3", credentials=c, cache_discovery=False)
+
+
+def youtube_private_long(spec, mp4):
+    """Upload a long video as PRIVATE while it waits for review. Returns the video id."""
+    from googleapiclient.http import MediaFileUpload
+    chap, t, lines = spec.get("chapters") or [], 0.0, []
+    tl = json.loads((mp4.parent / "timeline.json").read_text())["tl"]
+    for b, T in zip(spec["beats"], tl):
+        if b.get("chapter"): lines.append(f"{int(T['start'] // 60)}:{int(T['start'] % 60):02d} {b['chapter'].get('title', '')}")
+    if lines and not lines[0].startswith("0:00"): lines.insert(0, "0:00 Intro")
+    desc = f"{spec.get('description', '')}\n\n" + "\n".join(lines) + "\n\nSources: " + spec.get("source", "") + \
+           "\n3D model: NASA (public domain). Voiceover is AI-generated; facts are from the cited sources.\n\n" + " ".join(spec.get("hashtags", []))
+    body = {"snippet": {"title": spec["title"][:100], "description": desc[:4900], "tags": [h.lstrip("#") for h in spec.get("hashtags", [])], "categoryId": "28"},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    req = _yt().videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(mp4), mimetype="video/mp4", resumable=True))
+    r = None
+    while r is None: _, r = req.next_chunk()
+    return r["id"]
+
+
+def youtube_make_public(s):
+    _yt().videos().update(part="status", body={"id": s["yt_id"], "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                                                                              "containsSyntheticMedia": True}}).execute()
+    return f"https://youtu.be/{s['yt_id']}"
+
+
 def youtube(s, mp4):
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
@@ -123,6 +156,14 @@ def run(limit=1):
     due = [s for s in q["shorts"].values() if s["status"] == "approved" and any(p not in s["posted"] for p in PLATFORMS)]
     due.sort(key=lambda s: s.get("decided", ""))
     for s in due[:limit]:
+        if s.get("long"):            # long videos already sit on YouTube as private; approval just makes them public
+            try:
+                s["posted"] = {p: {"url": "n/a (long video: YouTube only)"} for p in PLATFORMS if p != "youtube"}
+                s["posted"]["youtube"] = {"url": youtube_make_public(s), "at": datetime.now(timezone.utc).isoformat()}
+                s["status"] = "posted"; review.save(q); review.tell(f"📤 <b>{s['title']}</b>\nyoutube: {s['posted']['youtube']['url']}")
+            except Exception as e:
+                s.setdefault("errors", {})["youtube"] = str(e)[:500]; review.save(q); review.tell(f"⚠️ Could not publish {s['title']}: {str(e)[:200]}")
+            continue
         tmp = Path(tempfile.mkdtemp()) / "short.mp4"; fetch_video(s, tmp)
         done = []
         for p in PLATFORMS:

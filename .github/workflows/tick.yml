@@ -32,6 +32,12 @@ jobs:
           python - <<'PY'
           import run; run.tick()
           PY
+      - name: Report failure to Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -c "import review; review.tell('⚠️ The tick job failed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"
       - name: Save state
         if: always()
         run: |

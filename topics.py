@@ -108,17 +108,44 @@ def next_topics(n):
     pop = {p: i for i, p in enumerate(POPULAR)}
     gots = sorted([t for t in gotcha_topics() if t["key"] not in u], key=lambda t: (pop.get(t["part"], 99), _h(t["key"])))
     hows = sorted([t for t in how_topics() if t["key"] not in u], key=lambda t: _h(t["key"]))
+    engs = sorted([t for t in eng_topics() if t["key"] not in u], key=lambda t: _h(t["key"]))
     out, last = [], None
-    cycle = ["how", "chip", "gotcha"]           # the broad-audience format leads each night's batch
-    while len(out) < n and (chips or gots or hows):
-        want = cycle[len(out) % 3]
-        pool = {"how": hows, "chip": chips, "gotcha": gots}[want] or chips or gots or hows
+    cycle = ["eng", "how", "chip", "eng", "how", "gotcha"]     # broad-audience formats lead; maker formats keep the core audience
+    while len(out) < n and (chips or gots or hows or engs):
+        want = cycle[len(out) % len(cycle)]
+        pool = {"eng": engs, "how": hows, "chip": chips, "gotcha": gots}[want] or hows or chips or gots or engs
         pick = next((t for t in pool if t["key"].split(":")[1] != last), pool[0])
         pool.remove(pick); out.append(pick); last = pick["key"].split(":")[1]
     return out
 
 
+ANGLES = {   # what each short about a subject focuses on; the writer picks actions that show it
+    "rocket": {"scale": "how enormous it is (ruler, numbers counting up)", "launch": "launch and staging (exhaust, lift, shake, then space, spread and drop)",
+               "numbers": "its most surprising numbers, each shown on screen"},
+    "rover": {"parts": "what it's made of (exploded view, x-ray on parts, its own animation clips)", "scale": "how big it is and what it does"},
+    "spacecraft": {"parts": "its main parts (exploded view, x-ray)", "mission": "what it does and its most surprising numbers"},
+    "aircraft": {"parts": "how it's built and how it flies (spinning rotors, exploded view)", "mission": "what it achieved, with its numbers"},
+}
+
+
+def eng_topics():
+    reg = json.loads((Path(__file__).parent / "data" / "eng_models.json").read_text(encoding="utf-8")); reg.pop("_comment", None)
+    out = []
+    for mid, m in reg.items():
+        fp = Path(__file__).parent / "data" / "eng_facts" / f"{mid}.json"
+        if not fp.exists(): continue
+        facts = json.loads(fp.read_text(encoding="utf-8"))
+        if len(facts) < 5: continue
+        rig = m.get("rig", {})
+        groups = ["all"] + [f"slice{i}" for i in range(rig.get("slices", 4))] + list(rig.get("groups", {}))
+        for angle, what in ANGLES.get(m["kind"], {}).items():
+            out.append({"key": f"eng:{mid}:{angle}", "format": "engineering", "sev": "info", "part": mid, "part_name": m["name"], "model": mid,
+                        "kind": m["kind"], "angle": what, "facts": facts, "specs": [], "groups": groups, "named_groups": list(rig.get("groups", {})),
+                        "focus_pin": None, "cams": [], "source_line": f"Wikipedia: {m['wiki'].replace('_', ' ')} · NASA 3D model"})
+    return out
+
+
 if __name__ == "__main__":
-    ts = chip_topics(), gotcha_topics(), how_topics()
-    print("chip topics", len(ts[0]), "| gotcha topics", len(ts[1]), "| how-it-works", len(ts[2]))
+    ts = chip_topics(), gotcha_topics(), how_topics(), eng_topics()
+    print("chip", len(ts[0]), "| gotcha", len(ts[1]), "| how-it-works", len(ts[2]), "| engineering", len(ts[3]))
     for t in next_topics(6): print(t["key"], "|", t["format"], "|", t["part"], "| pin", t["focus_pin"], "|", t["source_line"])

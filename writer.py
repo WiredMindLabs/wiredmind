@@ -5,7 +5,7 @@ import json, os, re, sys, time, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).parent
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+MODELS = [m for m in os.environ.get("GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m]   # free tier; next one on rate limit
 
 
 def key():
@@ -19,19 +19,24 @@ def key():
 def gemini(prompt, temp=0.9):
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temp, "responseMimeType": "application/json"}}
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={key()}"
-    for attempt in range(5):
-        try:
-            req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
-            r = json.load(urllib.request.urlopen(req, timeout=300))
-            txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
-            return json.loads(txt)
-        except urllib.error.HTTPError as e:            # before URLError: HTTPError is a subclass of it
-            if e.code in (429, 500, 503): time.sleep(20 * (attempt + 1)); continue
-            raise RuntimeError(f"Gemini {e.code}: {e.read()[:300]}")
-        except (TimeoutError, urllib.error.URLError):
-            time.sleep(10); continue
-    raise RuntimeError("Gemini kept refusing (rate limit)")
+    last = ""
+    for model in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key()}"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+                r = json.load(urllib.request.urlopen(req, timeout=300))
+                txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
+                return json.loads(txt)
+            except urllib.error.HTTPError as e:            # before URLError: HTTPError is a subclass of it
+                last = f"{model} {e.code}: {e.read()[:200]}"
+                if e.code == 429: break                    # quota: move to the next free model
+                if e.code in (500, 503): time.sleep(15 * (attempt + 1)); continue
+                if e.code == 404: break
+                raise RuntimeError(f"Gemini {last}")
+            except (TimeoutError, urllib.error.URLError, json.JSONDecodeError, KeyError) as e:
+                last = f"{model}: {e}"; time.sleep(10); continue
+    raise RuntimeError(f"Gemini unavailable on every free model: {last}")
 
 
 STYLE = """You write scripts for "Wired Mind", a YouTube Shorts / Instagram Reels channel about electronics and microcontrollers.
@@ -116,7 +121,8 @@ def mechanical(spec, t):
 
 
 def verify(spec, t):
-    lines = "\n".join(f"{i + 1}. {b.get('show')}" + (f"  [cards: {b.get('cards')}]" if b.get("cards") else "") + (f"  [headline: {b.get('head')}]" if b.get("head") else "")
+    extra = lambda b: [f"[{k}: {v}]" for a in b.get("do") or [] for k, v in a.items() if k in ("callout", "ruler_label", "ruler_note")]
+    lines = "\n".join(f"{i + 1}. {b.get('show')}" + (f"  [cards: {b.get('cards')}]" if b.get("cards") else "") + (f"  [headline: {b.get('head')}]" if b.get("head") else "") + " ".join(extra(b))
                       for i, b in enumerate(spec["beats"]) if not b.get("end"))
     r = gemini(f"""You are a strict fact checker for an electronics video. Compare the SCRIPT with the FACTS.
 List every factual claim in the script (including cards and headlines). A claim is supported only if the FACTS or SPECS state it or it follows
@@ -134,34 +140,27 @@ Return JSON: {{"claims": [{{"claim": "...", "supported": true|false, "why": "...
 
 
 def write(t, tries=4):
-    notes, last = "", None
+    notes, last, eng = "", None, t.get("format") == "engineering"
     for k in range(tries):
-        spec = gemini(prompt(t, notes))
-        errs = mechanical(spec, t)
+        spec = gemini(prompt_eng(t, notes) if eng else prompt(t, notes))
+        errs = mechanical_eng(spec, t) if eng else mechanical(spec, t)
         if not errs:
             bad = verify(spec, t)
             errs = [f"{c['claim'] if c['claim'].startswith('UNCLEAR') else 'unsupported claim: ' + c['claim']} ({c.get('why', '')})" for c in bad]
         print(f"  attempt {k + 1}: {'OK' if not errs else '; '.join(errs)[:300]}", flush=True)
         if not errs:
             for b in spec["beats"]:
+                if eng: continue
                 b["cam"] = {k2: v for k2, v in (b.get("cam") or {}).items() if k2 != "label"}
                 if b.get("end"): b["cam"] = {"view": "overview", "az": 40}
                 for f in ("head", "cards"):
                     if not b.get(f): b.pop(f, None)
             spec.update({"format": t["format"], "part": t["part"], "topic": t["key"], "source": t["source_line"],
-                         "facts": t["facts"], "voice": "af_heart", "speed": 1.15})
+                         "facts": t["facts"][:6], "voice": "af_heart", "speed": 1.15})
+            if eng: spec.update({"kind": "eng", "model": t["model"], "aspect": "9:16"})
             return spec
         notes, last = "; ".join(errs), spec
     raise RuntimeError(f"no usable script for {t['key']}: {notes}")
-
-
-if __name__ == "__main__":
-    import topics
-    t = next(x for x in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() if x["key"] == sys.argv[1]) if len(sys.argv) > 1 else topics.next_topics(1)[0]
-    print("topic:", t["key"], t["part"])
-    s = write(t)
-    print(json.dumps({k: s[k] for k in ("title", "description", "hashtags")}, indent=1))
-    for b in s["beats"]: print(" -", b["show"], "|", b.get("head", ""), "|", b.get("cards", ""), "|", b["cam"])
 
 
 def write_with_notes(t, notes):
@@ -171,3 +170,119 @@ def write_with_notes(t, notes):
     prompt = lambda tt, n="": base(tt, ("OWNER'S NOTES (follow them unless they ask for facts that are not given): " + notes + ". " + n).strip())
     try: return write(t)
     finally: prompt = base
+
+
+# ---------------- engineering shorts (stage/eng.html) ----------------
+ENG_ACTIONS = """ACTIONS (each beat has a "do" list of one-key objects; values persist until a later beat changes them; each change animates in):
+  {"env": "studio"|"space"|"sky"}                 background. Use "sky" on the ground, "space" once in space.
+  {"cam": {"target": GROUP, "dist": 0.5-3, "az": -180..180, "el": -20..60, "follow": true|false}}   camera shot; smaller dist = closer
+  {"explode": 0-1.2}                              exploded view (0 = assembled)
+  {"spread": 0-1.5}                               pull the stacked sections apart along the height (rockets)
+  {"drop": N}                                     the lowest N sections fall away (staging). Set 0 to stop.
+  {"ghost": GROUP or null}                        x-ray: everything except GROUP turns to glass
+  {"callout": {"group": GROUP, "text": "...", "note": "..."}}   label pointing at a part (this beat only; max 2 per beat)
+  {"spin": {"group": GROUP, "axis": "x"|"y"|"z", "rpm": number}}   spin a named part (rotors, wheels); rpm 0 stops it
+  {"clip": INDEX}                                 play the model's own animation clip INDEX (only if CLIPS > 0)
+  {"exhaust": 0-1}, {"shake": 0-1}, {"lift": 0|1} rocket launch: flame plume, camera shake, rocket rises. Set lift 0 when you cut away.
+  {"ruler": 0|1}, {"ruler_label": "...", "ruler_note": "..."}   height ruler beside the model, label is a number from the facts
+RULES FOR ACTIONS
+- Every beat has at least one action, and something visible changes on at least every other beat (not just the camera).
+- GROUP must be one of GROUPS. "sliceN" are height sections counted from the bottom; they are NOT guaranteed to match real stages or parts,
+  so a callout on a slice may only say things like "lowest section" or show a number; only named groups may be called by their name.
+- Callout text, cards, ruler labels and headlines may only contain numbers that appear in the facts (same units as the facts)."""
+
+ENG_STYLE = STYLE.replace('"cam": pick one object from CAMERAS (copy it exactly, without the label). Change the camera at least 3 times. If a focus pin is given, use it on the beats about that pin.',
+                          'Use the ACTIONS below in a "do" list on every beat instead of "cam".').replace(
+    'Return JSON: {"title":..., "description":..., "hashtags":[...], "beats":[{"say":..., "show":..., "head":..., "cards":[...], "cam":{...}, "end":false}, ...]}',
+    'Return JSON: {"title":..., "description":..., "hashtags":[...], "beats":[{"say":..., "show":..., "head":..., "cards":[...], "do":[{...}], "end":false}, ...]}')
+
+
+def prompt_eng(t, notes=""):
+    reg = json.loads((HERE / "data" / "eng_models.json").read_text(encoding="utf-8"))[t["model"]]
+    return f"""{ENG_STYLE}
+
+{ENG_ACTIONS}
+
+FORMAT: engineering, for a general audience. Angle of this short: {t['angle']}.
+SUBJECT: {t['part_name']} (a real NASA 3D model, {t['kind']})
+GROUPS: {json.dumps(t['groups'])}   (named parts: {json.dumps(t['named_groups']) or 'none'})
+CLIPS: {reg.get('clips', 0)}
+FACTS (the only source of information):
+{json.dumps([{'text': f['text'], 'source': f['source']} for f in t['facts']], indent=1, ensure_ascii=False)}
+{('REVIEWER NOTES FROM LAST ATTEMPT (fix these): ' + notes) if notes else ''}"""
+
+
+OK_KEYS = {"env", "cam", "explode", "spread", "drop", "ghost", "callout", "spin", "clip", "exhaust", "shake", "lift", "ruler", "ruler_label", "ruler_note"}
+
+
+def mechanical_eng(spec, t, nbeats=(5, 9), nwords=(45, 100), hook=13):
+    errs, beats = [], spec.get("beats", [])
+    for b in beats:      # {"ruler_label": .., "ruler_note": ..} -> two one-key actions
+        b["do"] = [{k: v} for a in (b.get("do") or []) if isinstance(a, dict) for k, v in a.items()]
+    if not nbeats[0] <= len(beats) <= nbeats[1]: errs.append(f"{len(beats)} beats (need {nbeats[0]}-{nbeats[1]})")
+    words = sum(len(b.get("say", "").split()) for b in beats)
+    if not nwords[0] <= words <= nwords[1]: errs.append(f"{words} spoken words (need {nwords[0]}-{nwords[1]})")
+    if beats and len(beats[0].get("say", "").split()) > hook: errs.append("hook too long")
+    if not beats or not beats[-1].get("end"): errs.append("last beat must be the end card")
+    elif "follow" not in beats[-1].get("say", "").lower() or "?" not in beats[-1].get("say", ""): errs.append("end beat needs a comment question and 'follow'")
+    corpus = json.dumps(t["facts"], ensure_ascii=False) + t["part_name"]
+    known = set(NUM.findall(corpus)) | {n.replace(",", "") for n in NUM.findall(corpus.replace(",", ""))}
+    named = set(t["named_groups"])
+    for i, b in enumerate(beats):
+        acts = b.get("do") or []
+        if not acts and not b.get("end"): errs.append(f"beat {i + 1}: no actions")
+        texts = [b.get("show", ""), re.sub("<[^>]+>", "", b.get("head") or "")] + [c.get("k", "") + " " + str(c.get("v", "")) for c in b.get("cards") or []]
+        for a in acts:
+            if not isinstance(a, dict) or len(a) != 1: errs.append(f"beat {i + 1}: bad action {a}"); continue
+            k, v = next(iter(a.items()))
+            if k not in OK_KEYS: errs.append(f"beat {i + 1}: unknown action {k}"); continue
+            grp = (v.get("target") if k == "cam" else v.get("group")) if isinstance(v, dict) else (v if k == "ghost" else None)
+            if grp is not None and grp not in t["groups"]: errs.append(f"beat {i + 1}: unknown group {grp}")
+            if k == "callout":
+                texts.append(v.get("text", "") + " " + v.get("note", ""))
+                if v.get("group", "").startswith("slice") and re.search(r"stage|module|engine|tank|capsule|booster", v.get("text", "") + v.get("note", ""), re.I):
+                    errs.append(f"beat {i + 1}: callout names a real part on a height slice ({v.get('text')})")
+            if k in ("ruler_label", "ruler_note"): texts.append(str(v))
+            if k in ("explode", "spread", "exhaust", "shake") and not (isinstance(v, (int, float)) and 0 <= v <= 1.6): errs.append(f"beat {i + 1}: {k} out of range")
+        for n in NUM.findall(" ".join(texts)):
+            if n not in known and n.replace(",", "") not in known and not b.get("end"): errs.append(f"beat {i + 1}: number {n} is not in the facts")
+    if len(spec.get("title", "")) > 75: errs.append("title too long")
+    return errs
+
+
+if __name__ == "__main__":
+    import topics
+    t = next(x for x in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics() if x["key"] == sys.argv[1]) if len(sys.argv) > 1 else topics.next_topics(1)[0]
+    print("topic:", t["key"], t["part"])
+    s = write(t)
+    print(json.dumps({k: s[k] for k in ("title", "description", "hashtags")}, indent=1))
+    for b in s["beats"]: print(" -", b["show"], "|", b.get("head", ""), "|", b.get("cards", ""), "|", b.get("cam") or b.get("do"))
+
+
+# ---------------- long-form deep dives (16:9, about 5 minutes, chapters) ----------------
+def write_long(t, tries=4):
+    """A deep dive on one subject: 5 chapters built from the same facts and actions, for YouTube long-form."""
+    base = prompt_eng(t).replace("- 6 to 8 beats. Total spoken words (all \"say\" fields) between 60 and 90.",
+                                 "- 30 to 45 beats in 5 chapters. Total spoken words between 650 and 1000 (about 5 minutes).")
+    base = base.replace("Beat 1 is the hook: at most 12 words", "Beat 1 is the hook: at most 20 words, a promise of what the viewer will understand by the end")
+    extra = """
+LONG-FORM RULES
+- This is a 16:9 YouTube video, not a Short. Open with a hook beat, then 5 chapters. The first beat of each chapter has
+  "chapter": {"n": "Chapter N", "title": "2-4 words"} and a short spoken intro to that chapter.
+- Use every kind of action over the video (explode, ghost with callouts, spread/drop for rockets, ruler, env changes, spin/clip if available).
+- Each chapter ends on a memorable number or idea. No filler, no repeating the same fact twice.
+- "title": max 70 chars, a curiosity question or promise, no #shorts. "description": 3 lines. Also return "chapters": list of chapter titles."""
+    notes = ""
+    for k in range(tries):
+        spec = gemini(base + extra + ((chr(10) + "REVIEWER NOTES FROM LAST ATTEMPT (fix these): " + notes) if notes else ""), temp=0.8)
+        errs = mechanical_eng(spec, t, nbeats=(25, 50), nwords=(600, 1100), hook=22)
+        if not errs:
+            bad = verify(spec, t)
+            errs = [f"{c['claim'] if c['claim'].startswith('UNCLEAR') else 'unsupported claim: ' + c['claim']} ({c.get('why', '')})" for c in bad]
+        print(f"  long attempt {k + 1}: {'OK' if not errs else '; '.join(errs)[:300]}", flush=True)
+        if not errs:
+            spec.update({"format": "deep dive", "part": t["part"], "topic": t["key"].rsplit(":", 1)[0] + ":long", "source": t["source_line"],
+                         "facts": t["facts"][:6], "voice": "af_heart", "speed": 1.08, "kind": "eng", "model": t["model"], "aspect": "16:9", "long": True})
+            return spec
+        notes = "; ".join(errs)
+    raise RuntimeError(f"no usable long script for {t['key']}: {notes}")

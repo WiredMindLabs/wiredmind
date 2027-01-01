@@ -5,6 +5,7 @@ from pathlib import Path
 RULES = {   # from YouTube Shorts, Instagram Graph API (Reels) and X media upload docs
     "youtube":   dict(max_s=180, min_s=1, max_w=3840, max_h=3840, max_mb=1000, max_abr=512, max_vbr=50, fps=(1, 60), aspect=(0.5, 0.6)),
     "instagram": dict(max_s=900, min_s=3, max_w=1920, max_h=3840, max_mb=300, max_abr=128, max_vbr=25, fps=(23, 60), aspect=(0.5, 0.6), max_ar=48000),
+    "youtube_long": dict(max_s=43200, min_s=60, max_w=3840, max_h=2160, max_mb=5000, max_abr=512, max_vbr=50, fps=(1, 60), aspect=(1.7, 1.8)),
     "x":         dict(max_s=140, min_s=0.5, max_w=1200, max_h=1900, max_mb=512, max_abr=256, max_vbr=25, fps=(1, 60), aspect=(0.5, 0.6)),
 }
 

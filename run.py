@@ -36,7 +36,7 @@ def produce(n):
     import topics
     review.poll()
     q = review.load(); made = []
-    by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics()}
+    by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics()}
     for s in [s for s in q["shorts"].values() if s["status"] == "redo" and s.get("notes") and s.get("topic") in by_key]:
         try:
             made.append(make(by_key[s["topic"]], s["notes"])); s2 = review.load(); s2["shorts"][s["id"]]["status"] = "replaced"; review.save(s2)
@@ -48,6 +48,24 @@ def produce(n):
             topics.mark_used(t["key"])          # a topic the checker can't pass is dropped, not retried forever
     pend = sum(1 for s in review.load()["shorts"].values() if s["status"] == "pending")
     print("made", made, "| pending review:", pend)
+
+
+def produce_long():
+    """Weekly: a 5-minute deep dive on an engineering subject that hasn't had one yet."""
+    import topics, writer, publish
+    review.poll()
+    used = topics.used()
+    subjects = {}
+    for t in topics.eng_topics(): subjects.setdefault(t["model"], t)
+    todo = [t for m, t in subjects.items() if f"eng:{m}:long" not in used]
+    if not todo: review.tell("ℹ️ No engineering subject left for a long video. Add models to data/eng_models.json."); return
+    t = dict(todo[0], angle="a complete deep dive: what it is, how big, how it works, its key moments and its most surprising numbers")
+    spec = writer.write_long(t)
+    spec["id"] = f"{next_id():04d}-{t['model']}-long"
+    out = render(spec)
+    yt_id = publish.youtube_private_long(spec, out / "short.mp4")
+    review.send(out, yt_id=yt_id); topics.mark_used(f"eng:{t['model']}:long")
+    print("long video ready for review:", spec["id"], yt_id)
 
 
 def tick():
@@ -67,4 +85,4 @@ def tick():
 
 
 if __name__ == "__main__":
-    {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick}[sys.argv[1]]()
+    {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick, "long": produce_long}[sys.argv[1]]()

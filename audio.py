@@ -84,8 +84,16 @@ def pick_music(key, total):
     win = SR // 2; rms = np.sqrt(np.convolve(m ** 2, np.ones(win) / win, "valid")[::win])
     ok = np.where(rms > np.median(rms) * 0.9)[0]
     start = ok[0] * win if len(ok) else 0
-    seg = m[start: start + int(total * SR)]
-    seg = np.pad(seg, (0, max(0, int(total * SR) - len(seg))))
+    body = m[start:]
+    need = int(total * SR)
+    if len(body) < need:                 # long videos: loop the track with a 2 s crossfade at each seam
+        xf = 2 * SR; out = body.copy()
+        while len(out) < need:
+            ramp = np.linspace(0, 1, xf)
+            out[-xf:] = out[-xf:] * (1 - ramp) + m[start:start + xf] * ramp
+            out = np.concatenate([out, m[start + xf:]])
+        body = out
+    seg = body[:need]
     return seg, track.name
 
 

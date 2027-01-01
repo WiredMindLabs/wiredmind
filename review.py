@@ -51,6 +51,7 @@ BUTTONS = lambda sid: {"inline_keyboard": [[{"text": "✅ Approve", "callback_da
 
 def caption(s, status=None):
     tags = " ".join(s.get("hashtags", []))
+    if s.get("long"): s = dict(s, description=(s.get("description", "") + "\n(360p preview; the full video is waiting on YouTube as private)"))
     head = {"approved": "✅ APPROVED, queued to post", "rejected": "❌ Rejected, will not post", "redo": "🔁 Redo requested",
             "posted": "📤 Posted"}.get(status or s["status"], "🆕 Needs your review")
     facts = "\n".join(f"• {f['source']}{' · ' + f['ref'][:60] if f.get('ref') else ''}" for f in s.get("facts", [])[:3])
@@ -58,7 +59,7 @@ def caption(s, status=None):
             f"Format: {s.get('format')} · {s.get('duration', 0):.0f}s · music: {s.get('music', '-')}\nSources:\n{facts}")[:1024]
 
 
-def send(out_dir):
+def send(out_dir, yt_id=None):
     """Queue one rendered short (out/<id>/ with short.mp4 + meta.json + spec.json) for review."""
     out = Path(out_dir); meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
     spec = json.loads((out / "spec.json").read_text(encoding="utf-8")) if (out / "spec.json").exists() else {}
@@ -66,9 +67,11 @@ def send(out_dir):
     s = {"id": sid, "status": "pending", "title": spec.get("title") or meta.get("title"), "description": spec.get("description", ""),
          "hashtags": spec.get("hashtags", []), "format": spec.get("format"), "topic": spec.get("topic"), "facts": spec.get("facts", []),
          "music": meta.get("music"), "duration": meta.get("duration", 0), "created": datetime.now(timezone.utc).isoformat(), "posted": {}}
-    with open(out / "short.mp4", "rb") as f:
-        m = tg("sendVideo", chat_id=OWNER(), caption=caption(s), parse_mode="HTML", supports_streaming=True, width=1080, height=1920,
-               duration=int(s["duration"]), reply_markup=BUTTONS(sid), files={"video": ("short.mp4", f, "video/mp4")})
+    if meta.get("long"): s.update({"long": True, "yt_id": yt_id, "format": "deep dive"})
+    name, (w, h) = ("preview.mp4", (640, 360)) if meta.get("long") else ("short.mp4", (1080, 1920))
+    with open(out / name, "rb") as f:
+        m = tg("sendVideo", chat_id=OWNER(), caption=caption(s), parse_mode="HTML", supports_streaming=True, width=w, height=h,
+               duration=int(s["duration"]), reply_markup=BUTTONS(sid), files={"video": (name, f, "video/mp4")})
     s["msg_id"], s["file_id"] = m["message_id"], m["video"]["file_id"]
     q["shorts"][sid] = s; save(q)
     print("sent for review:", sid)
