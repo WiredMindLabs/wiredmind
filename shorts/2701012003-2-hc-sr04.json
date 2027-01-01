@@ -1,0 +1,111 @@
+{
+ "title": "How does your car know the wall is there? #shorts",
+ "description": "See how ultrasonic distance sensors work.\nLearn the basics of the HC-SR04.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "sensors",
+  "maker",
+  "diy"
+ ],
+ "beats": [
+  {
+   "say": "How does your car know the wall is there?",
+   "show": "How does your car know the wall is there?",
+   "head": "Car <em>parking</em> sensors",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This kind of sensor measures distances to nearby objects.",
+   "show": "This kind of sensor measures distances to nearby objects.",
+   "head": "Proximity <em>detector</em>",
+   "cards": [
+    {
+     "k": "Range",
+     "v": "2 cm to 4 m",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "part": "tx"
+   },
+   "end": false
+  },
+  {
+   "say": "It chirps at 40 kHz and listens for the echo.",
+   "show": "It chirps at 40 kHz and listens for the echo.",
+   "head": "Sound <em>chirp</em>",
+   "cards": [
+    {
+     "k": "Frequency",
+     "v": "40 kHz",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "part": "rx"
+   },
+   "end": false
+  },
+  {
+   "say": "It tells you how long the sound took to return.",
+   "show": "It tells you how long the sound took to return.",
+   "head": "Round trip <em>time</em>",
+   "cam": {
+    "part": "chips"
+   },
+   "end": false
+  },
+  {
+   "say": "Soft or angled objects scatter the sound and read as nothing or maximum range.",
+   "show": "Soft or angled objects scatter the sound and read as nothing or maximum range.",
+   "head": "Tricky <em>surfaces</em>",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you ever used one in a project? Tell me below, and follow for one every day.",
+   "show": "Have you ever used one in a project? Tell me below, and follow for one every day.",
+   "head": "Join the <em>discussion</em>",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "hc-sr04",
+ "topic": "how:hc-sr04",
+ "source": "Handson Technology HC-SR04 user guide (P · Wikipedia",
+ "facts": [
+  {
+   "text": "These systems feature ultrasonic proximity detectors to measure the distances to nearby objects via sensors located in the front and/or rear bumper fascias.",
+   "ref": "",
+   "source": "Wikipedia: Parking sensor"
+  },
+  {
+   "text": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+   "ref": "",
+   "source": "IoT Visualized: HC-SR04"
+  },
+  {
+   "text": "ECHO outputs 5 V. Into an ESP32 or Pi it needs a divider, for example 1 kOhm then 2 kOhm to ground, read from the middle.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR04"
+  },
+  {
+   "text": "Soft, angled or very small objects scatter the sound and read as nothing or as maximum range.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR04"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701012003-2-hc-sr04"
+}
