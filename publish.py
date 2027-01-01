@@ -1,0 +1,143 @@
+"""Post approved shorts. The ONLY input is review queue entries with status 'approved' (set by the owner's tap in Telegram).
+Each platform is tried independently and recorded, so a failure on one never re-posts on another."""
+import base64, json, os, subprocess, sys, tempfile, time
+from datetime import datetime, timezone
+from pathlib import Path
+import requests
+import review
+from review import env
+
+HERE = Path(__file__).parent
+PLATFORMS = [p for p in os.environ.get("PLATFORMS", "youtube,instagram,x").split(",") if p]
+
+
+def fetch_video(s, dest):
+    f = review.tg("getFile", file_id=s["file_id"])
+    url = f"https://api.telegram.org/file/bot{env('TELEGRAM_BOT_TOKEN')}/{f['file_path']}"
+    dest.write_bytes(requests.get(url, timeout=300).content)
+    return dest
+
+
+def text_for(s, limit=None):
+    t = s["title"].replace(" #shorts", "").strip()
+    body = f"{t}\n\n{s.get('description', '')}\n\nEvery pin explained free: https://jsa-masterchief.github.io/iot-visualized/\n\n{' '.join(s.get('hashtags', []))}"
+    return body[:limit] if limit else body
+
+
+# ---------- YouTube ----------
+def youtube(s, mp4):
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+    info = json.loads(os.environ["YT_TOKEN"]) if os.environ.get("YT_TOKEN") else json.loads((HERE / "token_youtube.json").read_text())
+    c = Credentials.from_authorized_user_info(info); c.refresh(Request())
+    yt = build("youtube", "v3", credentials=c, cache_discovery=False)
+    body = {"snippet": {"title": s["title"][:100], "description": text_for(s) + "\n\nVoiceover is AI-generated; facts are from official datasheets.",
+                        "tags": [h.lstrip("#") for h in s.get("hashtags", [])], "categoryId": "28"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(mp4), mimetype="video/mp4", resumable=True))
+    r = None
+    while r is None: _, r = req.next_chunk()
+    return f"https://youtube.com/shorts/{r['id']}"
+
+
+# ---------- Instagram (Graph API, resumable Reels upload: no public URL needed) ----------
+def instagram(s, mp4):
+    tok, uid, G = env("IG_TOKEN"), env("IG_USER_ID"), "https://graph.facebook.com/v21.0"
+    c = requests.post(f"{G}/{uid}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": text_for(s, 2200),
+                                                 "share_to_feed": "true", "access_token": tok}, timeout=60).json()
+    if "id" not in c: raise RuntimeError(f"ig container: {c}")
+    data = mp4.read_bytes()
+    up = requests.post(f"https://rupload.facebook.com/ig-api-upload/v21.0/{c['id']}", data=data, timeout=600,
+                       headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(data))}).json()
+    if not up.get("success"): raise RuntimeError(f"ig upload: {up}")
+    for _ in range(60):
+        st = requests.get(f"{G}/{c['id']}", params={"fields": "status_code,status", "access_token": tok}, timeout=60).json()
+        if st.get("status_code") == "FINISHED": break
+        if st.get("status_code") == "ERROR": raise RuntimeError(f"ig processing: {st}")
+        time.sleep(10)
+    else: raise RuntimeError("ig processing timed out")
+    p = requests.post(f"{G}/{uid}/media_publish", data={"creation_id": c["id"], "access_token": tok}, timeout=60).json()
+    if "id" not in p: raise RuntimeError(f"ig publish: {p}")
+    link = requests.get(f"{G}/{p['id']}", params={"fields": "permalink", "access_token": tok}, timeout=60).json().get("permalink")
+    return link or p["id"]
+
+
+# ---------- X (OAuth 2 user token; the refresh token rotates every use, so the new one is saved encrypted) ----------
+XTOK = HERE / "state" / "x_token.enc"
+
+
+def _fernet():
+    from cryptography.fernet import Fernet
+    return Fernet(env("STATE_KEY").encode())
+
+
+def x_tokens():
+    if XTOK.exists(): return json.loads(_fernet().decrypt(XTOK.read_bytes()))
+    return {"refresh_token": env("X_REFRESH_TOKEN")}
+
+
+def x_access():
+    t = x_tokens()
+    auth = base64.b64encode(f"{env('X_CLIENT_ID')}:{env('X_CLIENT_SECRET')}".encode()).decode()
+    r = requests.post("https://api.x.com/2/oauth2/token", headers={"Authorization": f"Basic {auth}"},
+                      data={"grant_type": "refresh_token", "refresh_token": t["refresh_token"], "client_id": env("X_CLIENT_ID")}, timeout=60).json()
+    if "access_token" not in r: raise RuntimeError(f"x refresh: {r}")
+    XTOK.parent.mkdir(exist_ok=True); XTOK.write_bytes(_fernet().encrypt(json.dumps({"refresh_token": r["refresh_token"]}).encode()))
+    return r["access_token"]
+
+
+def x(s, mp4):
+    small = mp4.with_name("short_x.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-profile:v", "high",
+                    "-pix_fmt", "yuv420p", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+                    "-movflags", "+faststart", str(small)], check=True)
+    H = {"Authorization": f"Bearer {x_access()}"}
+    data = small.read_bytes()
+    init = requests.post("https://api.x.com/2/media/upload/initialize", headers=H, timeout=60,
+                         json={"media_type": "video/mp4", "total_bytes": len(data), "media_category": "tweet_video"}).json()
+    mid = init.get("data", {}).get("id")
+    if not mid: raise RuntimeError(f"x init: {init}")
+    step = 4 * 1024 * 1024
+    for i in range(0, len(data), step):
+        a = requests.post(f"https://api.x.com/2/media/upload/{mid}/append", headers=H, timeout=300,
+                          files={"media": ("c", data[i:i + step], "application/octet-stream")}, data={"segment_index": i // step})
+        if a.status_code >= 300: raise RuntimeError(f"x append: {a.status_code} {a.text[:300]}")
+    fin = requests.post(f"https://api.x.com/2/media/upload/{mid}/finalize", headers=H, timeout=60).json()
+    info = fin.get("data", {}).get("processing_info")
+    while info and info.get("state") in ("pending", "in_progress"):
+        time.sleep(info.get("check_after_secs", 5))
+        info = requests.get("https://api.x.com/2/media/upload", headers=H, params={"command": "STATUS", "media_id": mid}, timeout=60).json().get("data", {}).get("processing_info")
+    if info and info.get("state") == "failed": raise RuntimeError(f"x processing: {info}")
+    t = s["title"].replace(" #shorts", "").strip()
+    post = requests.post("https://api.x.com/2/tweets", headers=H, timeout=60,
+                         json={"text": f"{t}\n\nEvery pin explained free 👇\nhttps://jsa-masterchief.github.io/iot-visualized/ {' '.join(s.get('hashtags', [])[:3])}"[:280],
+                               "media": {"media_ids": [mid]}}).json()
+    if "data" not in post: raise RuntimeError(f"x post: {post}")
+    return f"https://x.com/wiredmindlabs/status/{post['data']['id']}"
+
+
+def run(limit=1):
+    q = review.load()
+    due = [s for s in q["shorts"].values() if s["status"] == "approved" and any(p not in s["posted"] for p in PLATFORMS)]
+    due.sort(key=lambda s: s.get("decided", ""))
+    for s in due[:limit]:
+        tmp = Path(tempfile.mkdtemp()) / "short.mp4"; fetch_video(s, tmp)
+        done = []
+        for p in PLATFORMS:
+            if p in s["posted"]: continue
+            try:
+                s["posted"][p] = {"url": {"youtube": youtube, "instagram": instagram, "x": x}[p](s, tmp), "at": datetime.now(timezone.utc).isoformat()}
+                done.append(f"{p}: {s['posted'][p]['url']}")
+            except Exception as e:
+                s.setdefault("errors", {})[p] = str(e)[:500]; done.append(f"{p}: FAILED {str(e)[:200]}")
+            review.save(q)
+        if all(p in s["posted"] for p in PLATFORMS): s["status"] = "posted"
+        review.save(q)
+        review.tell(f"📤 <b>{s['title']}</b>\n" + "\n".join(done))
+        print("\n".join(done))
+
+
+if __name__ == "__main__":
+    run(int(sys.argv[1]) if len(sys.argv) > 1 else 1)

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:var(--w);height:var(--h);overflow:hidden;background:#070a12}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:#eaf2ff;position:relative}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(ellipse 60% 70% at 50% 50%,#16213a 0%,#0a0f1c 55%,#070a12 100%)}
+.grid{position:absolute;inset:0;opacity:.18;background-image:
+ linear-gradient(#3ee8ff22 1px,transparent 1px),linear-gradient(90deg,#3ee8ff22 1px,transparent 1px);
+ background-size:var(--g) var(--g)}
+svg.traces{position:absolute;inset:0;width:100%;height:100%}
+.safe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(var(--s)*0.9)}
+.safe img{width:calc(var(--s)*3.4);height:calc(var(--s)*3.4);border-radius:22%;box-shadow:0 0 calc(var(--s)*1.2) #3ee8ff44}
+h1{margin:0;white-space:nowrap;font-size:calc(var(--s)*1.5);font-weight:800;letter-spacing:-.02em;line-height:1}
+h1 span{background:linear-gradient(90deg,#3ee8ff,#7c6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{white-space:nowrap;margin:calc(var(--s)*.35) 0 0;font-size:calc(var(--s)*.48);color:#9fb3d1;font-weight:500;letter-spacing:.01em}
+p b{color:#ffd27a;font-weight:700}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div>
+<svg class="traces" viewBox="0 0 100 100" preserveAspectRatio="none">
+ <g fill="none" stroke="#3ee8ff" stroke-opacity=".35" stroke-width=".12" vector-effect="non-scaling-stroke">
+  <path d="M0 30 H18 L24 36 H34" vector-effect="non-scaling-stroke"/><path d="M0 70 H14 L20 64 H32" vector-effect="non-scaling-stroke"/>
+  <path d="M100 28 H84 L78 34 H66" vector-effect="non-scaling-stroke"/><path d="M100 72 H86 L80 66 H68" vector-effect="non-scaling-stroke"/>
+ </g>
+</svg>
+<div class="safe">
+ <img src="logo.svg">
+ <div><h1>Wired <span>Mind</span></h1>
+ <p>Electronics &middot; IoT &middot; AI &middot; Robotics &mdash; <b>one idea in 60 seconds</b></p></div>
+</div>
+</body></html>

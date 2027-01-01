@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#070a12;--ink:#eaf2ff;--mut:#9fb3d1;--cy:#3ee8ff;--vi:#7c6bff;--au:#ffd27a;--ok:#4ade80;--bad:#ff5d6c}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 46%,#18254a 0%,#0b1122 55%,#070a12 100%)}
+#grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#3ee8ff1c 2px,transparent 2px),linear-gradient(90deg,#3ee8ff1c 2px,transparent 2px);background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 46%,#000 30%,transparent 80%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block}
+#dots{position:absolute;inset:0;pointer-events:none}
+.dot{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:0 0 0 2px #070a12aa}
+#hl{position:absolute;left:0;top:0;opacity:0}
+#hl .ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:5px solid var(--au);box-shadow:0 0 30px #ffd27aaa,inset 0 0 18px #ffd27a77}
+#hl .ring2{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid var(--au)}
+#hl .lead{position:absolute;height:4px;background:linear-gradient(90deg,var(--au),#ffd27a00);transform-origin:0 50%;border-radius:2px}
+#hl .tag{position:absolute;white-space:nowrap;padding:14px 26px;border-radius:18px;background:#0d1424f2;border:3px solid var(--au);
+  font:800 50px/1 'JetBrains Mono',monospace;color:var(--au);box-shadow:0 14px 40px #000a}
+#hl .tag small{display:block;font:700 22px/1.2 Inter;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+#top{position:absolute;left:70px;right:70px;top:120px;display:flex;align-items:center;justify-content:space-between}
+#brand{display:flex;align-items:center;gap:18px;font:900 34px/1 Inter;letter-spacing:.14em}
+#brand img{width:72px;height:72px;border-radius:18px;box-shadow:0 0 24px #3ee8ff44}
+#brand span{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+#fmt{padding:12px 24px;border-radius:999px;border:2px solid #3ee8ff66;background:#3ee8ff14;color:var(--cy);font:800 26px/1 Inter;letter-spacing:.16em;text-transform:uppercase}
+#head{position:absolute;left:60px;right:60px;top:250px;text-align:center;font:900 104px/1.02 Inter;letter-spacing:-.035em;text-shadow:0 6px 30px #000c}
+#head em{font-style:normal;background:linear-gradient(90deg,var(--au),#ff8f5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#src{position:absolute;left:0;right:0;top:500px;text-align:center;font:600 26px/1 'JetBrains Mono',monospace;color:var(--mut);letter-spacing:.02em}
+#src b{color:var(--cy);font-weight:700}
+#cards{position:absolute;left:70px;right:70px;top:1180px;display:flex;gap:24px;justify-content:center}
+.card{flex:0 1 440px;padding:24px 28px;border-radius:26px;background:#0d1424e8;border:3px solid #3ee8ff55;box-shadow:0 18px 50px #000b}
+.card .k{font:800 26px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.card .v{margin-top:12px;font:800 46px/1.05 Inter;letter-spacing:-.02em}
+.card.ok{border-color:#4ade80aa}.card.ok .k{color:var(--ok)}
+.card.bad{border-color:#ff5d6caa}.card.bad .k{color:var(--bad)}
+#cap{position:absolute;left:80px;right:80px;top:1420px;text-align:center;font:900 80px/1.1 Inter;letter-spacing:-.02em;
+  -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 8px 24px #000}
+#cap span{color:#fff;display:inline-block;margin:0 .14em}
+#cap span.on{color:var(--au);transform:scale(1.08)}
+#bar{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0;text-align:center;background:#070a12b8}
+#end img{width:260px;height:260px;border-radius:56px;box-shadow:0 0 80px #3ee8ff55}
+#end h2{margin:0;font:900 96px/1.02 Inter;letter-spacing:-.035em}
+#end h2 em{font-style:normal;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+#end p{margin:18px 0 0;font:700 40px/1.3 Inter;color:var(--mut)}#end p b{color:var(--ink)}
+#end .pill{margin-top:10px;padding:22px 44px;border-radius:999px;background:linear-gradient(90deg,var(--au),#ff8f5a);color:#14100a;font:900 48px/1 Inter}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div><div id="stage"></div><div id="dots"></div>
+<div id="hl"><div class="ring2"></div><div class="ring"></div><div class="lead"></div><div class="tag"></div></div>
+<div id="top"><div id="brand"><img src="logo.svg"><span>WIRED MIND</span></div><div id="fmt"></div></div>
+<div id="head"></div><div id="src"></div><div id="cards"></div><div id="cap"></div>
+<div id="end"><img src="logo.svg"><h2>Follow for<br><em>one every day</em></h2><div class="pill">＋ Follow</div><p>Every pin explained free<br><b>IoT Visualized · link in bio</b></p></div>
+<div id="bar"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const KIND = {power:'#c9a45c',gnd:'#6d695f',gpio:'#8fb8a8',analog:'#9fc6e0',input:'#7aa2d6',strap:'#d98b4f',flash:'#c9644c',uart:'#b59bd6',ctl:'#ece7dd',
+  sig_in:'#8fb8a8',sig_out:'#e2c387',io:'#9fd0b8',nc:'#3d3a35',lead:'#b9b2a6',anode:'#e2876b',cathode:'#7d8aa0'};
+const W = 1080, H = 1920, $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeOut = u => 1 - Math.pow(1 - clamp(u), 3);
+
+window.boot = async S => {
+  const { spec, tl, pins, modelUrl, total } = S;
+  $('#fmt').textContent = spec.format;
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1); r.setSize(W, H); r.setClearColor(0, 0);
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+  $('#stage').appendChild(r.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight('#fff1dc', 1.5); key.position.set(30, 60, 40); scene.add(key);
+  const rim = new THREE.DirectionalLight('#3ee8ff', 1.1); rim.position.set(-40, 20, -50); scene.add(rim);
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.5, 3000);
+  cam.setViewOffset(W, H, 0, 0.06 * H, W, H);          // the subject sits a little above centre, clear of the captions
+
+  const g = await new Promise((ok, no) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(modelUrl, ok, undefined, no));
+  const m = g.scene; scene.add(m);
+  const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+  const radius = size.length() / 2;
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius * 1.4, 96), new THREE.MeshBasicMaterial({ color: '#3ee8ff', transparent: true, opacity: .05 }));
+  disc.rotation.x = -Math.PI / 2; disc.position.set(mid.x, box.min.y - .5, mid.z); scene.add(disc);
+
+  const anchors = {}, byPin = new Map(pins.map(p => [p.id, p]));
+  m.traverse(o => { if (o.name && (o.name.startsWith('P__') || o.name.startsWith('C__'))) anchors[o.name] = o; });
+  const pos = n => anchors[n].getWorldPosition(new THREE.Vector3());
+  const tip = id => { const o = m.getObjectByName(id + '_pin');
+    if (!o) return pos('P__' + id);
+    const bb = new THREE.Box3().setFromObject(o), c = bb.getCenter(new THREE.Vector3()); c.y = bb.max.y; return c; };
+  const dotEls = Object.keys(anchors).filter(n => n.startsWith('P__') && byPin.has(n.slice(3))).map(n => {
+    const e = document.createElement('div'); e.className = 'dot'; e.style.background = KIND[byPin.get(n.slice(3)).kind] || '#888';
+    return [n, e];
+  });
+
+  const d0 = new THREE.Vector3(...(spec.camera || S.camera || [1, 1.4, 1.2])).normalize();
+  const az0 = Math.atan2(d0.x, d0.z), el0 = Math.asin(d0.y);
+  const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(15)) * W / H);
+  const fit = radius / Math.sin(hf) * 1.02;
+  const deg = THREE.MathUtils.degToRad;
+  const shot = c => {
+    const s = { az: deg(c.az || 0), el: el0 + deg(c.el || 0) };
+    if (c.pin) Object.assign(s, { target: tip(c.pin), dist: fit * .42 * (c.zoom || 1) });
+    else if (c.part) Object.assign(s, { target: pos('C__' + c.part), dist: fit * .6 * (c.zoom || 1) });
+    else Object.assign(s, { target: mid.clone(), dist: fit * (c.zoom || 1) });
+    return s;
+  };
+  const shots = spec.beats.map(b => shot(b.cam || {}));
+  const heads = []; let h = ''; spec.beats.forEach(b => { if (b.head) h = b.head; heads.push(h); });
+
+  // captions: each beat's words, grouped into short phrases
+  const phrases = tl.map(b => {
+    const out = []; let cur = [];
+    b.words.forEach((w, i) => {
+      cur.push(w);
+      const len = cur.map(x => x.w).join(' ').length;
+      if (/[.,!?:]$/.test(w.w) || cur.length >= 3 || len > 16 || i === b.words.length - 1) { out.push(cur); cur = []; }
+    });
+    return out;
+  });
+
+  const sideOf = {};
+  let lastHead = -1, lastCards = -1, lastPhrase = null;
+  const v = new THREE.Vector3();
+  window.seek = t => {
+    let b = 0; while (b + 1 < tl.length && tl[b + 1].start <= t) b++;
+    const B = spec.beats[b], T = tl[b];
+    // camera: blend from the previous beat's shot over 1.1 s, with a slow global drift so the board is never frozen
+    const k = b ? ease((t - T.start) / 1.1) : 1, A = shots[Math.max(0, b - 1)], C = shots[b];
+    const target = A.target.clone().lerp(C.target, k), dist = A.dist + (C.dist - A.dist) * k;
+    const az = az0 + A.az + (C.az - A.az) * k + deg(2.2) * t, el = A.el + (C.el - A.el) * k;
+    const intro = b === 0 ? 1 + .35 * (1 - easeOut(t / 2.2)) : 1;
+    cam.position.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).multiplyScalar(dist * intro).add(target);
+    cam.lookAt(target);
+    r.render(scene, cam);
+    const proj = p => { v.copy(p).project(cam); return [(v.x * .5 + .5) * W, (-v.y * .5 + .5) * H, v.z]; };
+    if (false) for (const [n, e] of dotEls) { const [x, y, z] = proj(pos(n)); e.style.transform = `translate(${x}px,${y}px)`; e.style.visibility = z > 1 ? 'hidden' : ''; }
+
+    // pin highlight: one continuous appearance per run of beats on the same pin, the tag fixed to one side for the run
+    const pinOf = i => (spec.beats[i] && spec.beats[i].cam || {}).pin;
+    const hlPin = pinOf(b), hl = $('#hl');
+    if (hlPin) {
+      let r0 = b; while (r0 > 0 && pinOf(r0 - 1) === hlPin) r0--;
+      let r1 = b; while (r1 + 1 < tl.length && pinOf(r1 + 1) === hlPin) r1++;
+      const fin = easeOut((t - tl[r0].start - .5) / .4), fout = r1 + 1 < tl.length ? 1 - ease((t - (tl[r1].end - .25)) / .25) : 1;
+      const [x, y] = proj(tip(hlPin)); hl.style.opacity = clamp(fin * fout); hl.style.transform = `translate(${x}px,${y}px)`;
+      const pul = (t * 1.4) % 1; hl.querySelector('.ring2').style.cssText = `transform:scale(${1 + pul * 1.6});opacity:${1 - pul}`;
+      const p = byPin.get(hlPin), tag = hl.querySelector('.tag');
+      const label = `${p.name.replace(/^IO/, 'GPIO')}<small>${p.kind === 'strap' ? 'boot strapping pin' : p.kind}</small>`;
+      if (tag.dataset.l !== label) { tag.innerHTML = label; tag.dataset.l = label; }
+      sideOf[r0] = sideOf[r0] || (x > W / 2 ? -1 : 1);
+      const side = sideOf[r0], tw = tag.offsetWidth, len = 120;
+      tag.style.left = (side > 0 ? 60 + len : -60 - len - tw) + 'px'; tag.style.top = (-140 - tag.offsetHeight / 2) + 'px';
+      const lead = hl.querySelector('.lead'), dx = side * (40 + len), dy = -140;
+      lead.style.width = Math.hypot(dx, dy) + 'px'; lead.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    } else hl.style.opacity = 0;
+
+    // headline
+    if (heads[b] && lastHead !== heads[b]) { const hd = $('#head'); hd.innerHTML = heads[b]; lastHead = heads[b]; let fs = 104; hd.style.fontSize = fs + 'px'; hd.style.textWrap = 'balance';
+      while (hd.scrollHeight > 120 && fs > 72) { fs -= 4; hd.style.fontSize = fs + 'px'; } }
+    let hs = b; while (hs > 0 && !spec.beats[hs].head) hs--;
+    const hu = easeOut((t - tl[hs].start) / .45);
+    $('#head').style.opacity = 0; $('#head').style.cssText = $('#head').style.cssText.replace(/opacity[^;]*;?|transform[^;]*;?/g, '') + `opacity:${B.end ? 0 : hu};transform:translateY(${(1 - hu) * 40}px) scale(${.94 + .06 * hu})`;
+    $('#src').innerHTML = `Source: <b>${spec.source}</b>`; $('#src').style.opacity = B.end ? 0 : easeOut((t - .6) / .5) * .95;
+
+    // fact cards
+    if (lastCards !== b) { $('#cards').innerHTML = (B.cards || []).map(c => `<div class="card ${c.tone || ''}"><div class="k">${c.k}</div><div class="v">${c.v}</div></div>`).join(''); lastCards = b; }
+    [...$('#cards').children].forEach((e, i) => { const u = easeOut((t - T.start - .35 - i * .18) / .4); e.style.cssText = `opacity:${u};transform:translateY(${(1 - u) * 60}px) scale(${.9 + .1 * u})`; });
+
+    // captions: the phrase being spoken, the current word lit
+    const ph = phrases[b].find(p => t < p[p.length - 1].t1 + .05) || phrases[b][phrases[b].length - 1];
+    if (ph !== lastPhrase) { $('#cap').innerHTML = ph.map(w => `<span>${w.w}</span>`).join(''); lastPhrase = ph; }
+    [...$('#cap').children].forEach((e, i) => e.classList.toggle('on', t >= ph[i].t0 && t < ph[i].t1 + .08));
+    const pu = easeOut((t - ph[0].t0 + .08) / .14); $('#cap').style.cssText = `opacity:${B.end ? 0 : 1};transform:scale(${.9 + .1 * pu})`;
+
+    // end card, progress
+    const eu = B.end ? easeOut((t - T.start) / .6) : 0;
+    $('#end').style.opacity = eu; $('#end').style.transform = `scale(${.96 + .04 * eu})`;
+    $('#stage').style.filter = eu ? `blur(${eu * 8}px)` : '';
+    $('#bar').style.width = (t / total * 100) + '%';
+    return true;
+  };
+  await document.fonts.ready;
+  window.seek(0);
+  return { anchors: Object.keys(anchors).length, radius };
+};
+document.title = 'stage-ready';
+</script></body></html>

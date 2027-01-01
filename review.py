@@ -1,0 +1,119 @@
+"""Telegram review queue. send(): the rendered short goes to the owner's chat with Approve / Reject / Redo buttons.
+poll(): reads button presses and replies; only the owner's chat ID is obeyed. Nothing is ever published from here:
+this only flips a short's status to 'approved', which is the one thing publish.py looks for."""
+import json, os, sys, time
+from datetime import datetime, timezone
+from pathlib import Path
+import requests
+
+HERE = Path(__file__).parent
+QUEUE = HERE / "state" / "queue.json"
+
+
+def env(name):
+    if os.environ.get(name): return os.environ[name].strip()
+    for f in HERE.glob("*.env"):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.startswith(name + "="): return line.split("=", 1)[1].strip()
+    raise SystemExit(f"missing {name}")
+
+
+API = lambda m: f"https://api.telegram.org/bot{env('TELEGRAM_BOT_TOKEN')}/{m}"
+OWNER = lambda: int(env("TELEGRAM_CHAT_ID"))
+
+
+def load():
+    return json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else {"offset": 0, "shorts": {}}
+
+
+def save(q):
+    QUEUE.parent.mkdir(exist_ok=True); QUEUE.write_text(json.dumps(q, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def answer(cid, text):
+    """Pop-up acknowledgement of a tap. Telegram only accepts it within seconds and we poll every few minutes, so it is best-effort;
+    the caption edit below is the real confirmation."""
+    try: tg("answerCallbackQuery", callback_query_id=cid, text=text)
+    except RuntimeError: pass
+
+
+def tg(method, files=None, **data):
+    for k, v in list(data.items()):
+        if isinstance(v, (dict, list)): data[k] = json.dumps(v)
+    r = requests.post(API(method), data=data, files=files, timeout=300).json()
+    if not r.get("ok"): raise RuntimeError(f"telegram {method}: {r}")
+    return r["result"]
+
+
+BUTTONS = lambda sid: {"inline_keyboard": [[{"text": "✅ Approve", "callback_data": f"ok:{sid}"}, {"text": "❌ Reject", "callback_data": f"no:{sid}"}],
+                                           [{"text": "🔁 Redo with notes", "callback_data": f"redo:{sid}"}]]}
+
+
+def caption(s, status=None):
+    tags = " ".join(s.get("hashtags", []))
+    head = {"approved": "✅ APPROVED, queued to post", "rejected": "❌ Rejected, will not post", "redo": "🔁 Redo requested",
+            "posted": "📤 Posted"}.get(status or s["status"], "🆕 Needs your review")
+    facts = "\n".join(f"• {f['source']}{' · ' + f['ref'][:60] if f.get('ref') else ''}" for f in s.get("facts", [])[:3])
+    return (f"{head}\n\n<b>{s['title']}</b>\n{s.get('description', '')}\n{tags}\n\n"
+            f"Format: {s.get('format')} · {s.get('duration', 0):.0f}s · music: {s.get('music', '-')}\nSources:\n{facts}")[:1024]
+
+
+def send(out_dir):
+    """Queue one rendered short (out/<id>/ with short.mp4 + meta.json + spec.json) for review."""
+    out = Path(out_dir); meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+    spec = json.loads((out / "spec.json").read_text(encoding="utf-8")) if (out / "spec.json").exists() else {}
+    q = load(); sid = meta["id"]
+    s = {"id": sid, "status": "pending", "title": spec.get("title") or meta.get("title"), "description": spec.get("description", ""),
+         "hashtags": spec.get("hashtags", []), "format": spec.get("format"), "topic": spec.get("topic"), "facts": spec.get("facts", []),
+         "music": meta.get("music"), "duration": meta.get("duration", 0), "created": datetime.now(timezone.utc).isoformat(), "posted": {}}
+    with open(out / "short.mp4", "rb") as f:
+        m = tg("sendVideo", chat_id=OWNER(), caption=caption(s), parse_mode="HTML", supports_streaming=True, width=1080, height=1920,
+               duration=int(s["duration"]), reply_markup=BUTTONS(sid), files={"video": ("short.mp4", f, "video/mp4")})
+    s["msg_id"], s["file_id"] = m["message_id"], m["video"]["file_id"]
+    q["shorts"][sid] = s; save(q)
+    print("sent for review:", sid)
+
+
+def poll():
+    """Apply button presses and redo notes from the owner. Returns the list of changes."""
+    q, changes = load(), []
+    ups = tg("getUpdates", offset=q["offset"], timeout=0, allowed_updates=["callback_query", "message"])
+    for u in ups:
+        q["offset"] = u["update_id"] + 1
+        if "callback_query" in u:
+            cq = u["callback_query"]
+            if cq["from"]["id"] != OWNER():
+                answer(cq["id"], "Not allowed."); continue
+            act, sid = cq["data"].split(":", 1); s = q["shorts"].get(sid)
+            if not s or s["status"] == "posted":
+                answer(cq["id"], "Already handled."); continue
+            s["status"] = {"ok": "approved", "no": "rejected", "redo": "redo"}[act]
+            s["decided"] = datetime.now(timezone.utc).isoformat()
+            answer(cq["id"], {"approved": "Approved. It will post at the next slot.",
+                                                                         "rejected": "Rejected. It will not be posted.",
+                                                                         "redo": "Reply to the video with what to change."}[s["status"]])
+            kb = BUTTONS(sid) if s["status"] != "approved" else {"inline_keyboard": [[{"text": "↩️ Undo approval", "callback_data": f"no:{sid}"}]]}
+            try: tg("editMessageCaption", chat_id=OWNER(), message_id=s["msg_id"], caption=caption(s), parse_mode="HTML", reply_markup=kb)
+            except RuntimeError as e:
+                if "not modified" not in str(e): raise
+            changes.append((sid, s["status"])); save(q)
+        elif "message" in u:
+            msg = u["message"]
+            if msg["chat"]["id"] != OWNER(): continue
+            rt = (msg.get("reply_to_message") or {}).get("message_id")
+            s = next((x for x in q["shorts"].values() if x.get("msg_id") == rt), None)
+            if s and msg.get("text"):
+                s["status"], s["notes"] = "redo", msg["text"]
+                tg("sendMessage", chat_id=OWNER(), reply_to_message_id=s["msg_id"], text="Got it. I'll remake this one with your notes and send it again.")
+                changes.append((s["id"], "redo"))
+    save(q)
+    return changes
+
+
+def tell(text):
+    tg("sendMessage", chat_id=OWNER(), text=text, parse_mode="HTML", disable_web_page_preview=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "send": send(sys.argv[2])
+    elif sys.argv[1] == "poll": print(poll())

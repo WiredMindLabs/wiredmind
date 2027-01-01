@@ -1,0 +1,138 @@
+{
+ "id": "0001-esp32-gpio12",
+ "format": "pin trap",
+ "part": "esp32-devkitc",
+ "voice": "af_heart",
+ "speed": 1.15,
+ "title": "Your ESP32 won't boot? Check GPIO12 #shorts",
+ "facts": [
+  {
+   "text": "strap-12",
+   "ref": "Section 3.2, Table 3-1",
+   "source": "ESP32 Series Datasheet v5.3"
+  }
+ ],
+ "source": "ESP32 datasheet · Section 3.2, Table 3-1",
+ "beats": [
+  {
+   "say": "Your ESP32 won't boot, and the code is fine.",
+   "show": "Your ESP32 won't boot, and the code is fine.",
+   "head": "ESP32 won't <em>boot?</em>",
+   "cam": {
+    "view": "overview"
+   }
+  },
+  {
+   "say": "Check GPIO twelve.",
+   "show": "Check GPIO12.",
+   "head": "Check <em>GPIO12</em>",
+   "cam": {
+    "pin": "J2_13"
+   }
+  },
+  {
+   "say": "At reset, the chip reads this one pin to pick its flash voltage.",
+   "show": "At reset, the chip reads this one pin to pick its flash voltage.",
+   "cards": [
+    {
+     "k": "Strapping pin",
+     "v": "read once, at reset"
+    }
+   ],
+   "cam": {
+    "pin": "J2_13",
+    "az": 18
+   }
+  },
+  {
+   "say": "Low means three point three volts. High means one point eight.",
+   "show": "Low means 3.3 V. High means 1.8 V.",
+   "cards": [
+    {
+     "k": "LOW",
+     "v": "3.3 V flash",
+     "tone": "ok"
+    },
+    {
+     "k": "HIGH",
+     "v": "1.8 V flash",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "pin": "J2_13",
+    "az": 30
+   }
+  },
+  {
+   "say": "The WROOM-32 module on this board has three point three volt flash.",
+   "show": "The WROOM-32 module on this board has 3.3 V flash.",
+   "cards": [
+    {
+     "k": "This board",
+     "v": "3.3 V flash"
+    }
+   ],
+   "cam": {
+    "part": "module",
+    "az": -15
+   }
+  },
+  {
+   "say": "So if a sensor pulls GPIO twelve high at power-up, the flash gets the wrong voltage, and the board won't start, or won't flash.",
+   "show": "So if a sensor pulls GPIO12 high at power-up, the flash gets the wrong voltage, and the board won't start, or won't flash.",
+   "head": "HIGH at boot = <em>no boot</em>",
+   "cards": [
+    {
+     "k": "Sensor pulls HIGH",
+     "v": "1.8 V picked",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "pin": "J2_13",
+    "az": -20,
+    "zoom": 0.8
+   }
+  },
+  {
+   "say": "The fix: keep GPIO twelve low, or floating, at reset. It already has an internal pull-down.",
+   "show": "The fix: keep GPIO12 low, or floating, at reset. It already has an internal pull-down.",
+   "head": "The <em>fix</em>",
+   "cards": [
+    {
+     "k": "At reset",
+     "v": "LOW or floating",
+     "tone": "ok"
+    },
+    {
+     "k": "Built in",
+     "v": "pull-down"
+    }
+   ],
+   "cam": {
+    "pin": "J2_13",
+    "az": 10
+   }
+  },
+  {
+   "say": "Every ESP32 pin, explained for free. Link in bio.",
+   "show": "Every ESP32 pin, explained for free. Link in bio.",
+   "end": true,
+   "cam": {
+    "view": "overview",
+    "az": 40
+   }
+  }
+ ],
+ "description": "GPIO12 picks the ESP32's flash voltage at reset.\nPull it high and a 3.3 V flash module won't boot.",
+ "hashtags": [
+  "#esp32",
+  "#electronics",
+  "#arduino",
+  "#iot",
+  "#microcontroller",
+  "#maker"
+ ],
+ "topic": "chip:esp32:strap-12"
+}

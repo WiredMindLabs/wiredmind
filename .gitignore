@@ -1,0 +1,12 @@
+client_secret.json
+token*.json
+.venv/
+__pycache__/
+out/
+*.env
+shorts_local/
+*.wav
+assets/music/*.mp3.part
+site/
+setup_github.ps1
+iotv/

@@ -1,0 +1,66 @@
+{
+ "offset": 413605610,
+ "shorts": {
+  "0001-esp32-gpio12": {
+   "id": "0001-esp32-gpio12",
+   "status": "rejected",
+   "title": "Your ESP32 won't boot? Check GPIO12 #shorts",
+   "description": "GPIO12 picks the ESP32's flash voltage at reset.\nPull it high and a 3.3 V flash module won't boot.",
+   "hashtags": [
+    "#esp32",
+    "#electronics",
+    "#arduino",
+    "#iot",
+    "#microcontroller",
+    "#maker"
+   ],
+   "format": "pin trap",
+   "topic": "chip:esp32:strap-12",
+   "facts": [
+    {
+     "text": "strap-12",
+     "ref": "Section 3.2, Table 3-1",
+     "source": "ESP32 Series Datasheet v5.3"
+    }
+   ],
+   "music": "Future Setting A.mp3",
+   "duration": 38.77,
+   "created": "2026-12-31T20:36:48.820342+00:00",
+   "posted": {},
+   "msg_id": 3,
+   "file_id": "BAACAgUAAxkDAAMDaza85uMQ79mOZB4aTyqpQLBzAT0AApwkAALMQLFVfkUZ-SUYDMM9BA",
+   "decided": "2026-12-31T20:39:16.514690+00:00",
+   "notes": "cancelled by owner: made before the follow/comment ending"
+  },
+  "0002-lolin-d1-mini": {
+   "id": "0002-lolin-d1-mini",
+   "status": "rejected",
+   "title": "The GPIO15 Trap on the ESP8266 #shorts",
+   "description": "GPIO15 must be pulled low for the ESP8266 to boot.\nHere is what happens if it is held high.",
+   "hashtags": [
+    "#esp8266",
+    "#d1mini",
+    "#electronics",
+    "#microcontroller",
+    "#embeddedsystems",
+    "#maker"
+   ],
+   "format": "pin trap",
+   "topic": "chip:esp8266:strap-15",
+   "facts": [
+    {
+     "text": "Boot level: GPIO15 (MTDO): Must be pulled low at boot (straight to GND or an external pull-down). Held high, the esptool docs say nothing on the ESP8266 will work as expected: it will not boot from flash. A sensor or pull-up on it is a boot failure.",
+     "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO15); datasheet Table 2-1 (pin 13, MTDO = GPIO15)",
+     "source": "esptool v4.8.1: Boot Mode Selection (ESP8266)"
+    }
+   ],
+   "music": "Electronic A Groove Out.mp3",
+   "duration": 28.15,
+   "created": "2026-12-31T21:01:02.994836+00:00",
+   "posted": {},
+   "msg_id": 4,
+   "file_id": "BAACAgUAAxkDAAMEazbCkVLFPCq4_PhGFnYHnVKoOEsAAqAkAALMQLFVFlH7rG9908o9BA",
+   "notes": "cancelled by owner: made before the follow/comment ending"
+  }
+ }
+}
