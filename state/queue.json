@@ -123,7 +123,7 @@
   },
   "0004-hc-sr501": {
    "id": "0004-hc-sr501",
-   "status": "redo",
+   "status": "replaced",
    "title": "How PIR Motion Sensors Work #shorts",
    "description": "Here is how PIR sensors detect movement using body heat.\nLearn how the HC-SR501 triggers and why it needs time to settle.",
    "hashtags": [
@@ -169,7 +169,7 @@
   },
   "0006-tsop38238": {
    "id": "0006-tsop38238",
-   "status": "redo",
+   "status": "replaced",
    "title": "How IR Receivers Work #shorts",
    "description": "Learn how IR receivers process remote signals.\nSimple breakdown of how infrared receivers work.",
    "hashtags": [
@@ -237,10 +237,19 @@
    "music": "Electro Softie.mp3",
    "duration": 29.14,
    "created": "2027-01-01T12:41:22.782801+00:00",
-   "posted": {},
+   "posted": {
+    "youtube": {
+     "url": "https://youtube.com/shorts/g88bjIX63C4",
+     "at": "2027-01-01T15:00:39.332937+00:00"
+    }
+   },
    "msg_id": 14,
    "file_id": "BAACAgUAAxkDAAMOazee9TKYhVwdX3GtE0uusFEBH5EAArgjAALMQLlV83oUVEuTnHI9BA",
-   "decided": "2027-01-01T14:09:45.066610+00:00"
+   "decided": "2027-01-01T14:09:45.066610+00:00",
+   "errors": {
+    "instagram": "ig container: {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'A3MKzDrxqqTKSDwziWrQD_Y'}}",
+    "x": "x init: {'title': 'Forbidden', 'type': 'about:blank', 'status': 403, 'detail': 'Forbidden'}"
+   }
   },
   "0008-ldr-gl5528": {
    "id": "0008-ldr-gl5528",
@@ -286,6 +295,212 @@
    "msg_id": 15,
    "file_id": "BAACAgUAAxkDAAMPazegqUfy3GD-Jlokky61nB5w4Z8AArkjAALMQLlV-vZ0LIHT7vE9BA",
    "decided": "2027-01-01T14:09:45.066610+00:00"
+  },
+  "2701011940-1-hc-sr501": {
+   "id": "2701011940-1-hc-sr501",
+   "status": "pending",
+   "title": "How HC-SR501 PIR Motion Sensors Work #shorts",
+   "description": "Learn how PIR motion sensors detect body heat and trigger outputs.\nExplore HC-SR501 specs and key timing behaviors.",
+   "hashtags": [
+    "electronics",
+    "microcontroller",
+    "sensors",
+    "arduino",
+    "diy",
+    "maker"
+   ],
+   "format": "how it works",
+   "topic": "how:hc-sr501",
+   "facts": [
+    {
+     "text": "PIR sensors are commonly used in security alarms and automatic lighting applications.",
+     "ref": "",
+     "source": "Wikipedia: Passive infrared sensor"
+    },
+    {
+     "text": "Detects people and animals by the infrared their bodies give off. When something warm moves across its view, the output goes high for a time you set.",
+     "ref": "",
+     "source": "IoT Visualized: HC-SR501 PIR motion sensor"
+    },
+    {
+     "text": "After power-up it needs up to a minute to settle; early triggers are not real.",
+     "ref": "",
+     "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+    },
+    {
+     "text": "After each trigger it ignores motion for a few seconds (a blocking period).",
+     "ref": "",
+     "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+    }
+   ],
+   "music": "Electro Softie.mp3",
+   "duration": 31.28,
+   "created": "2027-01-01T14:26:33.852930+00:00",
+   "posted": {},
+   "msg_id": 17,
+   "file_id": "BAACAgUAAxkDAAMRaze3nSuddXSOh-Ty1Q_MYGn6HLsAAikkAALMQLlVlPjYikVIqCk9BA",
+   "replaces": "0004-hc-sr501"
+  },
+  "2701011940-2-tsop38238": {
+   "id": "2701011940-2-tsop38238",
+   "status": "pending",
+   "title": "How IR Receivers Decode TV Remotes #shorts",
+   "description": "Learn how 38 kHz infrared receivers detect signals from TV remotes.\nHere is how the TSOP38238 sensor handles carrier frequencies and pinout.",
+   "hashtags": [
+    "#electronics",
+    "#microcontroller",
+    "#arduino",
+    "#sensors",
+    "#diy",
+    "#stem"
+   ],
+   "format": "how it works",
+   "topic": "how:tsop38238",
+   "facts": [
+    {
+     "text": "Present-day remote controls are commonly consumer infrared devices which send digitally coded pulses of infrared radiation.",
+     "ref": "",
+     "source": "Wikipedia: Remote control"
+    },
+    {
+     "text": "Reads TV remotes. It only responds to infrared flashing at 38 kHz and turns the bursts into clean digital pulses.",
+     "ref": "",
+     "source": "IoT Visualized: IR receiver (TSOP38238)"
+    },
+    {
+     "text": "Pin orders differ between IR receivers (some are GND-VS-OUT). This one is OUT, GND, VS.",
+     "ref": "",
+     "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+    },
+    {
+     "text": "Remotes using other carriers (36 or 40 kHz) still work at short range, but weaker.",
+     "ref": "",
+     "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+    }
+   ],
+   "music": "Electronic A Groove Out.mp3",
+   "duration": 33.95,
+   "created": "2027-01-01T14:18:59.091107+00:00",
+   "posted": {},
+   "msg_id": 16,
+   "file_id": "BAACAgUAAxkDAAMQaze11hYaIe4fojlB69aSD8eo6hAAAhwkAALMQLlVlVjku2GZSZE9BA",
+   "replaces": "0006-tsop38238"
+  },
+  "2701011940-3-jwst": {
+   "id": "2701011940-3-jwst",
+   "status": "pending",
+   "title": "Aligning Space Mirrors to 10 Nanometers #shorts",
+   "description": "How the James Webb Space Telescope adjusts its optics in deep space.\n132 motors work with wavefront sensing for extreme precision.",
+   "hashtags": [
+    "jwst",
+    "space",
+    "astronomy",
+    "engineering",
+    "telescope",
+    "tech"
+   ],
+   "format": "engineering",
+   "topic": "eng:jwst:s4",
+   "facts": [
+    {
+     "text": "Image plane wavefront sensing via phase retrieval is used to position the mirror segments at the correct locations using precise actuators.",
+     "ref": "story",
+     "source": "Wikipedia: James Webb Space Telescope",
+     "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+    },
+    {
+     "text": "The Webb telescope uses 132 small actuation motors to position and adjust the optics. The actuators can position the mirror with 10 nanometer accuracy.",
+     "ref": "story",
+     "source": "Wikipedia: James Webb Space Telescope",
+     "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+    },
+    {
+     "text": "The James Webb Space Telescope (JWST) is a space telescope designed to conduct infrared astronomy.",
+     "ref": "context",
+     "source": "Wikipedia: James Webb Space Telescope",
+     "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+    }
+   ],
+   "music": "Electro Chill A.mp3",
+   "duration": 35.78,
+   "created": "2027-01-01T14:30:10.281571+00:00",
+   "posted": {},
+   "msg_id": 18,
+   "file_id": "BAACAgUAAxkDAAMSaze4dQW8oHhGrNrpfFSL-fTou5wAAiokAALMQLlVLTgPqsFW-zs9BA"
+  },
+  "2701012003-1-arduino-uno-r4-wifi": {
+   "id": "2701012003-1-arduino-uno-r4-wifi",
+   "status": "pending",
+   "title": "Watch That ESP Header Voltage #shorts",
+   "description": "Keep your board safe by watching the voltage levels.\nLearn how to avoid damaging your hardware.",
+   "hashtags": [
+    "Arduino",
+    "Electronics",
+    "Microcontroller",
+    "Hardware",
+    "Maker"
+   ],
+   "format": "pin trap",
+   "topic": "chip:ra4m1:esp",
+   "facts": [
+    {
+     "text": "3.3 V ESP32-S3 pins: keep away from the 5 V pins: The ESP header goes straight to the ESP32-S3, which runs at 3.3 V while the RA4M1 side is 5 V. Arduino warns that these pins must not touch any RA4M1 pin or the board can be damaged. IO42 and IO41 are the MTMS/MTDI debug pins, TXD0/RXD0 the serial pins, and DOWNLOAD the boot-mode pin.",
+     "ref": "Arduino ABX00087 Section 6.1 ESP Header; Section 11.2 Pin Voltage",
+     "source": "UNO R4 WiFi datasheet ABX00087 (Arduino)"
+    }
+   ],
+   "music": "Electro Softie.mp3",
+   "duration": 29.03,
+   "created": "2027-01-01T14:53:52.097926+00:00",
+   "posted": {},
+   "msg_id": 21,
+   "file_id": "BAACAgUAAxkDAAMVaze-A7TXfEjkfxjRuMwQepgnqvoAAkIkAALMQLlV19IZFq9p8Bo9BA"
+  },
+  "2701012003-2-hc-sr04": {
+   "id": "2701012003-2-hc-sr04",
+   "status": "pending",
+   "title": "How does your car know the wall is there? #shorts",
+   "description": "See how ultrasonic distance sensors work.\nLearn the basics of the HC-SR04.",
+   "hashtags": [
+    "electronics",
+    "microcontroller",
+    "sensors",
+    "maker",
+    "diy"
+   ],
+   "format": "how it works",
+   "topic": "how:hc-sr04",
+   "facts": [
+    {
+     "text": "These systems feature ultrasonic proximity detectors to measure the distances to nearby objects via sensors located in the front and/or rear bumper fascias.",
+     "ref": "",
+     "source": "Wikipedia: Parking sensor"
+    },
+    {
+     "text": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+     "ref": "",
+     "source": "IoT Visualized: HC-SR04"
+    },
+    {
+     "text": "ECHO outputs 5 V. Into an ESP32 or Pi it needs a divider, for example 1 kOhm then 2 kOhm to ground, read from the middle.",
+     "ref": "",
+     "source": "IoT Visualized notes on the HC-SR04"
+    },
+    {
+     "text": "Soft, angled or very small objects scatter the sound and read as nothing or as maximum range.",
+     "ref": "",
+     "source": "IoT Visualized notes on the HC-SR04"
+    }
+   ],
+   "music": "Electro Chill A.mp3",
+   "duration": 25.09,
+   "created": "2027-01-01T14:42:29.817302+00:00",
+   "posted": {},
+   "msg_id": 19,
+   "file_id": "BAACAgUAAxkDAAMTaze7WaXHbPc3p8IaY-EkDDYEJZgAAjwkAALMQLlVJ8EXixGdzeE9BA"
   }
- }
+ },
+ "slots_done": [
+  "2027-01-01 20:30"
+ ]
 }
