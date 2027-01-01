@@ -1,132 +1,68 @@
 [
  {
-  "hook": "NASA built a space station out of a leftover rocket stage",
-  "payoff": "Skylab was constructed from a repurposed Saturn V third stage (the S-IVB), a dry workshop, and took the place of the stage during launch.",
+  "hook": "How do you vacuum water in a zero-g shower?",
+  "payoff": "Skylab used a cylindrical curtain and a vacuum system with a centrifugal separator to capture water droplets and prevent electrical shorts.",
   "quotes": [
-   "Skylab was constructed from a repurposed Saturn V third stage (the S-IVB), a dry workshop, and took the place of the stage during launch."
+   "Skylab had a zero-gravity shower system in the work and experiment section of the Orbital Workshop designed and built at the Manned Spaceflight Center. It had a cylindrical curtain that went from floor to ceiling and a vacuum system to suck away water.",
+   "One of the big concerns with bathing in space was control of droplets of water so that they did not cause an electrical short by floating into the wrong area. The vacuum water system was thus integral to the shower. The vacuum fed to a centrifugal separator, filter, and collection bag to allow the system to vacuum up the fluids."
+  ],
+  "visual": "x-ray on a part",
+  "part": "shower system",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "What happens when a 70-kilogram gyroscope spins at 8,950 RPM?",
+  "payoff": "Skylab used three control-moment gyroscopes to detect and control the orientation of the station.",
+  "quotes": [
+   "From NASA SP-400 Skylab, Our First Space Station, \"each Skylab control-moment gyroscope consisted of a motor-driven rotor, electronics assembly, and power inverter assembly. The 21-inch-diameter (530 mm) rotor weighed 155 pounds (70 kg) and rotated at approximately 8950 revolutions per minute\".",
+   "There were three control moment gyroscopes on Skylab, but only two were required to maintain pointing. The control and sensor gyroscopes were part of a system that help detect and control the orientation of the station in space."
+  ],
+  "visual": "spinning part",
+  "part": "control-moment gyroscopes",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "How do you operate a computer with only eight number keys?",
+  "payoff": "The Digital Address System used base-8 octal numbers zero through seven, plus enter and clear keys, to send commands to the computer.",
+  "quotes": [
+   "The system had a user interface that consisted of a display, ten buttons, and a three-position switch. Because the numbers were in octal (base-8), it only had numbers zero to seven (8 keys), and the other two keys were enter and clear.",
+   "The user interface was called the Digital Address System (DAS) and could send commands to the computer's command system."
+  ],
+  "visual": "in space",
+  "part": "computer user interface",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Why did Skylab need five massive aluminum vaults in space?",
+  "payoff": "Five aluminum vaults, including a 2,398-pound safe in the workshop, were used to protect photographic film from radiation.",
+  "quotes": [
+   "To protect a wide variety of films, used for a variety of experiments and for astronaut photography, there were five film vaults. There were four smaller film vaults in the Multiple Docking Adapter, mainly because the structure could not carry enough weight for a single larger film vault. The orbital workshop could handle a single larger safe, which is also more efficient for shielding.",
+   "The large vault in the orbital workshop had an empty mass of 2,398 pounds (1,088 kg). The four smaller vaults had combined mass of 1,545 lb (701 kg). The primary construction material of all five safes was aluminum."
+  ],
+  "visual": "exploded view",
+  "part": "film vaults",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "How do you pack an entire space station inside a rocket stage?",
+  "payoff": "Skylab was constructed from a repurposed Saturn V third stage, converting the hydrogen fuel tank into a dry workshop.",
+  "quotes": [
+   "The manifestation of the Apollo Applications Program, Skylab was constructed from a repurposed Saturn V third stage (the S-IVB), a dry workshop, and took the place of the stage during launch.",
+   "The Saturn V's third stage was removed and replaced with Skylab, but with the controlling instrument unit remaining in its standard position."
   ],
   "visual": "staging",
   "part": "S-IVB third stage",
   "url": "https://en.wikipedia.org/wiki/Skylab"
  },
  {
-  "hook": "This 1970s space station was roomier than the modern ISS",
-  "payoff": "The central Orbital Workshop, at 270 m3, dwarfed subsequent station modules, including the largest on the International Space Station (ISS), Kibō, at 150 m3.",
+  "hook": "What stops a space station from melting when its sun shield rips off?",
+  "payoff": "The crew deployed a parasol-like sunshade through an internal instrument port to lower station temperatures.",
   "quotes": [
-   "the central Orbital Workshop, at 270 m3, dwarfed subsequent station modules, including the largest on the International Space Station (ISS), Kibō, at 150 m3."
+   "The station was damaged during launch when the micrometeoroid shield tore away from the workshop, taking one of the main solar panel arrays with it and jamming the other main array.",
+   "The crew deployed a parasol-like sunshade through a small instrument port from the inside of the station, bringing station temperatures down to acceptable levels and preventing overheating"
   ],
-  "visual": "scale ruler",
-  "part": "orbital workshop",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Astronauts saved a melting space station with a giant parasol",
-  "payoff": "The crew deployed a parasol-like sunshade through a small instrument port from the inside of the station to prevent overheating.",
-  "quotes": [
-   "The crew deployed a parasol-like sunshade through a small instrument port from the inside of the station, bringing station temperatures down to acceptable levels and preventing overheating that would have melted the plastic insulation inside the station and released poisonous gases."
-  ],
-  "visual": "in space",
-  "part": "sunshade",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Taking a shower in space once took two and a half hours",
-  "payoff": "A Skylab shower took about two and a half hours, including the time to set up the shower and dissipate used water.",
-  "quotes": [
-   "A Skylab shower took about two and a half hours, including the time to set up the shower and dissipate used water."
-  ],
-  "visual": "in space",
-  "part": "zero-gravity shower system",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "NASA used a massive fuel tank as a giant trash can",
-  "payoff": "The S-IVB's 73,280-liter liquid oxygen tank was used to store trash and wastewater, passed through an airlock.",
-  "quotes": [
-   "The S-IVB's 73,280 liters (16,120 imp gal; 19,360 U.S. gal) liquid oxygen tank below the Orbital Work Shop was used to store trash and wastewater, passed through an airlock."
-  ],
-  "visual": "exploded view",
-  "part": "liquid oxygen tank",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Tying your shoes in zero gravity is a brutal abdominal workout",
-  "payoff": "Astronauts found that bending over in weightlessness to put on socks or tie shoelaces strained their abdominal muscles.",
-  "quotes": [
-   "Astronauts also found that bending over in weightlessness to put on socks or tie shoelaces strained their abdominal muscles."
-  ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Sometimes high-tech space repairs just require a heavy hammer",
-  "payoff": "The Skylab 2 crew fixed one item during EVA by hitting it with a hammer.",
-  "quotes": [
-   "The Skylab 2 crew fixed one item during EVA by, reportedly, \"hit[ting] it with [a] hammer\"."
-  ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Space radiation is so strong it can ruin camera film instantly",
-  "payoff": "There were five film vaults to protect a wide variety of films used for experiments and photography.",
-  "quotes": [
-   "To protect a wide variety of films, used for a variety of experiments and for astronaut photography, there were five film vaults."
-  ],
-  "visual": "x-ray on a part",
-  "part": "film vaults",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Australia once fined NASA $400 for littering from space",
-  "payoff": "The Shire of Esperance light-heartedly fined NASA A$400 for littering after Skylab debris landed in their territory.",
-  "quotes": [
-   "The Shire of Esperance light-heartedly fined NASA A$400 for littering, and while the fine was indeed written off three months later, it was nonetheless eventually paid on behalf of NASA in April 2009"
-  ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "This mission marked the end of the slide rule era",
-  "payoff": "Skylab crews were equipped with hand-held electronic scientific calculators, used in place of slide-rules used on prior missions.",
-  "quotes": [
-   "For personal computing needs Skylab crews were equipped with models of the then new hand-held electronic scientific calculator, which was used in place of slide-rules used on prior space missions as the primary personal computer."
-  ],
-  "visual": "x-ray on a part",
-  "part": "HP-35 calculator",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "NASA almost built a space station inside an active fuel tank",
-  "payoff": "The \"wet workshop\" concept involved venting the S-II second stage of hydrogen fuel in orbit and sliding equipment into it via an inspection hatch.",
-  "quotes": [
-   "On reaching orbit, the S-II second stage would be vented to remove any remaining hydrogen fuel, then the equipment section would be slid into it via a large inspection hatch. This became known as a \"wet workshop\" concept"
-  ],
-  "visual": "exploded view",
-  "part": "S-II second stage",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Imagine receiving a 15-meter long instruction manual every single day",
-  "payoff": "Daily instructions sent via teleprinter were sometimes up to 15 meters long.",
-  "quotes": [
-   "Following lengthy daily instructions (some of which were up to 15 meters long) sent via teleprinter, the crews were often busy enough to postpone sleep."
-  ],
-  "visual": "in space",
-  "part": "teleprinter",
-  "url": "https://en.wikipedia.org/wiki/Skylab"
- },
- {
-  "hook": "Skylab’s main computer used a memory made of tiny iron rings",
-  "payoff": "The TC-1 had a 16,000-word memory based on ferrite memory cores, while the MLU was a read-only tape drive containing backup programs.",
-  "quotes": [
-   "The TC-1 had a 16,000-word memory based on ferrite memory cores, while the MLU was a read-only tape drive that contained a backup of the main computer programs."
-  ],
-  "visual": "x-ray on a part",
-  "part": "IBM System/4Pi TC-1 computer",
+  "visual": "launch",
+  "part": "micrometeoroid shield",
   "url": "https://en.wikipedia.org/wiki/Skylab"
  }
 ]

@@ -142,7 +142,7 @@ def eng_topics():
         sp = Path(__file__).parent / "data" / "eng_stories" / f"{mid}.json"
         fp = Path(__file__).parent / "data" / "eng_facts" / f"{mid}.json"
         if not sp.exists(): continue
-        lead = json.loads(fp.read_text(encoding="utf-8"))[:4] if fp.exists() else []
+        lead = json.loads(fp.read_text(encoding="utf-8"))[:1] if fp.exists() else []   # one line of context; the story carries the short
         rig = m.get("rig", {})
         groups = ["all"] + [f"slice{i}" for i in range(rig.get("slices", 4))] + list(rig.get("groups", {}))
         for k, st in enumerate(json.loads(sp.read_text(encoding="utf-8"))):

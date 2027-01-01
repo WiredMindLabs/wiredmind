@@ -1,142 +1,123 @@
 [
  {
-  "hook": "A planetary alignment happening once every 175 years saved Voyager.",
-  "payoff": "This alignment allowed a craft to reach all outer planets using gravitational assists.",
+  "hook": "How do you record data for decades without wearing out parts?",
+  "payoff": "The Flight Data Subsystem and a single eight-track digital tape recorder provide data handling, with the recorder used for high-rate Plasma Wave Subsystem data.",
   "quotes": [
-   "This alignment allowed a craft to reach all outer planets using gravitational assists."
+   "The Flight Data Subsystem (FDS) and a single eight-track digital tape recorder (DTR) provide the data handling functions.",
+   "The DTR is used to record high-rate Plasma Wave Subsystem (PWS) data, which is played back every six months."
+  ],
+  "visual": "x-ray on a part",
+  "part": "digital tape recorder",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "Can a camera lens survive the vacuum of deep space?",
+  "payoff": "The Imaging Science Subsystem consists of two television-type cameras, each with eight filters in a commandable filter wheel, including a wide-angle lens and a narrow-angle lens.",
+  "quotes": [
+   "The Imaging Science Subsystem consists of two television-type cameras, each with eight filters in a commandable filter wheel mounted in front of the vidicons.",
+   "One has a low resolution 200 mm (7.9 in) focal length wide-angle lens with an aperture of f/3 (the wide-angle camera), while the other uses a higher resolution 1,500 mm (59 in) narrow-angle f/8.5 lens (the narrow-angle camera)."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Imaging Science Subsystem",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "How do you steer a spacecraft billions of miles from home?",
+  "payoff": "The spacecraft use three-axis-stabilized guidance systems that use gyroscopic and accelerometer inputs to point their high-gain antennas towards the Earth and their scientific instruments towards their targets.",
+  "quotes": [
+   "The identical Voyager spacecraft use three-axis-stabilized guidance systems that use gyroscopic and accelerometer inputs to their attitude control computers to point their high-gain antennas towards the Earth and their scientific instruments towards their targets",
+   "The custom-built AACS systems on both craft are identical. It has been erroneously reported on the Internet that the Voyager space probes were controlled by a version of the RCA 1802 (RCA CDP1802 \"COSMAC\" microprocessor), but such claims are not supported by the primary design documents."
+  ],
+  "visual": "spinning part",
+  "part": "guidance system",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "How do you power a probe when sunlight is totally useless?",
+  "payoff": "Electrical power is supplied by three radioisotope thermoelectric generators powered by plutonium-238.",
+  "quotes": [
+   "Electrical power is supplied by three MHW-RTG radioisotope thermoelectric generators (RTGs).",
+   "They are powered by plutonium-238 (distinct from the Pu-239 isotope used in nuclear weapons) and provided approximately 470 W at 30 volts DC when the spacecraft was launched."
   ],
   "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Voyager_program"
- },
- {
-  "hook": "NASA fixed a computer 15 billion miles away with new software.",
-  "payoff": "New software was written to avoid the bad memory block, and engineering data resumed on 20 April 2024.",
-  "quotes": [
-   "New software was written to avoid the bad memory block, and engineering data resumed on 20 April 2024."
-  ],
-  "visual": "x-ray on a part",
-  "part": "Flight Data Subsystem",
-  "url": "https://en.wikipedia.org/wiki/Voyager_program"
- },
- {
-  "hook": "These interstellar probes have less memory than a modern digital watch.",
-  "payoff": "The total number of words among the six computers is about 32K.",
-  "quotes": [
-   "The total number of words among the six computers is about 32K."
-  ],
-  "visual": "x-ray on a part",
-  "part": "Computer Command System",
-  "url": "https://en.wikipedia.org/wiki/Voyager_program"
- },
- {
-  "hook": "Voyager is slowly dying because its nuclear batteries lose power annually.",
-  "payoff": "Plutonium-238 decays with a half-life of 87.74 years, so RTGs using Pu-238 will lose a factor of 1−0.5(1/87.74) = 0.79% of their power output per year.",
-  "quotes": [
-   "Plutonium-238 decays with a half-life of 87.74 years, so RTGs using Pu-238 will lose a factor of 1−0.5(1/87.74) = 0.79% of their power output per year."
-  ],
-  "visual": "exploded view",
   "part": "radioisotope thermoelectric generators",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  },
  {
-  "hook": "This computer has been running continuously since 1977 without a reboot.",
-  "payoff": "The CCS holds the record of longest period of continual operation for a computer, running continuously since 20 August 1977.",
+  "hook": "What happens when a computer chip fails 16 billion miles away?",
+  "payoff": "New software was written to avoid a bad memory block, and engineering data resumed on 20 April 2024.",
   "quotes": [
-   "According to Guinness Book of Records, CCS holds record of \"longest period of continual operation for a computer\". It has been running continuously since 20 August 1977."
+   "After months of experiments, made considerably more difficult by the 45 hour round trip time, the cause was traced to a bad memory chip.",
+   "New software was written to avoid the bad memory block, and engineering data resumed on 20 April 2024."
   ],
-  "visual": "spinning part",
-  "part": "Computer Command System",
+  "visual": "exploded view",
+  "part": "memory chip",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  },
  {
-  "hook": "A slower rocket is actually winning the race out of our solar system.",
-  "payoff": "New Horizons had a higher launch velocity than Voyager 1, but is travelling more slowly due to the extra speed Voyager 1 gained from its flyby of Saturn.",
+  "hook": "How do you talk to a spacecraft across billions of miles of empty space?",
+  "payoff": "Long-range communications are carried out using 3.7-meter high-gain antennas.",
   "quotes": [
-   "The New Horizons probe, which had a higher launch velocity than Voyager 1, is travelling more slowly due to the extra speed Voyager 1 gained from its flyby of Saturn."
-  ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Voyager_program"
- },
- {
-  "hook": "NASA physically enlarged Earth's antennas to hear Voyager's fading signal.",
-  "payoff": "The diameters of the three main parabolic dish antennas of the Deep Space Network were increased from 64 to 70 m, increasing their areas for gathering weak microwave signals.",
-  "quotes": [
-   "the diameters of the three main parabolic dish antennas of the Deep Space Network were increased from 64 to 70 m (210 to 230 ft) dramatically increasing their areas for gathering weak microwave signals."
+   "All long-range communications to and from the two Voyagers have been carried out using their 3.7-meter (12 ft) high-gain antennas.",
+   "The high-gain antenna has a beamwidth of 0.5° for X-band, and 2.3° for S-band."
   ],
   "visual": "scale ruler",
   "part": "high-gain antenna",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  },
  {
-  "hook": "Engineers uploaded a software patch while Voyager was past Saturn.",
-  "payoff": "Whilst the craft were between Saturn and Uranus the onboard software was upgraded to do a degree of image compression and to use a more efficient Reed-Solomon error-correcting encoding.",
+  "hook": "How do you pack an entire planet's greeting onto a single disk?",
+  "payoff": "Both spacecraft carry a 12-inch golden phonograph record containing pictures and sounds of Earth, symbolic directions for playing the record, and data detailing the location of Earth.",
   "quotes": [
-   "Whilst the craft were between Saturn and Uranus the onboard software was upgraded to do a degree of image compression and to use a more efficient Reed-Solomon error-correcting encoding."
+   "Both spacecraft carry a 12-inch (30 cm) golden phonograph record that contains pictures and sounds of Earth, symbolic directions on the cover for playing the record, and data detailing the location of Earth.",
+   "The record is intended as a combination time capsule and an interstellar message to any civilization, alien or far-future human, that may recover either of the Voyagers."
   ],
   "visual": "in space",
-  "part": "",
+  "part": "Voyager Golden Record",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  },
  {
-  "hook": "The edge of our solar system is filled with giant magnetic bubbles.",
-  "payoff": "In 2011, data from the Voyagers determined that the heliosheath was not smooth, but filled with giant magnetic bubbles.",
+  "hook": "How do you steer instruments without turning the whole spacecraft?",
+  "payoff": "A movable instrument platform is used for the smaller instruments and the electronic photography system.",
   "quotes": [
-   "In 2011, data from the Voyagers determined that the heliosheath was not smooth, but filled with giant magnetic bubbles."
+   "sometimes with the help of a movable instrument platform for the smaller instruments and the electronic photography system.",
+   "The scan platform comprises: the Infrared Interferometer Spectrometer (IRIS) (largest camera at top right); the Ultraviolet Spectrometer (UVS) just above the IRIS; the two Imaging Science Subsystem (ISS) vidicon cameras to the left of the UVS; and the Photopolarimeter System (PPS) under the ISS."
   ],
-  "visual": "in space",
-  "part": "magnetometers",
+  "visual": "spinning part",
+  "part": "scan platform",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  },
  {
-  "hook": "It now takes over 24 hours for light to reach Voyager 1.",
-  "payoff": "On November 18, 2026, Voyager 1 became the first spacecraft to reach a distance of one light-day from Earth.",
+  "hook": "How do you generate backup power when nuclear decay continuously fades?",
+  "payoff": "RTG thermocouples convert thermal power into electricity.",
   "quotes": [
-   "On November 18, 2026, Voyager 1 became the first spacecraft to reach a distance of one light-day (about 25.9 billion kilometers, or 16.1 billion miles) from Earth."
-  ],
-  "visual": "scale ruler",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Voyager_program"
- },
- {
-  "hook": "Voyager’s brains aren't even made of modern microprocessors.",
-  "payoff": "The digital control electronics of the Voyagers were not based on a microprocessor integrated-circuit chip.",
-  "quotes": [
-   "The digital control electronics of the Voyagers were not based on a microprocessor integrated-circuit chip."
+   "Plutonium-238 decays with a half-life of 87.74 years, so RTGs using Pu-238 will lose a factor of 1−0.5(1/87.74) = 0.79% of their power output per year.",
+   "The RTG thermocouples, which convert thermal power into electricity, also degrade over time reducing available electric power below this calculated level."
   ],
   "visual": "x-ray on a part",
-  "part": "Computer Command System",
+  "part": "thermocouples",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  },
  {
-  "hook": "Voyager must spin 360 degrees to \"clean\" its own magnetic noise.",
-  "payoff": "Gyro operations are used to rotate the probe 360 degrees six times per year to measure the magnetic field of the spacecraft, which is then subtracted from the magnetometer science data.",
+  "hook": "How do you clean up faint radio signals from the edge of the solar system?",
+  "payoff": "Techniques were used to combine the signals from multiple antennas on the ground into one, more powerful signal.",
   "quotes": [
-   "Gyro operations are used to rotate the probe 360 degrees six times per year to measure the magnetic field of the spacecraft, which is then subtracted from the magnetometer science data."
+   "Then between 1986 and 1989, new techniques were brought into play to combine the signals from multiple antennas on the ground into one, more powerful signal, in a kind of an antenna array.",
+   "This was done at Goldstone, California, Canberra (Australia), and Madrid (Spain) using the additional dish antennas available there."
   ],
-  "visual": "spinning part",
-  "part": "magnetometer",
+  "visual": "scale ruler",
+  "part": "parabolic dish antennas",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  },
  {
-  "hook": "There is a massive \"hydrogen wall\" at the edge of our solar system.",
-  "payoff": "A hydrogen wall at the outer edges of the Solar System was first detected in 1992 by the two Voyager spacecraft.",
+  "hook": "How do you prevent a computer from crashing after decades in deep space radiation?",
+  "payoff": "There are three different computer types on the spacecraft, built from CMOS and TTL medium-scale integrated circuits and discrete components.",
   "quotes": [
-   "NASA confirmed, based on results by the New Horizons spacecraft, the existence of a \"hydrogen wall\" at the outer edges of the Solar System that was first detected in 1992 by the two Voyager spacecraft."
+   "There are three different computer types on the Voyager spacecraft, two of each kind, sometimes used for redundancy.",
+   "They are proprietary, custom-built computers built from CMOS and TTL medium-scale integrated circuits and discrete components, mostly from the 7400 series of Texas Instruments."
   ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Voyager_program"
- },
- {
-  "hook": "Voyager uses an old-school eight-track tape recorder to store space data.",
-  "payoff": "The Flight Data Subsystem and a single eight-track digital tape recorder provide the data handling functions.",
-  "quotes": [
-   "The Flight Data Subsystem (FDS) and a single eight-track digital tape recorder (DTR) provide the data handling functions."
-  ],
-  "visual": "spinning part",
-  "part": "digital tape recorder",
+  "visual": "exploded view",
+  "part": "computer systems",
   "url": "https://en.wikipedia.org/wiki/Voyager_program"
  }
 ]

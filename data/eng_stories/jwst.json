@@ -1,144 +1,135 @@
 [
  {
-  "hook": "Why is the world’s most powerful telescope covered in real gold?",
-  "payoff": "The mirror has a gold coating for infrared reflectivity, protected by a thin layer of glass.",
+  "hook": "How do you fit a 21-foot mirror inside a rocket?",
+  "payoff": "Webb's primary mirror consists of 18 hexagonal segments that unfolded after launch.",
   "quotes": [
-   "The mirror has a gold coating to provide infrared reflectivity, covered by a thin layer of glass for durability."
-  ],
-  "visual": "x-ray on a part",
-  "part": "primary mirror",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "This space telescope has an SPF rating of one million.",
-  "payoff": "The sunshield has an SPF of 1,000,000 compared to standard suntan lotion.",
-  "quotes": [
-   "The sunshield has an effective sun protection factor, or SPF, of 1,000,000, compared to suntan lotion with a range of 8 to 50."
-  ],
-  "visual": "exploded view",
-  "part": "sunshield",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "The most advanced telescope in history runs on 20-year-old JavaScript.",
-  "payoff": "Webb uses a modified version of JavaScript called Nombas ScriptEase 5.00e for a modular design flow.",
-  "quotes": [
-   "Webb uses a modified version of JavaScript, called Nombas ScriptEase 5.00e, for its operations; it follows the ECMAScript standard and \"allows for a modular design flow, where on-board scripts call lower-level scripts that are defined as functions\"."
-  ],
-  "visual": "spinning part",
-  "part": "spacecraft bus",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "This $10 billion spacecraft is physically incapable of hitting the brakes.",
-  "payoff": "The telescope cannot turn around or use thrusters to slow down because the sunshield must remain between it and the Sun to protect sensitive instruments.",
-  "quotes": [
-   "This is because the observatory could recover from underthrust (going too slowly), but could not recover from overthrust (going too fast)– to protect highly temperature-sensitive instruments, the sunshield must remain between the telescope and the Sun, so the spacecraft could not turn around or use its thrusters to slow down."
-  ],
-  "visual": "in space",
-  "part": "sunshield",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "Webb uses 132 tiny motors to focus mirrors with microscopic precision.",
-  "payoff": "Webb uses 132 actuators to position the mirror with 10 nanometer accuracy.",
-  "quotes": [
-   "The Webb telescope uses 132 small actuation motors to position and adjust the optics. The actuators can position the mirror with 10 nanometer accuracy."
-  ],
-  "visual": "x-ray on a part",
-  "part": "mirror actuators",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "A tiny metal flap saves Webb years of rocket fuel.",
-  "payoff": "The momentum flap balances solar pressure on the sunshield, reducing the need for thrusters to maintain orientation.",
-  "quotes": [
-   "First, commands deployed the aft \"momentum flap\", a device that provides balance against solar pressure on the sunshield, saving fuel by reducing the need for thruster firing to maintain Webb's orientation."
-  ],
-  "visual": "exploded view",
-  "part": "aft momentum flap",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "A tiny piece of space dust almost blinded this massive telescope.",
-  "payoff": "Engineers used a mirror actuator to compensate for a micrometeoroid strike on the C3 mirror segment.",
-  "quotes": [
-   "The C3 mirror segment suffered a micrometeoroid strike from a large dust mote-sized particle between 23 and 25 May 2022, the fifth and largest strike since launch, reported 8 June 2022, which required engineers to compensate for the strike using a mirror actuator."
-  ],
-  "visual": "x-ray on a part",
-  "part": "C3 mirror segment",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "A perfect rocket launch actually doubled the life of this mission.",
-  "payoff": "The precision of the launch and first course correction saved enough fuel to potentially extend the mission from 10 to 20 years.",
-  "quotes": [
-   "It was designed to carry enough propellant for 10 years, but the precision of the Ariane 5 launch and the first midcourse correction were credited with saving enough onboard fuel that JWST may be able to maintain its orbit for around 20 years instead."
-  ],
-  "visual": "launch",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "This telescope is freezing cold and room temperature at the same time.",
-  "payoff": "The warm side of the sunshield operates at 80 degrees Fahrenheit, while the cold side stays below -370 degrees Fahrenheit.",
-  "quotes": [
-   "The spacecraft bus is on the Sun-facing \"warm\" side of the sunshield and operates at a temperature of about 300 K (27 °C; 80 °F).",
-   "This arrangement keeps the temperature of the spacecraft constant and below the 50 K (−223 °C; −370 °F) necessary for faint infrared observations."
-  ],
-  "visual": "exploded view",
-  "part": "sunshield",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "Engineers added hidden visual crosses to Webb for future robot repairs.",
-  "payoff": "NASA included guidance markers, refillable fuel tanks, and accessible attachment points to allow for future remote servicing.",
-  "quotes": [
-   "These accommodations included precise guidance markers in the form of crosses on the surface of Webb, for use by remote servicing missions, as well as refillable fuel tanks, removable heat protectors, and accessible attachment points."
-  ],
-  "visual": "scale ruler",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "The world's largest space mirror had to be folded like origami.",
-  "payoff": "The mirror was designed to fold into sections because it was too large to fit inside launch vehicles as a single piece.",
-  "quotes": [
-   "If it had been designed as a single, large mirror, it would have been too large for existing launch vehicles.",
-   "Each panel consists of three primary mirror segments and must be folded to allow the space telescope to be installed in the fairing of the Ariane rocket for launch."
+   "Webb's primary mirror consists of 18 hexagonal mirror segments made of gold-plated beryllium, which together create a 6.5-meter-diameter (21 ft) mirror",
+   "The mirror is therefore composed of 18 hexagonal segments (a technique pioneered by Guido Horn d'Arturo), which unfolded after the telescope was launched."
   ],
   "visual": "staging",
   "part": "primary mirror",
   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
  },
  {
-  "hook": "This mission had 344 ways to fail with no backup plan.",
-  "payoff": "The mission had 344 potential single-point failures that had to succeed for the telescope to work.",
+  "hook": "Why is the James Webb Space Telescope coated in actual gold?",
+  "payoff": "The mirror has a gold coating to provide infrared reflectivity.",
   "quotes": [
-   "The review identified that Webb launch and deployment had 344 potential single-point failures – tasks that had no alternative or means of recovery if unsuccessful, and therefore had to succeed for the telescope to work."
-  ],
-  "visual": "exploded view",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
- },
- {
-  "hook": "Why is the mirror made of a toxic metal called Beryllium?",
-  "payoff": "Beryllium was chosen for the mirror because it is low density, stiff, and maintains a stable shape at cryogenic temperatures.",
-  "quotes": [
-   "Seeking to reduce the mirror mass by a factor of 10, beryllium was selected as the mirror substrate because the metal is low density (1.845 g/cm3), exceptionally stiff, and maintains a stable shape at cryogenic temperatures."
+   "The mirror has a gold coating to provide infrared reflectivity, covered by a thin layer of glass for durability.",
+   "Webb's primary mirror is a 6.5 m (21 ft)-diameter gold-coated beryllium reflector with a collecting area of 25.4 m2 (273 sq ft)."
   ],
   "visual": "x-ray on a part",
   "part": "primary mirror",
   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
  },
  {
-  "hook": "Webb isn't actually orbiting the Earth like other satellites.",
-  "payoff": "Webb orbits the Sun–Earth L2 Lagrange point, approximately 1,500,000 km beyond Earth's orbit.",
+  "hook": "How does a space telescope block the heat of the Sun, Earth, and Moon all at once?",
+  "payoff": "The five-layer sunshield is made of Kapton film and has an SPF of 1,000,000.",
   "quotes": [
-   "Webb operates in a halo orbit, circling a point in space known as the Sun–Earth L2 Lagrange point, approximately 1,500,000 km (930,000 mi) beyond Earth's orbit around the Sun."
+   "Its five-layer sunshield protects it from warming by the Sun, Earth, and Moon.",
+   "The sunshield consists of five layers, each approximately 0.1mm thick. Each layer is made of Kapton E film, coated with aluminum on both sides.",
+   "The sunshield has an effective sun protection factor, or SPF, of 1,000,000, compared to suntan lotion with a range of 8 to 50."
   ],
   "visual": "in space",
+  "part": "sunshield",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "Why did the rocket launch purposely leave the telescope moving slightly too slow?",
+  "payoff": "The telescope was launched with less speed than needed to reach L2 to avoid overshooting the point, as it cannot turn around.",
+  "quotes": [
+   "The telescope was launched with slightly less speed than needed to reach its final orbit, and slowed as it travelled away from Earth, so it reached L2 with only the velocity needed to enter its orbit there.",
+   "Because the thrusters are located solely on the Sun-facing side of the observatory, all station-keeping operations are designed to slightly undershoot the required amount of thrust in order to avoid pushing Webb beyond the semi-stable L2 point, a situation which would be unrecoverable."
+  ],
+  "visual": "launch",
   "part": "",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "How do you align 18 giant mirrors using microscopic motors?",
+  "payoff": "The Webb telescope uses 132 small actuation motors to position the mirror with 10 nanometer accuracy.",
+  "quotes": [
+   "Image plane wavefront sensing via phase retrieval is used to position the mirror segments at the correct locations using precise actuators.",
+   "The Webb telescope uses 132 small actuation motors to position and adjust the optics. The actuators can position the mirror with 10 nanometer accuracy."
+  ],
+  "visual": "x-ray on a part",
+  "part": "primary mirror",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "Why does a space telescope need a five-layer sunshield?",
+  "payoff": "The telescope must be kept below 50 K so its own infrared radiation does not interfere with collected light, and its five-layer sunshield protects it from the Sun, Earth, and Moon.",
+  "quotes": [
+   "The telescope must be kept extremely cold, below 50 K (−223 °C; −370 °F), so that the infrared radiation emitted by the telescope itself does not interfere with the collected light. Its five-layer sunshield protects it from warming by the Sun, Earth, and Moon.",
+   "Its large sunshield blocks light and heat from the Sun, Earth, and Moon, and its position near the Sun–Earth L2 keeps all three bodies on the same side of the spacecraft at all times."
+  ],
+  "visual": "in space",
+  "part": "sunshield",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "How do you fold a tennis-court-sized sunshield into a tiny rocket?",
+  "payoff": "The sunshield was designed to be folded twelve times to fit within the rocket's payload fairing.",
+  "quotes": [
+   "The sunshield consists of five layers, each approximately 0.1mm thick.",
+   "The sunshield was designed to be folded twelve times so that it would fit within the Ariane 5 rocket's payload fairing, which is 4.57 m (15.0 ft) in diameter, and 16.19 m (53.1 ft) long."
+  ],
+  "visual": "staging",
+  "part": "sunshield",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "Why is the telescope parked one and a half million kilometers away?",
+  "payoff": "Objects near the Sun–Earth L2 point can orbit the Sun in synchrony with the Earth, allowing the telescope to maintain a constant orientation of its sunshield toward the Sun, Earth, and Moon.",
+  "quotes": [
+   "In January 2022, it arrived at its destination, a solar orbit near the Sun–Earth L2 Lagrange point, about 1.5 million kilometers (930,000 mi) from Earth.",
+   "By way of comparison, Hubble orbits 550 km (340 mi) above Earth's surface, and the Moon is roughly 400,000 km (250,000 mi) from Earth. Objects near this Sun–Earth L2 point can orbit the Sun in synchrony with the Earth, allowing the telescope to remain at a roughly constant distance with continuous orientation of its sunshield and equipment bus toward the Sun, Earth and Moon."
+  ],
+  "visual": "in space",
+  "part": "spacecraft bus",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "Can a space telescope run out of gas in orbit?",
+  "payoff": "Webb has rocket engines to make course corrections and maintain the correct position in its halo orbit using hydrazine fuel.",
+  "quotes": [
+   "Webb has two pairs of rocket engines (one pair for redundancy) to make course corrections on the way to L2 and for station keeping – maintaining the correct position in the halo orbit.",
+   "The engines use hydrazine fuel (159 liters or 42 U.S. gallons at launch) and dinitrogen tetroxide as oxidizer (79.5 liters or 21.0 U.S. gallons at launch)."
+  ],
+  "visual": "spinning part",
+  "part": "rocket engines",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "How do you digitize space data at near-zero power?",
+  "payoff": "The SIDECAR ASIC includes all the functions of a 9.1 kg instrument box in a 3 cm package and consumes 11 milliwatts of power.",
+  "quotes": [
+   "The digitization of the analog data from the instruments is performed by the custom SIDECAR ASIC (System for Image Digitization, Enhancement, Control And Retrieval Application Specific Integrated Circuit).",
+   "NASA stated that the SIDECAR ASIC will include all the functions of a 9.1 kg (20 lb) instrument box in a 3 cm (1.2 in) package and consume only 11 milliwatts of power."
+  ],
+  "visual": "x-ray on a part",
+  "part": "SIDECAR ASIC",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "What happens when space dust hits a multi-million-dollar mirror?",
+  "payoff": "Engineers compensate for micrometeoroid strikes using a mirror actuator.",
+  "quotes": [
+   "The C3 mirror segment suffered a micrometeoroid strike from a large dust mote-sized particle between 23 and 25 May 2022, the fifth and largest strike since launch, reported 8 June 2022, which required engineers to compensate for the strike using a mirror actuator.",
+   "Micrometeoroids strike Webb an average of once or twice per month, and only the May 2022 strike caused noticeable damage."
+  ],
+  "visual": "in space",
+  "part": "primary mirror",
+  "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "hook": "Why are some parts of the spacecraft roasting while others freeze?",
+  "payoff": "The spacecraft bus is on the Sun-facing warm side of the sunshield and operates at about 300 K.",
+  "quotes": [
+   "The spacecraft bus is on the Sun-facing \"warm\" side of the sunshield and operates at a temperature of about 300 K (27 °C; 80 °F).",
+   "The spacecraft bus has a mass of 350 kg (770 lb) and must support the 6,200 kg (13,700 lb) space telescope."
+  ],
+  "visual": "exploded view",
+  "part": "spacecraft bus",
   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
  }
 ]

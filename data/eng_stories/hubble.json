@@ -1,132 +1,58 @@
 [
  {
-  "hook": "A 1.3-millimeter assembly error made a billion-dollar space telescope go blind.",
-  "payoff": "A reflective null corrector, used to shape the mirror, was incorrectly assembled with one lens out of position by 1.3 mm.",
+  "hook": "Why did engineers grind a multi-million-dollar space mirror to the wrong shape?",
+  "payoff": "A reflective null corrector was incorrectly assembled, causing the mirror to be ground to the wrong shape.",
   "quotes": [
-   "The Allen Commission found that a reflective null corrector, a testing device used to achieve a properly shaped non-spherical mirror, had been incorrectly assembled. (One lens was out of position by 1.3 mm (0.051 in).)"
+   "The Allen Commission found that a reflective null corrector, a testing device used to achieve a properly shaped non-spherical mirror, had been incorrectly assembled.",
+   "(One lens was out of position by 1.3 mm (0.051 in).)",
+   "The incorrect assembly of this device resulted in the mirror being ground very precisely but to the wrong shape."
   ],
-  "visual": "exploded view",
-  "part": "reflective null corrector",
+  "visual": "x-ray on a part",
+  "part": "primary mirror",
   "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
  },
  {
-  "hook": "NASA deliberately cut Hubble's entire budget to zero to save it.",
-  "payoff": "NASA zeroed out the budget to energize the astronomy community into lobbying for the project.",
+  "hook": "How do you polish a space telescope mirror to 1/65th the wavelength of red light?",
+  "payoff": "Perkin-Elmer used custom computer-controlled polishing machines and supported the mirror with 130 rods to simulate microgravity.",
   "quotes": [
-   "I figured in my own little head that to get that community energized we'd be better off zeroing it out."
+   "Perkin-Elmer (PE) intended to use custom-built and extremely sophisticated computer-controlled polishing machines to grind the mirror to the required shape.",
+   "Perkin-Elmer simulated microgravity by supporting the mirror from the back with 130 rods that exerted varying amounts of force."
+  ],
+  "visual": "x-ray on a part",
+  "part": "primary mirror",
+  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+ },
+ {
+  "hook": "Why was a nitrogen gas purge required before launching Hubble into space?",
+  "payoff": "A nitrogen gas purge was performed to prevent moisture absorbed by the graphite-epoxy frame from turning into ice in space.",
+  "quotes": [
+   "Because graphite composites are hygroscopic, there was a risk that water vapor absorbed by the truss while in Lockheed's clean room would later be expressed in the vacuum of space; resulting in the telescope's instruments being covered by ice.",
+   "To reduce that risk, a nitrogen gas purge was performed before launching the telescope into space."
   ],
   "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "Earth's humidity almost froze NASA's space telescope solid inside.",
-  "payoff": "Because graphite composites are hygroscopic, water vapor absorbed in the clean room risked venting in space and covering the instruments in ice.",
-  "quotes": [
-   "Because graphite composites are hygroscopic, there was a risk that water vapor absorbed by the truss while in Lockheed's clean room would later be expressed in the vacuum of space; resulting in the telescope's instruments being covered by ice."
-  ],
-  "visual": "exploded view",
   "part": "graphite-epoxy frame",
   "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
  },
  {
-  "hook": "Astronauts discovered mid-training that space suit gloves freeze during repairs.",
-  "payoff": "During vacuum training, Story Musgrave discovered that spacesuit gloves did not provide enough protection against the cold of space.",
+  "hook": "How do you upgrade a space telescope computer twenty times faster while in orbit?",
+  "payoff": "The DF-224 computer system was replaced with a 25 MHz Intel-based processor.",
   "quotes": [
-   "Musgrave discovered during vacuum training, seven months before the mission, that spacesuit gloves did not sufficiently protect against the cold of space."
+   "The DF-224 and its 386 co-processor were replaced by a 25 MHz Intel-based 80486 processor system during Servicing Mission 3A in 1999.",
+   "The new computer is 20 times faster, with six times more memory, than the DF-224 it replaced."
   ],
   "visual": "in space",
-  "part": "spacesuit gloves",
+  "part": "DF-224",
   "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
  },
  {
-  "hook": "NASA washed a space mirror with 2,400 gallons of hot water.",
-  "payoff": "The mirror was washed with 9,100 liters of hot, deionized water before receiving reflective and protective coatings.",
+  "hook": "Why did solid nitrogen cause an unexpected thermal problem inside a space camera?",
+  "payoff": "Thermal expansion caused the solid nitrogen heat sink to contact an optical baffle, reducing the instrument's lifespan.",
   "quotes": [
-   "The mirror was completed by the end of 1981; it was washed using 9,100 L (2,000 imp gal; 2,400 US gal) of hot, deionized water and then received a reflective coating of 65‑nm‑thick aluminum and a protective coating of 25‑nm‑thick magnesium fluoride."
-  ],
-  "visual": "scale ruler",
-  "part": "primary mirror",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "Engineers used 130 pushing rods to fake zero gravity on Earth.",
-  "payoff": "Perkin-Elmer simulated microgravity by supporting the mirror from the back with 130 rods that exerted varying amounts of force.",
-  "quotes": [
-   "Perkin-Elmer simulated microgravity by supporting the mirror from the back with 130 rods that exerted varying amounts of force."
-  ],
-  "visual": "exploded view",
-  "part": "primary mirror",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "Earth's atmosphere can knock a space telescope off by 2,500 miles.",
-  "payoff": "The density of the upper atmosphere varies, meaning Hubble's predicted position for six weeks' time could be in error by up to 4,000 km.",
-  "quotes": [
-   "The density of the upper atmosphere varies according to many factors, and this means Hubble's predicted position for six weeks' time could be in error by up to 4,000 km (2,500 mi)."
-  ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "NASA sacrificed a working scientific instrument to install orbital spectacles.",
-  "payoff": "To fit the COSTAR system, the High Speed Photometer had to be removed and sacrificed.",
-  "quotes": [
-   "To fit the COSTAR system onto the telescope, one of the other instruments had to be removed, and astronomers selected the High Speed Photometer to be sacrificed."
-  ],
-  "visual": "staging",
-  "part": "COSTAR",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "Storing a space telescope on Earth cost $6 million every month.",
-  "payoff": "Keeping the telescope in a clean room, powered up and purged with nitrogen, cost about $6 million per month.",
-  "quotes": [
-   "During this delay the telescope was kept in a clean room, powered up and purged with nitrogen, until a launch could be rescheduled. This costly situation (about $6 million per month) pushed the overall costs of the project higher."
-  ],
-  "visual": "scale ruler",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "NASA built a massive space telescope mirror out of glass honeycomb.",
-  "payoff": "To minimize weight, the mirror consisted of two 25 mm thick plates sandwiching a honeycomb lattice.",
-  "quotes": [
-   "To keep the mirror's weight to a minimum it consisted of top and bottom plates, each 25 mm (0.98 in) thick, sandwiching a honeycomb lattice."
-  ],
-  "visual": "exploded view",
-  "part": "primary mirror",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "NASA secretly built a spare glass mirror using traditional polishing.",
-  "payoff": "NASA demanded that Perkin-Elmer sub-contract to Kodak to construct a back-up mirror using traditional polishing techniques in case their technology failed.",
-  "quotes": [
-   "However, in case their cutting-edge technology ran into difficulties, NASA demanded that PE sub-contract to Kodak to construct a back-up mirror using traditional mirror-polishing techniques."
-  ],
-  "visual": "scale ruler",
-  "part": "backup mirror",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "Solid nitrogen expanded in space and cut an instrument's life short.",
-  "payoff": "An unexpected thermal expansion caused the solid nitrogen heat sink to contact an optical baffle.",
-  "quotes": [
-   "NICMOS contained a heat sink of solid nitrogen to reduce the thermal noise from the instrument, but shortly after it was installed, an unexpected thermal expansion resulted in part of the heat sink coming into contact with an optical baffle."
+   "NICMOS contained a heat sink of solid nitrogen to reduce the thermal noise from the instrument, but shortly after it was installed, an unexpected thermal expansion resulted in part of the heat sink coming into contact with an optical baffle.",
+   "This led to an increased warming rate for the instrument and reduced its original expected lifetime of 4.5 years to about two years."
   ],
   "visual": "x-ray on a part",
-  "part": "NICMOS heat sink",
-  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
- },
- {
-  "hook": "Losing four tiny gyroscopes paralyzed a $10 billion space telescope.",
-  "payoff": "The failure of the fourth gyroscope rendered the telescope incapable of performing scientific observations.",
-  "quotes": [
-   "The fourth failed a few weeks before the mission, rendering the telescope incapable of performing scientific observations."
-  ],
-  "visual": "spinning part",
-  "part": "gyroscopes",
+  "part": "NICMOS",
   "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
  }
 ]

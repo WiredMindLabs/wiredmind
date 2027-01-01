@@ -1,142 +1,178 @@
 [
  {
-  "hook": "Why did the Space Shuttle bend two feet right before liftoff?",
-  "payoff": "Between T-6.6 and T-3 seconds, offset thrust caused the Shuttle to pitch 25.5 inches; a 3-second delay allowed the stack to return to vertical, a movement called the 'twang.'",
+  "hook": "Why were the shuttle's main engines completely removed and replaced after every flight?",
+  "payoff": "The titanium alloy reusable engines were independent of the orbiter and were removed and replaced between flights for servicing.",
   "quotes": [
-   "Between T−6.6 seconds and T−3 seconds, while the RS-25 engines were firing but the SRBs were still bolted to the pad, the offset thrust would cause the Space Shuttle to pitch down 650 mm (25.5 in) measured at the tip of the external tank; the 3-second delay allowed the stack to return to nearly vertical before SRB ignition. This movement was nicknamed the \"twang.\""
+   "The titanium alloy reusable engines were independent of the orbiter vehicle and would be removed and replaced in between flights.",
+   "checkout and servicing of main engines (done in the Main Engine Processing Facility to facilitate easier access, necessitating their removal from the orbiter)"
   ],
-  "visual": "launch",
-  "part": "external tank",
+  "visual": "exploded view",
+  "part": "RS-25 engines",
   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
  },
  {
-  "hook": "Why was the iconic external fuel tank originally painted white?",
-  "payoff": "The first two missions used 595 pounds of white latex paint for UV protection, but research showed the orange foam was sufficiently protected, so the paint was removed.",
+  "hook": "How did ceramic tiles protect an aluminum spacecraft from 3,000-degree reentry heat?",
+  "payoff": "Borosilicate glass-coated silica fiber tiles trapped heat in air pockets and redirected it outward.",
   "quotes": [
-   "For the first two missions, STS-1 and STS-2, the ET was covered in 270 kg (595 lb) of white fire-retardant latex paint to provide protection against damage from ultraviolet radiation. Further research determined that the orange foam itself was sufficiently protected, and the ET was no longer covered in latex paint beginning on STS-3."
-  ],
-  "visual": "scale ruler",
-  "part": "external tank",
-  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
- },
- {
-  "hook": "Why did NASA dump 300,000 gallons of water during Shuttle launches?",
-  "payoff": "At T-16 seconds, a sound suppression system drenched the pad with 300,000 gallons of water to protect the orbiter from acoustic energy and reflected exhaust.",
-  "quotes": [
-   "At T−16 seconds, the GPCs armed the SRBs, the sound suppression system (SPS) began to drench the MLP and SRB trenches with 1,100,000 L (300,000 U.S. gal) of water to protect the orbiter vehicle from damage by acoustical energy and rocket exhaust reflected from the flame trench and MLP during lift-off."
-  ],
-  "visual": "launch",
-  "part": "sound suppression system",
-  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
- },
- {
-  "hook": "Why were sparks fired under the Space Shuttle right before launch?",
-  "payoff": "At T-10 seconds, hydrogen igniters burned off stagnant gas inside the engine bells to prevent overpressure and potential explosions during ignition.",
-  "quotes": [
-   "At T−10 seconds, hydrogen igniters were activated under each engine bell to quell the stagnant gas inside the cones before ignition. Failure to burn these gases could trip the onboard sensors and create the possibility of an overpressure and explosion of the vehicle during the firing phase."
-  ],
-  "visual": "launch",
-  "part": "RS-25 main engines",
-  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
- },
- {
-  "hook": "Why couldn't the Space Shuttle fly across New Year's Eve?",
-  "payoff": "The Shuttle could not launch if the flight crossed from December to January because the computers required a reset; a software patch in 2007 fixed this.",
-  "quotes": [
-   "The Space Shuttle was not launched if its flight would run from December to January, as its flight software would have required the orbiter vehicle's computers to be reset at the year change. In 2007, NASA engineers devised a solution so Space Shuttle flights could cross the year-end boundary."
-  ],
-  "visual": "in space",
-  "part": "Data Processing System",
-  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
- },
- {
-  "hook": "How did NASA make sure the massive external tank destroyed itself?",
-  "payoff": "At separation, gaseous oxygen was vented from the nose to force the tank to tumble, ensuring it would break up during reentry.",
-  "quotes": [
-   "At the time of separation, gaseous oxygen was vented from the nose to cause the ET to tumble, ensuring that it would break up upon reentry."
-  ],
-  "visual": "staging",
-  "part": "external tank",
-  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
- },
- {
-  "hook": "Why did the Space Shuttle open its cargo doors in space?",
-  "payoff": "The payload bay doors functioned as radiators to reject heat once the orbiter reached orbit.",
-  "quotes": [
-   "The payload bay doors served an additional function as radiators for the orbiter vehicle's heat, and were opened upon reaching orbit for heat rejection."
-  ],
-  "visual": "in space",
-  "part": "payload bay doors",
-  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
- },
- {
-  "hook": "Why did Space Shuttle main engines routinely operate at 104% thrust?",
-  "payoff": "To keep thrust values consistent with existing documentation and software, NASA kept the original thrust defined as 100% even as the engines operated at higher power.",
-  "quotes": [
-   "To keep the engine thrust values consistent with previous documentation and software, NASA kept the originally specified thrust at 100%, but had the RS-25 operate at higher thrust."
+   "The TPS primarily consisted of four types of tiles. The nose cone and leading edges of the wings experienced temperatures above 1,300 °C (2,300 °F), and were protected by reinforced carbon-carbon tiles (RCC).",
+   "The entire underside of the orbiter vehicle, as well as the other hottest surfaces, were protected with tiles of high-temperature reusable surface insulation, made of borosilicate glass-coated silica fibers that trapped heat in air pockets and redirected it out."
   ],
   "visual": "x-ray on a part",
-  "part": "RS-25 main engines",
+  "part": "",
   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
  },
  {
-  "hook": "How could a Space Shuttle launch accidentally trigger a lightning bolt?",
-  "payoff": "The Shuttle was not launched in conditions where it could be struck by lightning, as the exhaust plume could provide a conductive path to the ground.",
+  "hook": "How did the shuttle land safely from orbit without a single drop of jet fuel?",
+  "payoff": "The orbiter reentered the atmosphere, glided as a spaceplane to a runway landing, and deployed a drag chute after touchdown.",
   "quotes": [
-   "The Space Shuttle was not launched under conditions where it could have been struck by lightning, as its exhaust plume could have triggered lightning by providing a current path to ground after launch, which occurred on Apollo 12."
+   "At the conclusion of the mission, the orbiter fired its OMS to deorbit and reenter the atmosphere, protected by its thermal protection system tiles, then glided as a spaceplane to a runway landing, usually to the Shuttle Landing Facility at KSC, Florida, or to Rogers Dry Lake in Edwards Air Force Base, California.",
+   "After the landing gear touched down, the crew deployed a drag chute out of the vertical stabilizer, and began wheel braking when the orbiter was traveling slower than 72 m/s (140 kn)."
   ],
   "visual": "launch",
   "part": "",
   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
  },
  {
-  "hook": "Why did the Space Shuttle carry a fifth, completely separate computer?",
-  "payoff": "A fifth computer ran independent backup software to control the Shuttle if the four main computers experienced a shared software error.",
+  "hook": "Why did the solid rocket boosters have to be built out of 11 separate steel sections?",
+  "payoff": "The rocket motors were made of segments that were joined together in the Vehicle Assembly Building.",
   "quotes": [
-   "In case of a software error that would cause erroneous reports from the four PASS GPCs, a fifth GPC ran the Backup Flight System, which used a different program and could control the Space Shuttle through ascent, orbit, and reentry, but could not support an entire mission."
+   "Its casing consisted of 11 steel sections which made up its four main segments.",
+   "The rocket motors were each filled with a total 500,000 kg (1,106,640 lb) of solid rocket propellant (APCP+PBAN), and joined in the Vehicle Assembly Building (VAB) at KSC."
   ],
   "visual": "exploded view",
-  "part": "Data Processing System",
+  "part": "",
   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
  },
  {
-  "hook": "How did liquid fuel keep rocket nozzles from melting during launch?",
-  "payoff": "The engine nozzle was cooled by 1,080 interior lines carrying liquid hydrogen.",
+  "hook": "Why did the Space Shuttle deliberately pitch down right at launch?",
+  "payoff": "The 'twang' was a 650 mm pitch-down movement caused by offset thrust before SRB ignition, allowing the stack to return to vertical.",
   "quotes": [
+   "Between T−6.6 seconds and T−3 seconds, while the RS-25 engines were firing but the SRBs were still bolted to the pad, the offset thrust would cause the Space Shuttle to pitch down 650 mm (25.5 in) measured at the tip of the external tank; the 3-second delay allowed the stack to return to nearly vertical before SRB ignition.",
+   "This movement was nicknamed the \"twang.\""
+  ],
+  "visual": "launch",
+  "part": "external tank",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How did engineers keep unburned hydrogen from blowing up the Shuttle?",
+  "payoff": "Hydrogen igniters were activated under each engine bell to burn off stagnant gas and prevent overpressure or explosion.",
+  "quotes": [
+   "At T−10 seconds, hydrogen igniters were activated under each engine bell to quell the stagnant gas inside the cones before ignition.",
+   "Failure to burn these gases could trip the onboard sensors and create the possibility of an overpressure and explosion of the vehicle during the firing phase."
+  ],
+  "visual": "spinning part",
+  "part": "RS-25 engines",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why did the Shuttle roll completely upside down just seconds after launch?",
+  "payoff": "At T+7 seconds, the Shuttle rolled to a heads-down orientation to reduce aerodynamic stress and improve communication and navigation.",
+  "quotes": [
+   "At T+4 seconds, when the Space Shuttle reached an altitude of 22 meters (73 ft), the RS-25 engines were throttled up to 104.5%.",
+   "At approximately T+7 seconds, the Space Shuttle rolled to a heads-down orientation at an altitude of 110 meters (350 ft), which reduced aerodynamic stress and provided an improved communication and navigation orientation."
+  ],
+  "visual": "launch",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How did the Shuttle survive the terrifying violence of Max Q?",
+  "payoff": "The RS-25 engines were throttled down and SRB propellant was shaped to decrease thrust during Max Q to reduce aerodynamic forces.",
+  "quotes": [
+   "Approximately 20–30 seconds into ascent and an altitude of 2,700 meters (9,000 ft), the RS-25 engines were throttled down to 65–72% to reduce the maximum aerodynamic forces at Max Q.",
+   "Additionally, the shape of the SRB propellant was designed to cause thrust to decrease at the time of Max Q."
+  ],
+  "visual": "launch",
+  "part": "solid rocket boosters",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "What stopped the Space Shuttle computers from crashing at the New Year?",
+  "payoff": "The flight software required a computer reset at the year change, so NASA banned flights during December and January until a 2007 fix.",
+  "quotes": [
+   "The Space Shuttle was not launched if its flight would run from December to January, as its flight software would have required the orbiter vehicle's computers to be reset at the year change.",
+   "In 2007, NASA engineers devised a solution so Space Shuttle flights could cross the year-end boundary."
+  ],
+  "visual": "x-ray on a part",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How did the Shuttle turn its own cargo bay doors into giant radiators?",
+  "payoff": "The payload bay doors served as radiators for heat rejection and were opened once in orbit.",
+  "quotes": [
+   "Two payload bay doors hinged on either side of the bay, and provided a relatively airtight seal to protect payloads from heating during launch and reentry.",
+   "The payload bay doors served an additional function as radiators for the orbiter vehicle's heat, and were opened upon reaching orbit for heat rejection."
+  ],
+  "visual": "in space",
+  "part": "payload bay",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How do you cool rocket engine walls handling 3,000-degree combustion?",
+  "payoff": "The engine nozzle is cooled by 1,080 interior lines carrying liquid hydrogen.",
+  "quotes": [
+   "The engine nozzle is 287 cm (113 in) tall and has an interior diameter of 229 cm (90.3 in).",
    "The nozzle is cooled by 1,080 interior lines carrying liquid hydrogen and is thermally protected by insulative and ablative material."
   ],
   "visual": "x-ray on a part",
-  "part": "RS-25 main engines",
+  "part": "RS-25 engines",
   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
  },
  {
-  "hook": "How did the Space Shuttle slow down without traditional wing brakes?",
-  "payoff": "The orbiter's vertical stabilizer contained a rudder that could split to act as a speed brake.",
+  "hook": "Why did the Space Shuttle's main engines run at 104% power?",
+  "payoff": "NASA kept the original thrust baseline at 100% for consistency, even though the engines were capable of safe operation at 104%.",
   "quotes": [
-   "The orbiter's vertical stabilizer was swept backwards at 45° and contained a rudder that could split to act as a speed brake."
+   "During the development program, Rocketdyne determined that the engine was capable of safe reliable operation at 104% of the originally specified thrust.",
+   "To keep the engine thrust values consistent with previous documentation and software, NASA kept the originally specified thrust at 100%, but had the RS-25 operate at higher thrust."
   ],
-  "visual": "in space",
-  "part": "vertical stabilizer",
+  "visual": "spinning part",
+  "part": "RS-25 engines",
   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
  },
  {
-  "hook": "Why did NASA install SR-71 ejection seats and then remove them?",
-  "payoff": "Columbia originally had modified SR-71 ejection seats for early missions, but they were disabled after STS-4 and removed after STS-9.",
+  "hook": "Why was the giant external tank painted bright orange instead of white?",
+  "payoff": "The external tank was painted white for the first two missions, but the paint was removed starting on STS-3 because the foam was sufficiently protected.",
   "quotes": [
-   "Columbia originally had modified SR-71 zero-zero ejection seats installed for the ALT and first four missions, but these were disabled after STS-4 and removed after STS-9."
-  ],
-  "visual": "exploded view",
-  "part": "ejection seats",
-  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
- },
- {
-  "hook": "How did NASA transport a landed Space Shuttle across the country?",
-  "payoff": "If the Shuttle landed at Edwards, it was flown back to KSC mounted on top of a modified Boeing 747.",
-  "quotes": [
-   "If the landing occurred at Edwards, the orbiter was flown back to KSC atop the Shuttle Carrier Aircraft (SCA), a specially modified Boeing 747 designed to carry the orbiter above it."
+   "For the first two missions, STS-1 and STS-2, the ET was covered in 270 kg (595 lb) of white fire-retardant latex paint to provide protection against damage from ultraviolet radiation.",
+   "Further research determined that the orange foam itself was sufficiently protected, and the ET was no longer covered in latex paint beginning on STS-3."
   ],
   "visual": "scale ruler",
-  "part": "Shuttle Carrier Aircraft",
+  "part": "external tank",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How do you make a giant rocket fuel tank 7,500 pounds lighter?",
+  "payoff": "The super lightweight tank used a 2195 aluminum-lithium alloy that was 40% stronger and 10% less dense than the previous alloy.",
+  "quotes": [
+   "In 1998, a super lightweight ET (SLWT) first flew on STS-91. The SLWT used the 2195 aluminum-lithium alloy, which was 40% stronger and 10% less dense than its predecessor, 2219 aluminum-lithium alloy.",
+   "The SLWT weighed 3,400 kg (7,500 lb) less than the LWT, which allowed the Space Shuttle to deliver heavy elements to ISS's high inclination orbit."
+  ],
+  "visual": "exploded view",
+  "part": "external tank",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "What forced discarded solid rocket boosters to automatically tumble and break apart?",
+  "payoff": "Gaseous oxygen was vented from the nose at separation to cause the tank to tumble and ensure it broke up during reentry.",
+  "quotes": [
+   "At the time of separation, gaseous oxygen was vented from the nose to cause the ET to tumble, ensuring that it would break up upon reentry.",
+   "The ET was the only major component of the Space Shuttle system that was not reused, and it would travel along a ballistic trajectory into the Indian or Pacific Ocean."
+  ],
+  "visual": "staging",
+  "part": "external tank",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why did the Shuttle approach the runway descending nearly five times steeper than a normal plane?",
+  "payoff": "The orbiter followed a steep glideslope and used a speed brake and pre-flare maneuver to manage energy during descent.",
+  "quotes": [
+   "The orbiter followed either a −20° or −18° glideslope and descended at approximately 51 m/s (167 ft/s).",
+   "The speed brake was used to keep a continuous speed, and crew initiated a pre-flare maneuver to a −1.5° glideslope at an altitude of 610 m (2,000 ft)."
+  ],
+  "visual": "launch",
+  "part": "",
   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
  }
 ]

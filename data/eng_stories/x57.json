@@ -1,142 +1,48 @@
 [
  {
-  "hook": "NASA tested this airplane wing by bolting it to a truck",
-  "payoff": "It was tested at up to 70 mph across a dry lakebed at Edwards Air Force Base.",
+  "hook": "Why did this plane have 14 separate electric motors?",
+  "payoff": "The additional airflow over the wings created by the additional motors generates greater lift, allowing for a narrower wing.",
   "quotes": [
-   "Mounted on a specially modified truck, it was tested at up to 70 mph (110 km/h; 61 kn) across a dry lakebed at Edwards Air Force Base later in 2015."
-  ],
-  "visual": "spinning part",
-  "part": "wing section",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "These propellers fold flat against the wing while you are flying",
-  "payoff": "The five-blade propellers were to fold in cruise to reduce drag.",
-  "quotes": [
-   "The five-blade propellers were to fold in cruise to reduce drag."
-  ],
-  "visual": "spinning part",
-  "part": "foldable propellers",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "This plane's wings are only one-third as wide as normal",
-  "payoff": "Such a wing could be only a third of the width of the wing it replaces, saving weight and fuel costs.",
-  "quotes": [
-   "Such a wing could be only a third of the width of the wing it replaces, saving weight and fuel costs."
-  ],
-  "visual": "scale ruler",
-  "part": "wing",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "A single battery short circuit forced NASA to redesign the whole plane",
-  "payoff": "A battery cell was shorted and the overheating spread to other cells, requiring the packaging to be redesigned with aluminum honeycomb separators.",
-  "quotes": [
-   "In a December 2016 test, a battery cell was shorted and the overheating spread to other cells, requiring the packaging to be redesigned from eight to sixteen modules with aluminum honeycomb separators."
+   "Modified from a Tecnam P2006T, the X-57 would have been an electric aircraft, with 14 electric motors driving propellers mounted on the wing leading edges.",
+   "All 14 electric motors would be used during takeoff and landing, with only the outer two used during cruise.",
+   "The additional airflow over the wings created by the additional motors generates greater lift, allowing for a narrower wing."
   ],
   "visual": "x-ray on a part",
-  "part": "battery module",
+  "part": "wings",
   "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
  },
  {
-  "hook": "Propellers on the very tips of the wings actually save fuel",
-  "payoff": "The wingtip location offered favorable interaction with the wingtip vortices, expected to provide a 5% drag saving.",
+  "hook": "How do you fold spinning propellers mid-flight to save energy?",
+  "payoff": "The five-blade propellers were to fold in cruise to reduce drag.",
   "quotes": [
-   "The wingtip location offered favorable interaction with the wingtip vortices, expected to provide a 5% drag saving."
-  ],
-  "visual": "spinning part",
-  "part": "wingtip propellers",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "Electric motors are so small they can go almost anywhere",
-  "payoff": "The engines were to be mounted above and distributed along the wings rather than suspended below them.",
-  "quotes": [
-   "In this case, the engines were to be mounted above and distributed along the wings rather than suspended below them."
-  ],
-  "visual": "exploded view",
-  "part": "electric motors",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "This plane carries nearly 900 pounds of batteries for one hour",
-  "payoff": "The 47 kWh battery packs weight 860 lb for a 121 Wh/kg density.",
-  "quotes": [
-   "The 47 kWh (170 MJ) battery packs weight 860 lb (390 kg) for a 121 Wh/kg density."
-  ],
-  "visual": "scale ruler",
-  "part": "battery packs",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "This aircraft can fight wind gusts by changing individual motor speeds",
-  "payoff": "The speed of each propeller could be controlled independently to change the over-wing airflow pattern to cope with flying conditions.",
-  "quotes": [
-   "The speed of each propeller could be controlled independently, offering the ability to change the over-wing airflow pattern to cope with flying conditions, such as wind gusts."
+   "Phase 4 was to add the DEP motors and folding propellers to demonstrate lift-augmentation.",
+   "The five-blade propellers were to fold in cruise to reduce drag.",
+   "The wing featured twelve 1.89 ft (0.58 m) diameter cruise propellers that each required 14.4 kW (19.3 hp) of motor power at 63 mph (102 km/h; 55 kn) and turn at 4,548 rpm. The five-blade propellers were to fold in cruise to reduce drag."
   ],
   "visual": "spinning part",
   "part": "propellers",
   "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
  },
  {
-  "hook": "NASA tried to make a plane five times more efficient",
-  "payoff": "Designers hoped to reduce by five-fold the energy necessary to fly a light aircraft at 175 mph, including a threefold reduction from switching to battery-electric.",
+  "hook": "What happens when an experimental aircraft battery catches fire?",
+  "payoff": "A battery cell was shorted and the overheating spread to other cells, requiring the packaging to be redesigned from eight to sixteen modules with aluminum honeycomb separators.",
   "quotes": [
-   "The X-57's designers hoped to reduce by five-fold the energy necessary to fly a light aircraft at 175 mph (282 km/h; 152 kn), including a threefold reduction due to switching from piston engines to battery-electric."
-  ],
-  "visual": "scale ruler",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "NASA's futuristic electric plane started as a standard Italian gas aircraft",
-  "payoff": "The experiment involved replacing the wings on a Tecnam P2006T with distributed electric propulsion wings containing electrically driven propellers.",
-  "quotes": [
-   "The experiment involved replacing the wings on a twin-engined Italian-built Tecnam P2006T (a conventional four-seater light aircraft) with distributed electric propulsion (DEP) wings, each containing electrically driven propellers."
+   "In a December 2016 test, a battery cell was shorted and the overheating  spread to other cells, requiring the packaging to be redesigned from eight to sixteen modules with aluminum honeycomb separators.",
+   "In December 2017, the redesigned passively cooled battery module with 320 lithium-ion cell down from 640 passed testing."
   ],
   "visual": "exploded view",
-  "part": "airframe",
+  "part": "battery module",
   "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
  },
  {
-  "hook": "This wing is so skinny it looks like a glider",
-  "payoff": "The 31.6 ft span wing with an aspect ratio of 15 compares to a span of 37.4 ft and an aspect ratio of 8.8 for the stock P2006T wing.",
+  "hook": "How do wingtip propellers give an aircraft free aerodynamic boosts?",
+  "payoff": "The wingtip location offered favorable interaction with the wingtip vortices, expected to provide a 5% drag saving.",
   "quotes": [
-   "The 31.6 ft (9.6 m) span wing with an aspect ratio of 15 compares to a span of 37.4 ft (11.4 m) and an aspect ratio of 8.8 for the stock P2006T wing"
+   "Mod III configuration will move the motors to the wingtips to increase propulsive efficiency.",
+   "The wingtip location offered favorable interaction with the wingtip vortices, expected to provide a 5% drag saving."
   ],
   "visual": "scale ruler",
-  "part": "wing",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "NASA's first electric X-plane was canceled before it ever flew",
-  "payoff": "The program was canceled due to safety problems discovered with the propulsion system that were not solvable within the allocated budget and time.",
-  "quotes": [
-   "The program was canceled due to safety problems discovered with the propulsion system that were not solvable within the allocated budget and time for the program."
-  ],
-  "visual": "x-ray on a part",
-  "part": "propulsion system",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "This plane generates double the lift of a normal wing",
-  "payoff": "The lift coefficient is 4, possible due to the extra lift provided by propellers increasing airflow over the wings.",
-  "quotes": [
-   "Lift coefficient: 4 (possible due to the extra lift provided by propellers placed as to increase the airflow over the wings)"
-  ],
-  "visual": "spinning part",
-  "part": "wing",
-  "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
- },
- {
-  "hook": "This plane uses 14 engines for takeoff but only two for cruising",
-  "payoff": "All 14 electric motors would be used during takeoff and landing, with only the outer two used during cruise.",
-  "quotes": [
-   "All 14 electric motors would be used during takeoff and landing, with only the outer two used during cruise."
-  ],
-  "visual": "staging",
-  "part": "electric motors",
+  "part": "wingtips",
   "url": "https://en.wikipedia.org/wiki/NASA_X-57_Maxwell"
  }
 ]

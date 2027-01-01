@@ -1,123 +1,32 @@
 [
  {
-  "hook": "Why did Apollo astronauts stand while landing on the Moon?",
-  "payoff": "Designers removed the heavy cockpit windows and seats; astronauts stood while flying, supported by a cable and pulley system.",
+  "hook": "How did engineers tell the lunar lander to cut its engine?",
+  "payoff": "Probes extending from the footpads touched the surface, activating a contact light that signaled the commander to shut off the engine.",
   "quotes": [
-   "First to go were the heavy cockpit windows and the seats; the astronauts would stand while flying the LEM, supported by a cable and pulley system, with smaller triangular windows giving them sufficient visibility of the landing site."
+   "Finally, one or more of three 67.2-inch (1.71 m) probes extending from footpads on the legs of the lander touched the surface, activating the contact indicator light which signaled the commander to shut off the descent engine, allowing the LM to settle onto the surface.",
+   "On touchdown, the probes would be bent as much as 180 degrees, or even break off."
   ],
-  "visual": "in space",
-  "part": "crew cabin",
+  "visual": "scale ruler",
+  "part": "landing pad",
   "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
  },
  {
-  "hook": "Why did engineers remove a landing probe from one leg?",
-  "payoff": "The probe on the leg beneath the ladder was removed because of concerns that a bent probe could puncture an astronaut's suit.",
+  "hook": "How did astronauts deploy gear on the moon without unpacking inside?",
+  "payoff": "The MESA was a hinged drawer that, when opened, automatically activated a television camera.",
   "quotes": [
-   "The original design used the probes on all four legs, but starting with the first landing (LM-5 on Apollo 11), the one at the ladder was removed out of concern that the bent probe after landing might puncture an astronaut's suit as he descended or stepped off the ladder."
-  ],
-  "visual": "in space",
-  "part": "landing gear",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "The Moon lander ladder ended up higher than engineers planned.",
-  "payoff": "The legs used aluminum honeycomb shock absorbers that crumpled on impact; landings were softer than expected, leaving the ladder higher off the ground than intended.",
-  "quotes": [
-   "For suspension, each leg incorporated an aluminum honeycomb shock absorber that would crumple on impact; the actual landings were softer than anticipated, using less of the compression range and leaving the leg's attached ladder higher off the surface than intended."
-  ],
-  "visual": "in space",
-  "part": "landing leg",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "Why the Apollo Moon lander almost had five legs.",
-  "payoff": "The initial design had three legs, but a five-legged design was more stable. Designers compromised on four legs.",
-  "quotes": [
-   "The initial design had three landing legs, the lightest possible configuration.",
-   "The next landing gear design iteration had five legs and was the most stable configuration for landing on an unknown terrain. That configuration, however, was too heavy and the designers compromised on four landing legs."
-  ],
-  "visual": "exploded view",
-  "part": "landing gear",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "Why NASA dropped the word excursion from the lunar module.",
-  "payoff": "The name was changed from Excursion Module to Lunar Module because NASA feared the word excursion sounded frivolous.",
-  "quotes": [
-   "In June 1966, the name was changed to Lunar Module (LM), eliminating the word excursion. According to George Low, Manager of the Apollo Spacecraft Program Office, this was because NASA was afraid that the word excursion might lend a frivolous note to Apollo."
-  ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "How Earth got live video of the first Moon step.",
-  "payoff": "The MESA contained a television camera that was automatically activated when the commander pulled a lanyard while descending the ladder.",
-  "quotes": [
+   "Equipment for the lunar exploration was carried in the modular equipment stowage assembly (MESA), a drawer mounted on a hinged panel dropping out of the lefthand forward compartment.",
    "Besides the astronaut's surface excavation tools and sample collection boxes, the MESA contained a television camera with a tripod; as the commander opened the MESA by pulling on a lanyard while descending the ladder, the camera was automatically activated to send the first pictures of the astronauts on the surface back to Earth."
   ],
-  "visual": "in space",
+  "visual": "exploded view",
   "part": "modular equipment stowage assembly",
   "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
  },
  {
-  "hook": "An explosion turned this Moon lander into an emergency lifeboat.",
-  "payoff": "The lander served as a lifeboat for three astronauts for 90 hours, despite being designed to support two astronauts for 45 hours.",
+  "hook": "How did a disabled spacecraft turn the lunar lander into a lifeboat?",
+  "payoff": "The lunar module provided life support and propulsion to sustain three astronauts for 90 hours during their emergency trip home.",
   "quotes": [
-   "The Apollo 13 LM-7 Aquarius saved the lives of the three astronauts after an oxygen tank in the service module ruptured, disabling the CSM. Aquarius served as a \"lifeboat\" for the astronauts during their return to Earth.",
+   "The Apollo 13 Lunar Module functioned as a lifeboat to provide life support and propulsion to keep the crew alive for the trip home, when their CSM was disabled by an oxygen tank explosion en route to the Moon.",
    "The LM's systems, designed to support two astronauts for 45 hours (including two depressurization and repressurization cycles, causing loss of oxygen supply), actually stretched to support three astronauts for 90 hours (without pressurization cycles and loss of oxygen)."
-  ],
-  "visual": "in space",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "Moon lander training required flying an extremely dangerous jet rig.",
-  "payoff": "The Lunar Landing Research Vehicle used a jet engine to simulate lunar gravity; three of the five prototypes crashed.",
-  "quotes": [
-   "To allow astronauts to learn lunar landing techniques, NASA contracted Bell Aerosystems in 1964 to build the Lunar Landing Research Vehicle (LLRV), which used a gimbal-mounted vertical jet engine to counter five-sixths of its weight to simulate the Moon's gravity, in addition to its own hydrogen peroxide thrusters to simulate the LM's descent engine and attitude control.",
-   "This aircraft proved fairly dangerous to fly, as three of the five were destroyed in crashes."
-  ],
-  "visual": "launch",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "How did astronauts sleep inside the tiny Moon lander cabin?",
-  "payoff": "During rest periods on the Moon, the crew slept on hammocks slung across the cabin.",
-  "quotes": [
-   "During rest periods, while parked on the Moon, the crew would sleep on hammocks slung across the cabin."
-  ],
-  "visual": "in space",
-  "part": "crew cabin",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "Why NASA scrapped fuel cells for simple lander batteries.",
-  "payoff": "In March 1965, the plan to use fuel cells for power was discarded in favor of an all-battery design.",
-  "quotes": [
-   "Power was initially to be produced by fuel cells built by Pratt and Whitney similar to the CSM, but in March 1965 these were discarded in favor of an all-battery design."
-  ],
-  "visual": "exploded view",
-  "part": "batteries",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "Why NASA intentionally crashed spent Moon landers.",
-  "payoff": "Except for Apollo 13, ascent stages were intentionally crashed into the Moon to provide readings for seismic sensors.",
-  "quotes": [
-   "The Apollo 11 ascent stage was left in lunar orbit to eventually crash; all subsequent ascent stages (except for Apollo 13) were intentionally steered into the Moon to obtain readings from seismometers placed on the surface."
-  ],
-  "visual": "staging",
-  "part": "ascent stage",
-  "url": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
- },
- {
-  "hook": "A clever orbital maneuver saved fuel for Moon landings.",
-  "payoff": "Starting with Apollo 14, the CSM engine was used to lower the orbit, allowing the lander to begin its descent with more reserve propellant.",
-  "quotes": [
-   "Beginning with Apollo 14, extra LM propellant was made available for the powered descent and landing, by using the CSM engine to achieve the 50,000-foot (15 km) perilune.",
-   "This meant that the complete spacecraft, including the CSM, orbited the Moon with a 9.1-nautical-mile (16.9 km) perilune, enabling the LM to begin its powered descent from that altitude with a full load of descent stage propellant, leaving more reserve propellant for the final approach."
   ],
   "visual": "in space",
   "part": "descent engine",

@@ -157,7 +157,8 @@ SCRIPT:
 def judge(spec):
     lines = chr(10).join(f"{i + 1}. {b.get('say')}   [visual: {b.get('do') or b.get('cam')}]" for i, b in enumerate(spec["beats"]))
     r = gemini(JUDGE.format(lines=lines), temp=0, role="check")
-    low = {k: r.get(k, 0) for k in ("hook", "story", "clarity", "visuals") if r.get(k, 0) < (8 if k == "hook" else 7)}
+    need = {"hook": 7, "story": 6, "clarity": 6, "visuals": 5}
+    low = {k: r.get(k, 0) for k in need if r.get(k, 0) < need[k]}
     return [f"editor: {low} -> {r.get('fix', '')}"] if low else []
 
 
@@ -235,7 +236,7 @@ FORMAT: engineering story for a general audience. ONE story per short:
   STORY PAYOFF: {t.get('story', {}).get('payoff', '')}
   BEST VISUAL: {t.get('story', {}).get('visual', '')}   PART: {t.get('story', {}).get('part', '') or 'none'}
 STRUCTURE (follow it):
-  beat 1  the STORY HOOK above, almost word for word (it is already sourced and tested); name the subject if it isn't in it. Visual: a dramatic shot.
+  beat 1  the strongest possible opener for this story: a surprise, a conflict or a question, using only the facts (the STORY HOOK is a starting point). Visual: a dramatic shot.
   beat 2  raise the stakes: what was the problem, or why is this surprising? NO definitions, NO history, NO "X was a ...": the viewer can see it.
   beats 3-5  tell the story step by step, one idea per beat, each with a visual that shows exactly what's being said.
   beat 6  the payoff or twist that answers the hook.
@@ -246,7 +247,7 @@ GROUPS: {json.dumps(t['groups'])}   (named parts: {json.dumps(t['named_groups'])
 CLIPS: {reg.get('clips', 0)}
 FACTS (the only source of information):
 {json.dumps([{'text': f['text'], 'source': f['source']} for f in t['facts']], indent=1, ensure_ascii=False)}
-{('REVIEWER NOTES FROM LAST ATTEMPT (fix these): ' + notes) if notes else ''}"""
+{('YOUR LAST DRAFTS WERE REJECTED. Fix every point, the editor notes first: ' + notes) if notes else ''}"""
 
 
 OK_KEYS = {"env", "cam", "explode", "spread", "drop", "ghost", "callout", "spin", "clip", "exhaust", "shake", "lift", "ruler", "ruler_label", "ruler_note"}

@@ -1,38 +1,45 @@
 [
  {
-  "hook": "A rocket engine test 15 miles away shattered bank windows.",
-  "payoff": "When all five F-1 engines were tested together, their low-frequency roar shattered a bank window 15 miles away.",
+  "hook": "Why the rocket's stages burned two completely different types of fuel.",
+  "payoff": "The first stage used RP-1 for fuel, while the second and third stages used liquid hydrogen. RP-1 is better for reducing drag and gravity losses, while liquid hydrogen is better for higher-energy orbits.",
   "quotes": [
-   "When all five F-1 engines of the first stage were tested together at the Stennis Space Center, their low-frequency roar shattered the plate-glass window of a bank building in Picayune, 15 miles away."
-  ],
-  "visual": "launch",
-  "part": "F-1 engine",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "Engineers put sub-zero hydrogen and oxygen against the same thin wall.",
-  "payoff": "A common bulkhead used a sandwich assembly of aluminum and fiberglass honeycomb to separate and insulate the two cryogenic fluids.",
-  "quotes": [
-   "The common bulkhead is an adhesive-bonded sandwich assembly employing facing sheets of 2014 aluminum alloy and fiberglass/phenolic honeycomb core to prevent heat transfer and retain the cryogenic properties of the two fluids to which it was exposed."
-  ],
-  "visual": "x-ray on a part",
-  "part": "S-II second stage",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "Disconnected pressure switches led to a massive rocket explosion during testing.",
-  "payoff": "During a pressure test, disconnected sensors led the crew to close valves, causing the tank to over-pressurize and explode.",
-  "quotes": [
-   "On May 28, 1966, S-II-T/D was undergoing a pressure test to find a hydrogen leak, but the hydrogen pressure sensors and switches had been disconnected unbeknownst to the second-shift crew. As a result, the crew, believing that a valve was leaking liquid hydrogen, began closing valves. This caused the liquid hydrogen tank to over pressurize and explode, injuring five men and hospitalizing two others."
+   "The first stage used RP-1 for fuel, while the second and third stages used liquid hydrogen (LH2).",
+   "LH2 has a higher specific energy (energy per unit mass) than RP-1, which makes it more suitable for higher-energy orbits, such as the trans-lunar injection required for Apollo missions.",
+   "Conversely, RP-1 offers higher energy density (energy per unit volume) and higher thrust than LH2, which makes it more suitable for reducing aerodynamic drag and gravity losses in the early stages of launch."
   ],
   "visual": "exploded view",
-  "part": "S-II second stage",
+  "part": "fuel tank",
   "url": "https://en.wikipedia.org/wiki/Saturn_V"
  },
  {
-  "hook": "The Saturn V used metal pins to slow down its liftoff.",
-  "payoff": "As the rocket accelerated, it was slowed for half a second by tapered metal pins being pulled through holes.",
+  "hook": "An accidental over-pressurization test completely destroyed a rocket stage.",
+  "payoff": "With pressure sensors disconnected, the crew closed valves, causing the liquid hydrogen tank to overpressurize and explode.",
   "quotes": [
+   "On May 28, 1966, S-II-T/D was undergoing a pressure test to find a hydrogen leak, but the hydrogen pressure sensors and switches had been disconnected unbeknownst to the second-shift crew.",
+   "As a result, the crew, believing that a valve was leaking liquid hydrogen, began closing valves.",
+   "This caused the liquid hydrogen tank to over pressurize and explode, injuring five men and hospitalizing two others."
+  ],
+  "visual": "x-ray on a part",
+  "part": "liquid hydrogen tank",
+  "url": "https://en.wikipedia.org/wiki/Saturn_V"
+ },
+ {
+  "hook": "How engineers kept giant fuel tanks from sloshing and crashing the rocket.",
+  "payoff": "Ring baffles on the tank walls reduce liquid sloshing, and cruciform baffles in the lower bulkhead prevent vortex generation.",
+  "quotes": [
+   "Ring baffles attached to the skin stiffeners stabilize the tank wall and serve to reduce liquid oxygen sloshing.",
+   "Anti-slosh ring baffles are located on the inside wall of the tank and anti-vortex cruciform baffles are located in the lower bulkhead area."
+  ],
+  "visual": "x-ray on a part",
+  "part": "oxidizer tank",
+  "url": "https://en.wikipedia.org/wiki/Saturn_V"
+ },
+ {
+  "hook": "Tapered metal pins slowed the giant rocket as it lifted off.",
+  "payoff": "During soft release, the rocket was held by tapered metal pins that were pulled through holes for half a second as the vehicle accelerated upward.",
+  "quotes": [
+   "At T+0.3 seconds, the rocket was \"soft released\" in two stages.",
+   "First, the hold-down arms released the rocket.",
    "Second, as the rocket began to accelerate upwards, it was slowed by tapered metal pins being pulled through holes for half a second."
   ],
   "visual": "launch",
@@ -40,94 +47,37 @@
   "url": "https://en.wikipedia.org/wiki/Saturn_V"
  },
  {
-  "hook": "NASA deliberately crashed multi-ton rocket stages straight into the Moon.",
-  "payoff": "From Apollo 13 onwards, the S-IVB was sent to hit the Moon, where seismometers detected the impacts to help map the Moon's internal structure.",
+  "hook": "A lost rocket stage accidentally came back to orbit Earth decades later.",
+  "payoff": "A suspected asteroid discovered in 2002 was identified as the Apollo 12 S-IVB stage.",
   "quotes": [
-   "From Apollo 13 onwards, the S-IVB was sent to hit the Moon. Seismometers left behind by previous missions detected the impacts, and the information helped map the internal structure of the Moon."
+   "On September 3, 2002, astronomer Bill Yeung discovered a suspected asteroid, which was given the discovery designation J002E3.",
+   "It appeared to be in orbit around the Earth, and was soon discovered from spectral analysis to be covered in white titanium dioxide, which was a major constituent of the paint used on the Saturn V.",
+   "Calculation of orbital parameters led to tentative identification as being the Apollo 12 S-IVB stage."
   ],
   "visual": "in space",
   "part": "S-IVB third stage",
   "url": "https://en.wikipedia.org/wiki/Saturn_V"
  },
  {
-  "hook": "An asteroid discovered orbiting Earth turned out to be space junk.",
-  "payoff": "An object discovered in 2002 was identified via spectral analysis as an Apollo rocket stage covered in titanium dioxide paint.",
+  "hook": "Why the center engine had to shut down mid-flight.",
+  "payoff": "The center engine was shut down to reduce g-forces and longitudinal pogo oscillations.",
   "quotes": [
-   "On September 3, 2002, astronomer Bill Yeung discovered a suspected asteroid, which was given the discovery designation J002E3. It appeared to be in orbit around the Earth, and was soon discovered from spectral analysis to be covered in white titanium dioxide, which was a major constituent of the paint used on the Saturn V."
-  ],
-  "visual": "in space",
-  "part": "S-IVB third stage",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "America's first space station was converted from a leftover rocket stage.",
-  "payoff": "Skylab was the first American space station, converted from the rocket's own third stage.",
-  "quotes": [
-   "Its final launch was Skylab, the first American space station, converted from its own third stage."
-  ],
-  "visual": "in space",
-  "part": "S-IVB third stage",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "The Saturn V ignited its engines milliseconds apart to avoid destroying itself.",
-  "payoff": "The center engine ignited first, followed by opposing outboard pairs at 300-millisecond intervals to reduce structural loads.",
-  "quotes": [
-   "At T−8.9 seconds, the first-stage ignition sequence was initiated, with the center engine being ignited first, followed by opposing outboard pairs at 300-millisecond intervals to reduce the structural loads on the rocket."
-  ],
-  "visual": "launch",
-  "part": "F-1 engine",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "The giant Moon rocket tilted sideways immediately after lifting off.",
-  "payoff": "At T+1.7 seconds, the vehicle yawed 1.25 degrees away from the launch tower to ensure clearance.",
-  "quotes": [
-   "At about T+1.7 seconds, the vehicle yawed 1.25° away from the launch tower to ensure adequate clearance despite winds."
-  ],
-  "visual": "launch",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "Mid-flight, the Saturn V stopped following a pre-set flight path.",
-  "payoff": "The rocket switched to a closed-loop guidance mode, computing the most fuel-efficient trajectory in real time.",
-  "quotes": [
-   "At about T+3 minutes 24 seconds, the Saturn V switched from a pre-programmed trajectory to a \"closed loop,\" or Iterative Guidance Mode.",
-   "The instrument unit computed in real time the most fuel-efficient trajectory toward its target orbit."
+   "To reduce the g forces, the center engine was cut, lowering the g forces to 3 g.",
+   "At about T+7 minutes 40 seconds, the center engine shut down to reduce longitudinal pogo oscillations."
   ],
   "visual": "staging",
-  "part": "instrument unit",
+  "part": "F-1 engines",
   "url": "https://en.wikipedia.org/wiki/Saturn_V"
  },
  {
-  "hook": "The Saturn V used completely different fuels for ground and space.",
-  "payoff": "The first stage used RP-1 for thrust, while upper stages used liquid hydrogen for higher specific energy.",
+  "hook": "Crawling a massive rocket to the pad required massive tracked shoes.",
+  "payoff": "The crawler transporter used four double-tracked treads with 900-kilogram steel shoes to keep the rocket level.",
   "quotes": [
-   "The first stage used RP-1 for fuel, while the second and third stages used liquid hydrogen (LH2).",
-   "LH2 has a higher specific energy (energy per unit mass) than RP-1, which makes it more suitable for higher-energy orbits, such as the trans-lunar injection required for Apollo missions. Conversely, RP-1 offers higher energy density (energy per unit volume) and higher thrust than LH2, which makes it more suitable for reducing aerodynamic drag and gravity losses in the early stages of launch."
+   "Built by the Marion Power Shovel Company, the CT ran on four double-tracked treads, each with 57 \"shoes\".",
+   "Each shoe weighed around 900 kg (2,000 lb).",
+   "This transporter was also required to keep the rocket level within 10 minutes of arc (0.16 degrees), as it traveled the 5.535 km (3.439 mi) to the launch site"
   ],
   "visual": "scale ruler",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "A giant crawler kept the Saturn V level on steep slopes.",
-  "payoff": "The transporter kept the rocket level within 0.16 degrees while traveling to the launch site, including on a 5 percent grade.",
-  "quotes": [
-   "This transporter was also required to keep the rocket level within 10 minutes of arc (0.16 degrees), as it traveled the 5.535 km (3.439 mi) to the launch site, especially at the 5 percent grade encountered at the launch pad."
-  ],
-  "visual": "scale ruler",
-  "part": "",
-  "url": "https://en.wikipedia.org/wiki/Saturn_V"
- },
- {
-  "hook": "NASA risked launching a fully assembled rocket on its first flight.",
-  "payoff": "The rocket was tested in an 'all-up' fashion, meaning the first test flight included complete versions of all three stages.",
-  "quotes": [
-   "Rather than undergoing testing for each major component, the C-5 would be tested in an \"all-up\" fashion, meaning that the first test flight of the rocket would include complete versions of all three stages. By testing all components at once, far fewer test flights would be required before a crewed launch."
-  ],
-  "visual": "launch",
   "part": "",
   "url": "https://en.wikipedia.org/wiki/Saturn_V"
  }
