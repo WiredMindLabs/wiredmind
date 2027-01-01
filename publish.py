@@ -153,7 +153,8 @@ def x(s, mp4):
 
 def run(limit=1):
     q = review.load()
-    due = [s for s in q["shorts"].values() if s["status"] == "approved" and any(p not in s["posted"] for p in PLATFORMS)]
+    # a short that already went out on at least one platform has had its slot; failed platforms are retried by hand, never at the cost of the next short
+    due = [s for s in q["shorts"].values() if s["status"] == "approved" and not s["posted"]]
     due.sort(key=lambda s: s.get("decided", ""))
     for s in due[:limit]:
         if s.get("long"):            # long videos already sit on YouTube as private; approval just makes them public
