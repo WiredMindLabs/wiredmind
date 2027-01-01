@@ -1,0 +1,199 @@
+{
+ "title": "Aligning Space Mirrors to 10 Nanometers #shorts",
+ "description": "How the James Webb Space Telescope adjusts its optics in deep space.\n132 motors work with wavefront sensing for extreme precision.",
+ "hashtags": [
+  "jwst",
+  "space",
+  "astronomy",
+  "engineering",
+  "telescope",
+  "tech"
+ ],
+ "beats": [
+  {
+   "say": "How do you align giant space mirrors with 10 nanometer accuracy?",
+   "show": "How do you align giant space mirrors with 10 nm accuracy?",
+   "head": "Precision <em>Mirror</em>",
+   "cards": [
+    {
+     "k": "Accuracy",
+     "v": "10 nm",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "env": "space"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.5,
+      "az": 0,
+      "el": 20,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The James Webb Space Telescope conducts infrared astronomy from deep space.",
+   "show": "The James Webb Space Telescope conducts infrared astronomy from deep space.",
+   "head": "Infrared <em>Astronomy</em>",
+   "do": [
+    {
+     "ghost": "slice0"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.0,
+      "az": 45,
+      "el": 15,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "To adjust its optics, Webb uses 132 small actuation motors.",
+   "show": "To adjust its optics, Webb uses 132 small actuation motors.",
+   "head": "<em>132</em> Motors",
+   "cards": [
+    {
+     "k": "Motors",
+     "v": "132",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "explode": 0.4
+    },
+    {
+     "cam": {
+      "target": "slice1",
+      "dist": 1.5,
+      "az": 90,
+      "el": 10,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "These precise actuators position and adjust every mirror segment.",
+   "show": "These precise actuators position and adjust every mirror segment.",
+   "do": [
+    {
+     "explode": 0.8
+    },
+    {
+     "cam": {
+      "target": "slice2",
+      "dist": 1.8,
+      "az": 120,
+      "el": 20,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Image plane wavefront sensing via phase retrieval guides each movement.",
+   "show": "Image plane wavefront sensing via phase retrieval guides each movement.",
+   "do": [
+    {
+     "explode": 0.0
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.2,
+      "az": 0,
+      "el": 30,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "That lets the actuators set mirror locations with 10 nanometer accuracy.",
+   "show": "That lets the actuators set mirror locations with 10 nm accuracy.",
+   "head": "10 nm <em>Accuracy</em>",
+   "cards": [
+    {
+     "k": "Target",
+     "v": "10 nm",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.8,
+      "az": -45,
+      "el": 10,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Ever aligned optics down to nanometers? Tell me below, and follow for one every day.",
+   "show": "Ever aligned optics down to nanometers? Tell me below, and follow for one every day.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.5,
+      "az": 0,
+      "el": 0,
+      "follow": false
+     }
+    }
+   ],
+   "end": true
+  }
+ ],
+ "format": "engineering",
+ "part": "jwst",
+ "topic": "eng:jwst:s4",
+ "source": "Wikipedia: James Webb Space Telescope · NASA 3D model",
+ "facts": [
+  {
+   "text": "Image plane wavefront sensing via phase retrieval is used to position the mirror segments at the correct locations using precise actuators.",
+   "ref": "story",
+   "source": "Wikipedia: James Webb Space Telescope",
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+   "text": "The Webb telescope uses 132 small actuation motors to position and adjust the optics. The actuators can position the mirror with 10 nanometer accuracy.",
+   "ref": "story",
+   "source": "Wikipedia: James Webb Space Telescope",
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+   "text": "The James Webb Space Telescope (JWST) is a space telescope designed to conduct infrared astronomy.",
+   "ref": "context",
+   "source": "Wikipedia: James Webb Space Telescope",
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "kind": "eng",
+ "model": "jwst",
+ "aspect": "9:16",
+ "id": "2701011940-3-jwst"
+}
