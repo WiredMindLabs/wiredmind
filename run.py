@@ -9,7 +9,9 @@ import review          # topics and writer need the IoT Visualized checkout; onl
 
 HERE = Path(__file__).parent
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = [s for s in os.environ.get("SLOTS", "18:30").split(",") if s]        # IST posting times; 1/day for the first two weeks
+SLOTS = [s for s in os.environ.get("SLOTS", "18:30").split(",") if s]        # IST posting times, every day
+# one-off extra slots: "YYYY-MM-DD HH:MM" entries (IST) that only apply on that date, so nothing needs undoing afterwards
+EXTRA = [s.strip() for s in os.environ.get("EXTRA_SLOTS", "").split(",") if s.strip()]
 
 
 def render(spec):
@@ -79,7 +81,8 @@ def tick():
     review.poll()
     q = review.load(); now = datetime.now(IST); today = now.strftime("%Y-%m-%d")
     done = q.setdefault("slots_done", [])
-    for slot in SLOTS:
+    todays = sorted(SLOTS + [e.split(" ")[1] for e in EXTRA if e.startswith(today + " ")])
+    for slot in todays:
         h, m = map(int, slot.split(":"))
         key = f"{today} {slot}"
         start = now.replace(hour=h, minute=m, second=0, microsecond=0)

@@ -27,6 +27,7 @@ jobs:
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           STATE_KEY: ${{ secrets.STATE_KEY }}
           SLOTS: ${{ vars.SLOTS || '18:30' }}
+          EXTRA_SLOTS: ${{ vars.EXTRA_SLOTS || '' }}
           PLATFORMS: ${{ vars.PLATFORMS || 'youtube,instagram,x' }}
         run: |
           python - <<'PY'
