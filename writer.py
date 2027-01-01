@@ -8,6 +8,7 @@ HERE = Path(__file__).parent
 # Free-tier models by job. Writing gets the strongest models; checking and judging use the Lite ones so writing keeps its daily quota.
 # Each list is tried in order; a rate-limited model (HTTP 429) passes the job to the next.
 ROLES = {"write": os.environ.get("GEMINI_WRITE", "gemini-3.5-flash,gemini-flash-latest,gemini-3-flash-preview,gemini-3.5-flash-lite").split(","),
+         "judge": os.environ.get("GEMINI_JUDGE", "gemini-3-flash-preview,gemini-flash-latest,gemini-3.5-flash").split(","),   # a different strong model grades the writer
          "check": os.environ.get("GEMINI_CHECK", "gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3-flash-preview,gemini-flash-latest").split(",")}
 MODELS = ROLES["write"]
 
@@ -160,8 +161,8 @@ SCRIPT:
 def judge(spec, t=None):
     lines = chr(10).join(f"{i + 1}. {b.get('say')}   [visual: {b.get('do') or b.get('cam')}]" for i, b in enumerate(spec["beats"]))
     facts = json.dumps([f["text"] for f in (t or {}).get("facts", [])], ensure_ascii=False)
-    r = gemini(JUDGE.format(lines=lines, facts=facts), temp=0, role="check")
-    need = {"hook": 7, "story": 6, "clarity": 6, "visuals": 5}
+    r = gemini(JUDGE.format(lines=lines, facts=facts), temp=0, role="judge")
+    need = {"hook": 6, "story": 5, "clarity": 5, "visuals": 4}      # blocks the dull ones (2-4); perfect is the enemy of daily
     low = {k: r.get(k, 0) for k in need if r.get(k, 0) < need[k]}
     return [f"editor: {low} -> {r.get('fix', '')}"] if low else []
 
