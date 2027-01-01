@@ -61,6 +61,65 @@
    "msg_id": 4,
    "file_id": "BAACAgUAAxkDAAMEazbCkVLFPCq4_PhGFnYHnVKoOEsAAqAkAALMQLFVFlH7rG9908o9BA",
    "notes": "cancelled by owner: made before the follow/comment ending"
+  },
+  "0003-space-shuttle": {
+   "id": "0003-space-shuttle",
+   "status": "pending",
+   "title": "Inside the Space Shuttle Specs #shorts",
+   "description": "Quick look at the Space Shuttle specs.\nLearn the real numbers behind NASA's orbiter.",
+   "hashtags": [
+    "SpaceShuttle",
+    "NASA",
+    "Spacecraft",
+    "Engineering",
+    "Missions"
+   ],
+   "format": "engineering",
+   "topic": "eng:space-shuttle:launch",
+   "facts": [
+    {
+     "text": "The Space Shuttle is a retired, partially reusable low Earth orbital spacecraft system that went to the International Space Station (ISS) and performed other orbital missions.",
+     "ref": "lead",
+     "source": "Wikipedia: Space Shuttle",
+     "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+    },
+    {
+     "text": "It was operated from 1981 to 2011 by the U.S.",
+     "ref": "lead",
+     "source": "Wikipedia: Space Shuttle",
+     "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+    },
+    {
+     "text": "National Aeronautics and Space Administration (NASA) as part of the Space Shuttle program.",
+     "ref": "lead",
+     "source": "Wikipedia: Space Shuttle",
+     "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+    },
+    {
+     "text": "It was the only item funded for development from the proposed Space Transportation System (STS), a 1969 plan led by Vice President Spiro Agnew for a system of reusable spacecraft.",
+     "ref": "lead",
+     "source": "Wikipedia: Space Shuttle",
+     "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+    },
+    {
+     "text": "pcost: US$211 billion (2012)",
+     "ref": "infobox",
+     "source": "Wikipedia: Space Shuttle",
+     "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+    },
+    {
+     "text": "height: 56 m (stacked vehicle height)",
+     "ref": "infobox",
+     "source": "Wikipedia: Space Shuttle",
+     "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+    }
+   ],
+   "music": "Electronic M TechWeather.mp3",
+   "duration": 25.49,
+   "created": "2027-01-01T07:02:06.504911+00:00",
+   "posted": {},
+   "msg_id": 5,
+   "file_id": "BAACAgUAAxkDAAMFazdPcdTIPkj1VWjc-ccAAT5NpPUXAAL1IgACzEC5VWpSjdjkhJ3dPQQ"
   }
  }
 }

@@ -1,0 +1,216 @@
+{
+ "title": "Inside the Space Shuttle Specs #shorts",
+ "description": "Quick look at the Space Shuttle specs.\nLearn the real numbers behind NASA's orbiter.",
+ "hashtags": [
+  "SpaceShuttle",
+  "NASA",
+  "Spacecraft",
+  "Engineering",
+  "Missions"
+ ],
+ "beats": [
+  {
+   "say": "The Space Shuttle reached a mass of 2030000 kg.",
+   "show": "The Space Shuttle reached a mass of 2030000 kg.",
+   "head": "The <em>mass</em>",
+   "cards": [
+    {
+     "k": "Mass",
+     "v": "2030000 kg",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "env": "sky"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.5,
+      "az": 0,
+      "el": 20,
+      "follow": true
+     }
+    },
+    {
+     "exhaust": 0
+    },
+    {
+     "shake": 0
+    },
+    {
+     "lift": 0
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The stacked vehicle height reached 56 meters.",
+   "show": "The stacked vehicle height reached 56 m.",
+   "head": "Vehicle <em>height</em>",
+   "cards": [
+    {
+     "k": "Height",
+     "v": "56 m",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "ruler": 1
+    },
+    {
+     "ruler_label": "56 m"
+    },
+    {
+     "ruler_note": "Height"
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The external tank diameter measured 8.7 meters.",
+   "show": "The external tank diameter measured 8.7 m.",
+   "head": "Tank <em>diameter</em>",
+   "cards": [
+    {
+     "k": "Diameter",
+     "v": "8.7 m",
+     "tone": ""
+    }
+   ],
+   "do": [
+    {
+     "ruler": 0
+    },
+    {
+     "cam": {
+      "target": "slice1",
+      "dist": 1.5,
+      "az": 45,
+      "el": 10,
+      "follow": true
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "It had 1.5 stages.",
+   "show": "It had 1½ stages.",
+   "head": "Staging <em>design</em>",
+   "cards": [
+    {
+     "k": "Stages",
+     "v": "1½",
+     "tone": ""
+    }
+   ],
+   "do": [
+    {
+     "spread": 0.8
+    },
+    {
+     "drop": 1
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Total launches hit 135 with 133 successes.",
+   "show": "Total launches hit 135 with 133 successes.",
+   "head": "Mission <em>record</em>",
+   "cards": [
+    {
+     "k": "Launches",
+     "v": "135",
+     "tone": "ok"
+    },
+    {
+     "k": "Success",
+     "v": "133",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "spread": 0
+    },
+    {
+     "drop": 0
+    },
+    {
+     "env": "space"
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Which mission fact surprised you most? Tell me below, then follow for one every day.",
+   "show": "Which mission fact surprised you most? Tell me below, then follow for one every day.",
+   "head": "Join the <em>discussion</em>",
+   "cards": [],
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.0,
+      "az": 90,
+      "el": 30,
+      "follow": true
+     }
+    }
+   ],
+   "end": true
+  }
+ ],
+ "format": "engineering",
+ "part": "space-shuttle",
+ "topic": "eng:space-shuttle:launch",
+ "source": "Wikipedia: Space Shuttle · NASA 3D model",
+ "facts": [
+  {
+   "text": "The Space Shuttle is a retired, partially reusable low Earth orbital spacecraft system that went to the International Space Station (ISS) and performed other orbital missions.",
+   "ref": "lead",
+   "source": "Wikipedia: Space Shuttle",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+  },
+  {
+   "text": "It was operated from 1981 to 2011 by the U.S.",
+   "ref": "lead",
+   "source": "Wikipedia: Space Shuttle",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+  },
+  {
+   "text": "National Aeronautics and Space Administration (NASA) as part of the Space Shuttle program.",
+   "ref": "lead",
+   "source": "Wikipedia: Space Shuttle",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+  },
+  {
+   "text": "It was the only item funded for development from the proposed Space Transportation System (STS), a 1969 plan led by Vice President Spiro Agnew for a system of reusable spacecraft.",
+   "ref": "lead",
+   "source": "Wikipedia: Space Shuttle",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+  },
+  {
+   "text": "pcost: US$211 billion (2012)",
+   "ref": "infobox",
+   "source": "Wikipedia: Space Shuttle",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+  },
+  {
+   "text": "height: 56 m (stacked vehicle height)",
+   "ref": "infobox",
+   "source": "Wikipedia: Space Shuttle",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "kind": "eng",
+ "model": "space-shuttle",
+ "aspect": "9:16",
+ "id": "0003-space-shuttle"
+}
