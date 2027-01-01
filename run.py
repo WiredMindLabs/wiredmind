@@ -44,8 +44,12 @@ def produce(n):
     for t in topics.next_topics(n):
         try: made.append(make(t))
         except Exception as e:
-            traceback.print_exc(); review.tell(f"⚠️ Skipped topic {t['key']}: {str(e)[:300]}")
-            topics.mark_used(t["key"])          # a topic the checker can't pass is dropped, not retried forever
+            traceback.print_exc()
+            fails = json.loads((HERE / "state" / "failed.json").read_text()) if (HERE / "state" / "failed.json").exists() else {}
+            fails[t["key"]] = fails.get(t["key"], 0) + 1
+            (HERE / "state" / "failed.json").write_text(json.dumps(fails, indent=0))
+            if fails[t["key"]] >= 2: topics.mark_used(t["key"])     # one retry on a later night, then dropped
+            review.tell(f"⚠️ Skipped {t['key']} ({'dropped' if fails[t['key']] >= 2 else 'will retry later'}): {str(e)[:250]}")
     pend = sum(1 for s in review.load()["shorts"].values() if s["status"] == "pending")
     print("made", made, "| pending review:", pend)
 

@@ -1,0 +1,152 @@
+[
+ {
+  "hook": "This spacecraft could fly from New York to Tokyo in 60 seconds",
+  "payoff": "The Parker Solar Probe reached speeds of 690,000 km/h.",
+  "quotes": [
+   "At its closest approach in 2024, its speed relative to the Sun was 690,000 km/h (430,000 mph) or 191 km/s (118.7 mi/s), which is 0.064% the speed of light.",
+   "During a perihelion on September 27, 2023, the spacecraft traveled at 394,736 miles per hour (176.5 km/s), fast enough to fly from New York to Tokyo in just over a minute."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "A four-inch shield blocks 2,500 degrees to keep electronics room temperature",
+  "payoff": "A carbon foam shield keeps instruments at 85 degrees Fahrenheit while the exterior reaches 2,500 degrees.",
+  "quotes": [
+   "The solar shield is hexagonal, mounted on the Sun-facing side of the spacecraft, 2.3 m (7 ft 7 in) in diameter, 11.4 cm (4.5 in) thick, and is made of two panels of reinforced carbon–carbon composite with a lightweight 11-centimeter-thick (4.5 in) carbon foam core, which is designed to withstand temperatures outside the spacecraft of about 1,370 °C (2,500 °F).",
+   "The shield weighs only 73 kilograms (160 lb) and keeps the spacecraft's instruments at 29 °C (85 °F)."
+  ],
+  "visual": "scale ruler",
+  "part": "solar shield",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "If this probe loses its shadow for ten seconds, it dies",
+  "payoff": "The probe uses four light sensors to automatically reposition itself behind its shield.",
+  "quotes": [
+   "If the shield was not between the spacecraft and the Sun, the probe would be damaged and become inoperative within tens of seconds.",
+   "This is done using four light sensors to detect the first traces of direct sunlight coming from the shield limits and engaging movements from reaction wheels to reposition the spacecraft within the shadow again."
+  ],
+  "visual": "spinning part",
+  "part": "reaction wheels",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "This sensor glows red-hot while it measures the Sun's atmosphere",
+  "payoff": "The Solar Probe Cup reaches temperatures of 3,000 degrees Fahrenheit while measuring particles.",
+  "quotes": [
+   "Peeking over the heat shield to measure how electrons and ions are moving, the cup is exposed to the full light, heat and energy of the Sun.",
+   "The grids, located near the front of the instrument, can reach temperatures of 1,650 °C (3,000 °F), glowing red while the instrument makes measurements."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Solar Probe Cup",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "NASA used sapphire crystals to keep this instrument from short-circuiting",
+  "payoff": "The Solar Probe Cup uses sapphire to electrically isolate its high-voltage components.",
+  "quotes": [
+   "The instrument uses pieces of sapphire to electrically isolate different components within the cup.",
+   "The variable voltage grid also helps sort out background noise, such as cosmic rays and photoionized electrons, which could otherwise bias the measurements."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Solar Probe Cup",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "This spacecraft has to hide its own solar panels to survive",
+  "payoff": "The probe retracts its primary solar panels and uses a liquid-cooled secondary array during close approaches.",
+  "quotes": [
+   "A primary photovoltaic array, used for the portion of the mission outside 0.25 au, is retracted behind the shadow shield during the close approach to the Sun, and a much smaller secondary array powers the spacecraft through closest approach.",
+   "This secondary array uses pumped-fluid cooling to maintain operating temperature of the solar panels and instrumentation."
+  ],
+  "visual": "staging",
+  "part": "primary photovoltaic array",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "The Sun is so hot it actually vaporizes solid space dust",
+  "payoff": "The probe discovered a 3.5-million-mile dust-free zone where solar radiation vaporizes cosmic dust.",
+  "quotes": [
+   "PSP discovered evidence of a cosmic dust-free zone of 3.5 million miles (5.6 million kilometers) radius from the Sun, due to vaporisation of cosmic dust particles by the Sun's radiation."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "To reach the Sun, this probe had to visit Venus seven times",
+  "payoff": "The spacecraft uses seven Venus flybys to shrink its orbit and fall toward the Sun.",
+  "quotes": [
+   "The spacecraft trajectory included seven Venus flybys over nearly seven years to gradually shrink its elliptical orbit around the Sun, for a total of 24 orbits.",
+   "Interplanetary gravity assists provided further deceleration relative to its heliocentric orbit, which resulted in a heliocentric speed record at perihelion."
+  ],
+  "visual": "launch",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "These antennas are made of niobium to survive 2,500 degrees",
+  "payoff": "Four niobium alloy antennas extend beyond the heat shield into 2,500-degree sunlight to measure electric fields.",
+  "quotes": [
+   "FIELDS measures the electric field around the spacecraft with five antennas, four of which stick out beyond the spacecraft's heat shield and into the sunlight, where they experience temperatures of 1,370 °C (2,500 °F).",
+   "The 2-meter-long (6 ft 7 in) antennas are made of a niobium alloy, which can withstand extreme temperatures."
+  ],
+  "visual": "x-ray on a part",
+  "part": "electric field antennas",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "When this mission ends, NASA will intentionally vaporize the entire spacecraft",
+  "payoff": "The probe will eventually rotate its instruments toward the Sun to be destroyed by the heat.",
+  "quotes": [
+   "The plan is to then rotate the craft so that its instruments will be exposed to the full radiance of the Sun for the first time. This is expected to ablate and destroy them."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "Over one million people have their names orbiting the Sun right now",
+  "payoff": "A memory card with 1.1 million names is mounted on a plaque beneath the high-gain antenna.",
+  "quotes": [
+   "A memory card containing names submitted by over 1.1 million people was mounted on a plaque and installed below the spacecraft's high-gain antenna."
+  ],
+  "visual": "in space",
+  "part": "high-gain antenna",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "The Sun's magnetic field can suddenly flip 180 degrees",
+  "payoff": "The probe discovered magnetic switchbacks that help heat the solar corona.",
+  "quotes": [
+   "On November 6, 2018, Parker Solar Probe observed its first magnetic switchbacks – sudden reversals in the direction of the magnetic field carried by the solar wind.",
+   "The switchbacks generate heat that warms solar corona."
+  ],
+  "visual": "in space",
+  "part": "FIELDS",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "This probe is the first spacecraft to ever 'touch' the Sun",
+  "payoff": "In 2021, the probe passed the Alfvén surface, effectively touching the Sun.",
+  "quotes": [
+   "On April 28, 2021, during its eighth flyby of the Sun, Parker Solar Probe encountered the specific magnetic and particle conditions at 18.8 solar radii that indicated that it penetrated the Alfvén surface",
+   "This event was described by NASA as \"touching the Sun\"."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ },
+ {
+  "hook": "The spacecraft is the first named after a living person",
+  "payoff": "The probe is the first NASA spacecraft named after a living person, physicist Eugene Parker.",
+  "quotes": [
+   "It became the first NASA spacecraft named after a living person, honoring the physicist Eugene Newman Parker, professor emeritus at the University of Chicago."
+  ],
+  "visual": "launch",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ }
+]

@@ -145,7 +145,8 @@ Return JSON: {{"claims": [{{"claim": "...", "supported": true|false, "why": "...
     return [c for c in r.get("claims", []) if not c.get("supported")] +            [{"claim": "UNCLEAR: " + u.get("line", ""), "why": u.get("why", "")} for u in r.get("unclear", [])]
 
 
-JUDGE = """You are a tough YouTube Shorts editor. Score this script 1-10 on:
+JUDGE = """You are a tough YouTube Shorts editor. The script may only use its sourced facts, so never ask for claims, hype or drama
+that go beyond what it already says; judge how well it tells the story with those facts. Score 1-10 on:
 hook (would a stranger stop scrolling in the first 2 seconds?), story (one clear idea that builds to a payoff, not a list of facts),
 clarity (a 12-year-old follows it on one listen), visuals (each beat's actions show what is being said).
 Return JSON: {{"hook": n, "story": n, "clarity": n, "visuals": n, "fix": "the single most important change"}}
@@ -161,7 +162,7 @@ def judge(spec):
 
 
 def write(t, tries=6):
-    notes, last, eng = "", None, t.get("format") == "engineering"
+    notes, last, eng, history = "", None, t.get("format") == "engineering", []
     for k in range(tries):
         spec = gemini(prompt_eng(t, notes) if eng else prompt(t, notes))
         errs = mechanical_eng(spec, t) if eng else mechanical(spec, t)
@@ -172,6 +173,7 @@ def write(t, tries=6):
         print(f"  attempt {k + 1}: {'OK' if not errs else '; '.join(errs)[:300]}", flush=True)
         if not errs:
             for b in spec["beats"]:
+                if b.get("head"): b["head"] = re.sub(r"\*{1,2}([^*]+)\*{1,2}", r"<em></em>", b["head"])     # markdown emphasis -> gold word
                 if eng: continue
                 b["cam"] = {k2: v for k2, v in (b.get("cam") or {}).items() if k2 != "label"}
                 if b.get("end"): b["cam"] = {"view": "overview", "az": 40}
@@ -181,8 +183,9 @@ def write(t, tries=6):
                          "facts": t["facts"][:6], "voice": "af_heart", "speed": 1.15})
             if eng: spec.update({"kind": "eng", "model": t["model"], "aspect": "9:16"})
             return spec
-        notes, last = "; ".join(errs), spec
-    raise RuntimeError(f"no usable script for {t['key']}: {notes}")
+        history.append("; ".join(errs)[:400]); last = spec
+        notes = " | ".join(f"attempt {i + 1}: {h}" for i, h in enumerate(history[-4:]))
+    raise RuntimeError(f"no usable script for {t['key']}: {history[-1] if history else ''}")
 
 
 def write_with_notes(t, notes):
@@ -232,7 +235,7 @@ FORMAT: engineering story for a general audience. ONE story per short:
   STORY PAYOFF: {t.get('story', {}).get('payoff', '')}
   BEST VISUAL: {t.get('story', {}).get('visual', '')}   PART: {t.get('story', {}).get('part', '') or 'none'}
 STRUCTURE (follow it):
-  beat 1  the hook, said so it stops the scroll, naming the subject (you may sharpen the wording, not the facts). Visual: a dramatic shot.
+  beat 1  the STORY HOOK above, almost word for word (it is already sourced and tested); name the subject if it isn't in it. Visual: a dramatic shot.
   beat 2  raise the stakes: what was the problem, or why is this surprising? NO definitions, NO history, NO "X was a ...": the viewer can see it.
   beats 3-5  tell the story step by step, one idea per beat, each with a visual that shows exactly what's being said.
   beat 6  the payoff or twist that answers the hook.

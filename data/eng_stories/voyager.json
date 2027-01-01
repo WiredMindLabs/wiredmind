@@ -1,0 +1,142 @@
+[
+ {
+  "hook": "A planetary alignment happening once every 175 years saved Voyager.",
+  "payoff": "This alignment allowed a craft to reach all outer planets using gravitational assists.",
+  "quotes": [
+   "This alignment allowed a craft to reach all outer planets using gravitational assists."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "NASA fixed a computer 15 billion miles away with new software.",
+  "payoff": "New software was written to avoid the bad memory block, and engineering data resumed on 20 April 2024.",
+  "quotes": [
+   "New software was written to avoid the bad memory block, and engineering data resumed on 20 April 2024."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Flight Data Subsystem",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "These interstellar probes have less memory than a modern digital watch.",
+  "payoff": "The total number of words among the six computers is about 32K.",
+  "quotes": [
+   "The total number of words among the six computers is about 32K."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Computer Command System",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "Voyager is slowly dying because its nuclear batteries lose power annually.",
+  "payoff": "Plutonium-238 decays with a half-life of 87.74 years, so RTGs using Pu-238 will lose a factor of 1−0.5(1/87.74) = 0.79% of their power output per year.",
+  "quotes": [
+   "Plutonium-238 decays with a half-life of 87.74 years, so RTGs using Pu-238 will lose a factor of 1−0.5(1/87.74) = 0.79% of their power output per year."
+  ],
+  "visual": "exploded view",
+  "part": "radioisotope thermoelectric generators",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "This computer has been running continuously since 1977 without a reboot.",
+  "payoff": "The CCS holds the record of longest period of continual operation for a computer, running continuously since 20 August 1977.",
+  "quotes": [
+   "According to Guinness Book of Records, CCS holds record of \"longest period of continual operation for a computer\". It has been running continuously since 20 August 1977."
+  ],
+  "visual": "spinning part",
+  "part": "Computer Command System",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "A slower rocket is actually winning the race out of our solar system.",
+  "payoff": "New Horizons had a higher launch velocity than Voyager 1, but is travelling more slowly due to the extra speed Voyager 1 gained from its flyby of Saturn.",
+  "quotes": [
+   "The New Horizons probe, which had a higher launch velocity than Voyager 1, is travelling more slowly due to the extra speed Voyager 1 gained from its flyby of Saturn."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "NASA physically enlarged Earth's antennas to hear Voyager's fading signal.",
+  "payoff": "The diameters of the three main parabolic dish antennas of the Deep Space Network were increased from 64 to 70 m, increasing their areas for gathering weak microwave signals.",
+  "quotes": [
+   "the diameters of the three main parabolic dish antennas of the Deep Space Network were increased from 64 to 70 m (210 to 230 ft) dramatically increasing their areas for gathering weak microwave signals."
+  ],
+  "visual": "scale ruler",
+  "part": "high-gain antenna",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "Engineers uploaded a software patch while Voyager was past Saturn.",
+  "payoff": "Whilst the craft were between Saturn and Uranus the onboard software was upgraded to do a degree of image compression and to use a more efficient Reed-Solomon error-correcting encoding.",
+  "quotes": [
+   "Whilst the craft were between Saturn and Uranus the onboard software was upgraded to do a degree of image compression and to use a more efficient Reed-Solomon error-correcting encoding."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "The edge of our solar system is filled with giant magnetic bubbles.",
+  "payoff": "In 2011, data from the Voyagers determined that the heliosheath was not smooth, but filled with giant magnetic bubbles.",
+  "quotes": [
+   "In 2011, data from the Voyagers determined that the heliosheath was not smooth, but filled with giant magnetic bubbles."
+  ],
+  "visual": "in space",
+  "part": "magnetometers",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "It now takes over 24 hours for light to reach Voyager 1.",
+  "payoff": "On November 18, 2026, Voyager 1 became the first spacecraft to reach a distance of one light-day from Earth.",
+  "quotes": [
+   "On November 18, 2026, Voyager 1 became the first spacecraft to reach a distance of one light-day (about 25.9 billion kilometers, or 16.1 billion miles) from Earth."
+  ],
+  "visual": "scale ruler",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "Voyager’s brains aren't even made of modern microprocessors.",
+  "payoff": "The digital control electronics of the Voyagers were not based on a microprocessor integrated-circuit chip.",
+  "quotes": [
+   "The digital control electronics of the Voyagers were not based on a microprocessor integrated-circuit chip."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Computer Command System",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "Voyager must spin 360 degrees to \"clean\" its own magnetic noise.",
+  "payoff": "Gyro operations are used to rotate the probe 360 degrees six times per year to measure the magnetic field of the spacecraft, which is then subtracted from the magnetometer science data.",
+  "quotes": [
+   "Gyro operations are used to rotate the probe 360 degrees six times per year to measure the magnetic field of the spacecraft, which is then subtracted from the magnetometer science data."
+  ],
+  "visual": "spinning part",
+  "part": "magnetometer",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "There is a massive \"hydrogen wall\" at the edge of our solar system.",
+  "payoff": "A hydrogen wall at the outer edges of the Solar System was first detected in 1992 by the two Voyager spacecraft.",
+  "quotes": [
+   "NASA confirmed, based on results by the New Horizons spacecraft, the existence of a \"hydrogen wall\" at the outer edges of the Solar System that was first detected in 1992 by the two Voyager spacecraft."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ },
+ {
+  "hook": "Voyager uses an old-school eight-track tape recorder to store space data.",
+  "payoff": "The Flight Data Subsystem and a single eight-track digital tape recorder provide the data handling functions.",
+  "quotes": [
+   "The Flight Data Subsystem (FDS) and a single eight-track digital tape recorder (DTR) provide the data handling functions."
+  ],
+  "visual": "spinning part",
+  "part": "digital tape recorder",
+  "url": "https://en.wikipedia.org/wiki/Voyager_program"
+ }
+]

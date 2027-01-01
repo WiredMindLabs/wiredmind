@@ -56,5 +56,95 @@
     "legs": "leg_"
    }
   }
+ },
+ "hubble": {
+  "name": "Hubble Space Telescope",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb",
+  "wiki": "Hubble_Space_Telescope",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "iss": {
+  "name": "International Space Station",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/International%20Space%20Station%20%28ISS%29%20%28A%29/International%20Space%20Station%20%28ISS%29%20%28A%29.glb",
+  "wiki": "International_Space_Station",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "apollo-lm": {
+  "name": "Apollo Lunar Module",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb",
+  "wiki": "Apollo_Lunar_Module",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 2
+  }
+ },
+ "voyager": {
+  "name": "Voyager probe",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Voyager%20Probe%20%28A%29/Voyager%20Probe%20%28A%29.glb",
+  "wiki": "Voyager_program",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "skylab": {
+  "name": "Skylab",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Skylab/Skylab.glb",
+  "wiki": "Skylab",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "parker": {
+  "name": "Parker Solar Probe",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Parker%20Solar%20Probe/Parker%20Solar%20Probe.glb",
+  "wiki": "Parker_Solar_Probe",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "cassini": {
+  "name": "Cassini-Huygens",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassini-Huygens%20%28A%29/Cassini-Huygens%20%28A%29.glb",
+  "wiki": "Cassini–Huygens",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "juno": {
+  "name": "Juno spacecraft",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Juno%20%28A%29/Juno%20%28A%29.glb",
+  "wiki": "Juno_(spacecraft)",
+  "kind": "spacecraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "x57": {
+  "name": "NASA X-57 Maxwell",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/X-57/X-57.glb",
+  "wiki": "NASA_X-57_Maxwell",
+  "kind": "aircraft",
+  "rig": {
+   "slices": 3
+  }
+ },
+ "crawler": {
+  "name": "Crawler-transporter",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Crawler/Crawler.glb",
+  "wiki": "Crawler-transporter",
+  "kind": "rover",
+  "rig": {
+   "slices": 2
+  }
  }
 }

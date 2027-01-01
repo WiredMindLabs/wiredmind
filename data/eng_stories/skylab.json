@@ -1,0 +1,132 @@
+[
+ {
+  "hook": "NASA built a space station out of a leftover rocket stage",
+  "payoff": "Skylab was constructed from a repurposed Saturn V third stage (the S-IVB), a dry workshop, and took the place of the stage during launch.",
+  "quotes": [
+   "Skylab was constructed from a repurposed Saturn V third stage (the S-IVB), a dry workshop, and took the place of the stage during launch."
+  ],
+  "visual": "staging",
+  "part": "S-IVB third stage",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "This 1970s space station was roomier than the modern ISS",
+  "payoff": "The central Orbital Workshop, at 270 m3, dwarfed subsequent station modules, including the largest on the International Space Station (ISS), Kibō, at 150 m3.",
+  "quotes": [
+   "the central Orbital Workshop, at 270 m3, dwarfed subsequent station modules, including the largest on the International Space Station (ISS), Kibō, at 150 m3."
+  ],
+  "visual": "scale ruler",
+  "part": "orbital workshop",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Astronauts saved a melting space station with a giant parasol",
+  "payoff": "The crew deployed a parasol-like sunshade through a small instrument port from the inside of the station to prevent overheating.",
+  "quotes": [
+   "The crew deployed a parasol-like sunshade through a small instrument port from the inside of the station, bringing station temperatures down to acceptable levels and preventing overheating that would have melted the plastic insulation inside the station and released poisonous gases."
+  ],
+  "visual": "in space",
+  "part": "sunshade",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Taking a shower in space once took two and a half hours",
+  "payoff": "A Skylab shower took about two and a half hours, including the time to set up the shower and dissipate used water.",
+  "quotes": [
+   "A Skylab shower took about two and a half hours, including the time to set up the shower and dissipate used water."
+  ],
+  "visual": "in space",
+  "part": "zero-gravity shower system",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "NASA used a massive fuel tank as a giant trash can",
+  "payoff": "The S-IVB's 73,280-liter liquid oxygen tank was used to store trash and wastewater, passed through an airlock.",
+  "quotes": [
+   "The S-IVB's 73,280 liters (16,120 imp gal; 19,360 U.S. gal) liquid oxygen tank below the Orbital Work Shop was used to store trash and wastewater, passed through an airlock."
+  ],
+  "visual": "exploded view",
+  "part": "liquid oxygen tank",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Tying your shoes in zero gravity is a brutal abdominal workout",
+  "payoff": "Astronauts found that bending over in weightlessness to put on socks or tie shoelaces strained their abdominal muscles.",
+  "quotes": [
+   "Astronauts also found that bending over in weightlessness to put on socks or tie shoelaces strained their abdominal muscles."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Sometimes high-tech space repairs just require a heavy hammer",
+  "payoff": "The Skylab 2 crew fixed one item during EVA by hitting it with a hammer.",
+  "quotes": [
+   "The Skylab 2 crew fixed one item during EVA by, reportedly, \"hit[ting] it with [a] hammer\"."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Space radiation is so strong it can ruin camera film instantly",
+  "payoff": "There were five film vaults to protect a wide variety of films used for experiments and photography.",
+  "quotes": [
+   "To protect a wide variety of films, used for a variety of experiments and for astronaut photography, there were five film vaults."
+  ],
+  "visual": "x-ray on a part",
+  "part": "film vaults",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Australia once fined NASA $400 for littering from space",
+  "payoff": "The Shire of Esperance light-heartedly fined NASA A$400 for littering after Skylab debris landed in their territory.",
+  "quotes": [
+   "The Shire of Esperance light-heartedly fined NASA A$400 for littering, and while the fine was indeed written off three months later, it was nonetheless eventually paid on behalf of NASA in April 2009"
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "This mission marked the end of the slide rule era",
+  "payoff": "Skylab crews were equipped with hand-held electronic scientific calculators, used in place of slide-rules used on prior missions.",
+  "quotes": [
+   "For personal computing needs Skylab crews were equipped with models of the then new hand-held electronic scientific calculator, which was used in place of slide-rules used on prior space missions as the primary personal computer."
+  ],
+  "visual": "x-ray on a part",
+  "part": "HP-35 calculator",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "NASA almost built a space station inside an active fuel tank",
+  "payoff": "The \"wet workshop\" concept involved venting the S-II second stage of hydrogen fuel in orbit and sliding equipment into it via an inspection hatch.",
+  "quotes": [
+   "On reaching orbit, the S-II second stage would be vented to remove any remaining hydrogen fuel, then the equipment section would be slid into it via a large inspection hatch. This became known as a \"wet workshop\" concept"
+  ],
+  "visual": "exploded view",
+  "part": "S-II second stage",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Imagine receiving a 15-meter long instruction manual every single day",
+  "payoff": "Daily instructions sent via teleprinter were sometimes up to 15 meters long.",
+  "quotes": [
+   "Following lengthy daily instructions (some of which were up to 15 meters long) sent via teleprinter, the crews were often busy enough to postpone sleep."
+  ],
+  "visual": "in space",
+  "part": "teleprinter",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ },
+ {
+  "hook": "Skylab’s main computer used a memory made of tiny iron rings",
+  "payoff": "The TC-1 had a 16,000-word memory based on ferrite memory cores, while the MLU was a read-only tape drive containing backup programs.",
+  "quotes": [
+   "The TC-1 had a 16,000-word memory based on ferrite memory cores, while the MLU was a read-only tape drive that contained a backup of the main computer programs."
+  ],
+  "visual": "x-ray on a part",
+  "part": "IBM System/4Pi TC-1 computer",
+  "url": "https://en.wikipedia.org/wiki/Skylab"
+ }
+]

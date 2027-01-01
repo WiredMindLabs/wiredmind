@@ -1,0 +1,133 @@
+[
+ {
+  "hook": "A math error almost turned a billion-dollar mission into static.",
+  "payoff": "Data from the Huygens probe would be unreadable because the signal processing electronics' bandwidth was too narrow for the anticipated Doppler shift.",
+  "quotes": [
+   "After Cassini's launch, it was discovered that data sent from the Huygens probe to Cassini orbiter (and then re-transmitted to Earth) would be largely unreadable.",
+   "The cause was that the bandwidth of signal processing electronics was too narrow and the anticipated Doppler shift between the lander and the mother craft would put the signals out of the system's range."
+  ],
+  "visual": "in space",
+  "part": "Probe Data Relay Subsystem",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "Scientists intentionally vaporized Cassini to save alien life.",
+  "payoff": "The mission ended by burning up in Saturn's atmosphere to prevent contaminating moons that might be habitable to terrestrial microbes.",
+  "quotes": [
+   "The mission ended on September 15, 2017, when Cassini's trajectory took it into Saturn's upper atmosphere and it burned up in order to prevent any risk of contaminating Saturn's moons, which might have offered habitable environments to stowaway terrestrial microbes on the spacecraft."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "There are 14 kilometers of cabling hidden inside this probe.",
+  "payoff": "Cassini had 1,630 electronic components, 22,000 wire connections, and 14 kilometers of cabling.",
+  "quotes": [
+   "Cassini had 1,630 interconnected electronic components, 22,000 wire connections, and 14 kilometers (8.7 mi) of cabling."
+  ],
+  "visual": "exploded view",
+  "part": "cabling",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "This probe was spun like a top just to stay upright.",
+  "payoff": "The Huygens lander was separated with a device that provided a spin rate of 7.5 rpm.",
+  "quotes": [
+   "The separation was facilitated by the SED (Spin/Eject device), which provided a relative separation speed of 0.35 metres per second (1.1 ft/s) and a spin rate of 7.5 rpm."
+  ],
+  "visual": "spinning part",
+  "part": "Spin/Eject device",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "You can't remote control a probe when signals take 84 minutes.",
+  "payoff": "Radio signals took 68 to 84 minutes to travel between Earth and the spacecraft, preventing real-time instructions for operations or unexpected events.",
+  "quotes": [
+   "It took 68 to 84 minutes for radio signals to travel from Earth to the spacecraft, and vice versa. Thus ground controllers could not give \"real-time\" instructions for daily operations or for unexpected events."
+  ],
+  "visual": "in space",
+  "part": "high-gain radio antenna",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "A single cosmic ray almost killed a decade-long mission.",
+  "payoff": "A cosmic ray hit the craft while it was sending images, forcing it into safe mode.",
+  "quotes": [
+   "As it was sending the images back to Earth, it was hit by a cosmic ray that forced it to temporarily enter safe mode."
+  ],
+  "visual": "x-ray on a part",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "Engineers used the main radio antenna as a giant umbrella.",
+  "payoff": "During the Saturn Orbital Insertion, the craft oriented its high-gain antenna along its flight path to shield instruments from ring particles.",
+  "quotes": [
+   "The Saturn Orbital Insertion (SOI) maneuver performed by Cassini was complex, requiring the craft to orient its High-Gain Antenna away from Earth and along its flight path, to shield its instruments from particles in Saturn's rings."
+  ],
+  "visual": "in space",
+  "part": "high-gain radio antenna",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "NASA saved 250 million dollars by removing the camera's neck.",
+  "payoff": "To save $250 million, the scan platform was removed from the design.",
+  "quotes": [
+   "In order to comply with budget restrictions and save the mission, Cassini was downsized; to save $250 million, the scan platform had to be removed from the plans."
+  ],
+  "visual": "in space",
+  "part": "scan platform",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "Saturn is so dark that solar panels are useless.",
+  "payoff": "Solar arrays were not feasible as power sources because they would have been too large and heavy at Saturn's distance from the Sun.",
+  "quotes": [
+   "Because of Saturn's distance from the Sun, solar arrays were not feasible as power sources for this space probe. To generate enough power, such arrays would have been too large and too heavy."
+  ],
+  "visual": "x-ray on a part",
+  "part": "radioisotope thermoelectric generators",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "Over 600,000 people have their signatures orbiting Saturn right now.",
+  "payoff": "The probe carried a DVD containing over 616,400 signatures from citizens in 81 countries.",
+  "quotes": [
+   "The probe contained a DVD with more than 616,400 signatures from citizens in 81 countries, collected in a public campaign."
+  ],
+  "visual": "scale ruler",
+  "part": "DVD",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "Scientists found a hurricane that never moves.",
+  "payoff": "A storm at Saturn's south pole has a distinct eyewall like a hurricane, but it is stationary at the pole.",
+  "quotes": [
+   "In November 2006, scientists discovered a storm at the south pole of Saturn with a distinct eyewall. This is characteristic of a hurricane on Earth and had never been seen on another planet before. Unlike a terrestrial hurricane, the storm appears to be stationary at the pole."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "How do you measure time on a planet with no surface?",
+  "payoff": "Scientists used waves in Saturn's rings caused by gravitational oscillations to calculate the planet's rotational period.",
+  "quotes": [
+   "Vibrations from Saturn's interior cause oscillations in its gravitational field. This energy is absorbed by ring particles in specific locations, where it accumulates until it is released in a wave. Scientists used data from more than 20 of these waves to construct a family of models of Saturn's interior, providing basis for calculating its rotational period."
+  ],
+  "visual": "spinning part",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ },
+ {
+  "hook": "There are lakes on Titan, but you couldn't swim in them.",
+  "payoff": "Radar images showed lakes of liquid hydrocarbon on Titan, the first discovery of existing lakes anywhere besides Earth.",
+  "quotes": [
+   "Radar images obtained on July 21, 2006, appear to show lakes of liquid hydrocarbon (such as methane and ethane) in Titan's northern latitudes. This is the first discovery of currently existing lakes anywhere besides on Earth."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Cassini–Huygens"
+ }
+]

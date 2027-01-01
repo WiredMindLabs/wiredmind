@@ -106,13 +106,15 @@ def mark_used(key):
 
 
 def next_topics(n):
-    """Dangers first, then alternate pin traps and part gotchas, never two of the same chip family in a row."""
+    """Rotation across formats; a topic that failed once goes to the back of its queue."""
     u = used()
+    fp = Path(__file__).parent / "state" / "failed.json"
+    failed = json.loads(fp.read_text()) if fp.exists() else {}
     chips = sorted([t for t in chip_topics() if t["key"] not in u], key=lambda t: (t["sev"] != "danger", t["format"] != "pin trap", _h(t["key"])))
     pop = {p: i for i, p in enumerate(POPULAR)}
     gots = sorted([t for t in gotcha_topics() if t["key"] not in u], key=lambda t: (pop.get(t["part"], 99), _h(t["key"])))
     hows = sorted([t for t in how_topics() if t["key"] not in u], key=lambda t: _h(t["key"]))
-    engs = sorted([t for t in eng_topics() if t["key"] not in u], key=lambda t: _h(t["key"]))
+    engs = sorted([t for t in eng_topics() if t["key"] not in u], key=lambda t: (failed.get(t["key"], 0), _h(t["key"])))
     out, last = [], None
     cycle = ["eng", "how", "chip", "eng", "how", "gotcha"]     # broad-audience formats lead; maker formats keep the core audience
     while len(out) < n and (chips or gots or hows or engs):

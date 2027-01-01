@@ -1,0 +1,134 @@
+[
+ {
+  "hook": "Why did NASA put giant wings on a Jupiter probe?",
+  "payoff": "Juno is powered by solar panels rather than radioisotope thermoelectric generators, requiring the three largest solar panel wings ever deployed on a planetary probe.",
+  "quotes": [
+   "Unlike all earlier spacecraft sent to the outer Solar System and beyond—which used radioisotope thermoelectric generators for power—Juno is powered by solar panels, more commonly used by satellites orbiting Earth and working in the inner Solar System.",
+   "Accordingly, Juno required the three largest solar panel wings ever deployed on a planetary probe (at the time of launching)."
+  ],
+  "visual": "in space",
+  "part": "solar panels",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "This spacecraft has a one-centimeter-thick titanium heart.",
+  "payoff": "The Juno Radiation Vault, with 1-centimeter-thick titanium walls, protects electronics by reducing incoming radiation by a factor of 800.",
+  "quotes": [
+   "The Juno Radiation Vault, with 1-centimeter-thick titanium walls (three times as thick as the Galileo spacecraft body's), also aids in protecting Juno's electronics by reducing the incoming radiation by a factor of 800."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Juno Radiation Vault",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "Juno uses its own body like a giant gyroscope.",
+  "payoff": "The probe is spun to ensure stability and to allow its instruments to observe Jupiter.",
+  "quotes": [
+   "The probe is spun to ensure stability during the voyage and so that all instruments on the probe are able to observe Jupiter."
+  ],
+  "visual": "spinning part",
+  "part": "satellite bus",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "There are three secret passengers hiding on the Juno spacecraft.",
+  "payoff": "The spacecraft carries three aluminum Lego minifigures representing Galileo, Jupiter, and Juno.",
+  "quotes": [
+   "The spacecraft also carries three Lego minifigures representing Galileo Galilei, the Roman god Jupiter, and his sister and wife, the goddess Juno.",
+   "Although most Lego toys are made of plastic, Lego specially made these minifigures of aluminum to endure the extreme conditions of space flight."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Lego minifigures",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "A pair of sticky valves changed this mission's entire schedule.",
+  "payoff": "Due to helium valve problems, Juno remained in its 53-day orbit to avoid the risk of an engine misfire.",
+  "quotes": [
+   "Due to problems with helium valves that are important during main engine burns, mission managers announced on February 17, 2017, that Juno would remain in its original 53-day orbit, since the chance of an engine misfire putting the spacecraft into a bad orbit was too high."
+  ],
+  "visual": "exploded view",
+  "part": "helium valves",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "Scientists can track this spacecraft's speed down to the millimeter.",
+  "payoff": "Scientists measured velocity changes as small as 0.01 millimeter per second from over 400 million miles away.",
+  "quotes": [
+   "Juno scientists were able to measure velocity changes as small as 0.01 millimeter per second using a NASA's Deep Space Network tracking antenna, from a distance of more than 400 million miles (650 million kilometers)."
+  ],
+  "visual": "scale ruler",
+  "part": "Gravity Science (GS) instrument",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "NASA fixed a broken camera by baking it in space.",
+  "payoff": "The camera was brought back to operations by annealing it at 25 degrees Celsius.",
+  "quotes": [
+   "By annealing the camera at a temperature of 25 °C (77 °F), the camera was brought back to operations."
+  ],
+  "visual": "x-ray on a part",
+  "part": "JunoCam",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "Jupiter doesn't have a solid core like Earth does.",
+  "payoff": "Data suggests Jupiter has a fuzzy core made of rock and metallic hydrogen rather than a solid core.",
+  "quotes": [
+   "This has resulted in the theory that Jupiter does not have a solid core as previously thought, but a \"fuzzy\" core made of pieces of rock and metallic hydrogen."
+  ],
+  "visual": "exploded view",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "To reach Jupiter, this spacecraft had to come back to Earth.",
+  "payoff": "The spacecraft received a speed boost of over 8,700 mph to set it on a course to Jupiter.",
+  "quotes": [
+   "The spacecraft received a boost in speed of more than 3.9 km/s (8,700 mph), and it was set on a course to Jupiter."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "How do you see through 600 kilometers of thick clouds?",
+  "payoff": "Juno measures microwave frequencies that are able to pass through the thick Jovian atmosphere.",
+  "quotes": [
+   "They will perform measurements of electromagnetic waves on frequencies in the microwave range: 600 MHz, 1.2, 2.4, 4.8, 9.6 and 22 GHz, the only microwave frequencies which are able to pass through the thick Jovian atmosphere."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Microwave radiometer (MWR)",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "This spacecraft carries a 400-year-old note back to Jupiter.",
+  "payoff": "The plaque features a portrait of Galileo and text in his own handwriting from his 1610 observations of the Galilean moons.",
+  "quotes": [
+   "The plaque depicts a portrait of Galileo and a text in Galileo's own handwriting, penned in January 1610, while observing what would later be known to be the Galilean moons."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Galileo plaque",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "Jupiter's gravity pulled this spacecraft to 130,000 miles per hour.",
+  "payoff": "Jupiter's gravity accelerated the spacecraft to around 130,000 mph as it approached.",
+  "quotes": [
+   "Jupiter's gravity accelerated the approaching spacecraft to around 210,000 km/h (130,000 mph)."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ },
+ {
+  "hook": "Juno's massive solar wings do more than just provide power.",
+  "payoff": "The solar panels help stabilize the spacecraft in addition to generating power.",
+  "quotes": [
+   "These play an integral role in stabilizing the spacecraft as well as generating power."
+  ],
+  "visual": "spinning part",
+  "part": "solar panels",
+  "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)"
+ }
+]
