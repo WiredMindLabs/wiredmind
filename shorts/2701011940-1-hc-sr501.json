@@ -1,0 +1,137 @@
+{
+ "title": "How HC-SR501 PIR Motion Sensors Work #shorts",
+ "description": "Learn how PIR motion sensors detect body heat and trigger outputs.\nExplore HC-SR501 specs and key timing behaviors.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "sensors",
+  "arduino",
+  "diy",
+  "maker"
+ ],
+ "beats": [
+  {
+   "say": "How do security alarms and motion lights know you are there?",
+   "show": "How do security alarms and motion lights know you are there?",
+   "head": "Motion <em>Detection</em>",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This kind of PIR sensor detects people and animals by body infrared heat.",
+   "show": "This kind of PIR sensor detects people and animals by body infrared heat.",
+   "head": "PIR <em>Sensors</em>",
+   "cards": [
+    {
+     "k": "Detects",
+     "v": "Infrared heat",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "pyro"
+   },
+   "end": false
+  },
+  {
+   "say": "When something warm moves, its output jumps to 3.3 volts.",
+   "show": "When something warm moves, its output jumps to 3.3 V.",
+   "head": "Signal <em>Output</em>",
+   "cards": [
+    {
+     "k": "Output",
+     "v": "3.3 V high",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "OUT"
+   },
+   "end": false
+  },
+  {
+   "say": "Adjustable pots set range up to 7 meters and hold time up to 5 minutes.",
+   "show": "Adjustable pots set range up to 7 m and hold time up to 5 min.",
+   "cards": [
+    {
+     "k": "Range",
+     "v": "3 to 7 m",
+     "tone": ""
+    },
+    {
+     "k": "Hold time",
+     "v": "5 s to 5 min",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "sensitivity"
+   },
+   "end": false
+  },
+  {
+   "say": "On power up, it needs up to a minute to settle.",
+   "show": "On power up, it needs up to a minute to settle.",
+   "head": "Warm-up <em>Time</em>",
+   "cards": [
+    {
+     "k": "Settle time",
+     "v": "Up to 1 min",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "After each trigger, it ignores motion for a few seconds.",
+   "show": "After each trigger, it ignores motion for a few seconds.",
+   "cam": {
+    "part": "lens"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you built with a PIR motion sensor? Tell me below and follow for one daily.",
+   "show": "Have you built with a PIR motion sensor? Tell me below and follow for one daily.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "hc-sr501",
+ "topic": "how:hc-sr501",
+ "source": "Handsontec HC-SR501 user guide (PDF) · Wikipedia",
+ "facts": [
+  {
+   "text": "PIR sensors are commonly used in security alarms and automatic lighting applications.",
+   "ref": "",
+   "source": "Wikipedia: Passive infrared sensor"
+  },
+  {
+   "text": "Detects people and animals by the infrared their bodies give off. When something warm moves across its view, the output goes high for a time you set.",
+   "ref": "",
+   "source": "IoT Visualized: HC-SR501 PIR motion sensor"
+  },
+  {
+   "text": "After power-up it needs up to a minute to settle; early triggers are not real.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+  },
+  {
+   "text": "After each trigger it ignores motion for a few seconds (a blocking period).",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701011940-1-hc-sr501"
+}
