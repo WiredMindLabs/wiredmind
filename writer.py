@@ -173,7 +173,7 @@ def write(t, tries=6):
         print(f"  attempt {k + 1}: {'OK' if not errs else '; '.join(errs)[:300]}", flush=True)
         if not errs:
             for b in spec["beats"]:
-                if b.get("head"): b["head"] = re.sub(r"\*{1,2}([^*]+)\*{1,2}", r"<em></em>", b["head"])     # markdown emphasis -> gold word
+                if b.get("head"): b["head"] = re.sub(r"\*{1,2}([^*]+)\*{1,2}", lambda m: "<em>" + m.group(1) + "</em>", b["head"])     # markdown emphasis -> gold word
                 if eng: continue
                 b["cam"] = {k2: v for k2, v in (b.get("cam") or {}).items() if k2 != "label"}
                 if b.get("end"): b["cam"] = {"view": "overview", "az": 40}
