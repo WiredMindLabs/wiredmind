@@ -164,6 +164,122 @@
    "posted": {},
    "msg_id": 12,
    "file_id": "BAACAgUAAxkDAAMMazeP6PxUvlB1ecA1jtCNYpMo7yMAAp4jAALMQLlV6TAfP37bNt09BA"
+  },
+  "0006-tsop38238": {
+   "id": "0006-tsop38238",
+   "status": "pending",
+   "title": "How IR Receivers Work #shorts",
+   "description": "Learn how IR receivers process remote signals.\nSimple breakdown of how infrared receivers work.",
+   "hashtags": [
+    "electronics",
+    "microcontroller",
+    "stem",
+    "diy",
+    "tech"
+   ],
+   "format": "how it works",
+   "topic": "how:tsop38238",
+   "facts": [
+    {
+     "text": "Present-day remote controls are commonly consumer infrared devices which send digitally coded pulses of infrared radiation.",
+     "ref": "",
+     "source": "Wikipedia: Remote control"
+    },
+    {
+     "text": "Reads TV remotes. It only responds to infrared flashing at 38 kHz and turns the bursts into clean digital pulses.",
+     "ref": "",
+     "source": "IoT Visualized: IR receiver (TSOP38238)"
+    },
+    {
+     "text": "Pin orders differ between IR receivers (some are GND-VS-OUT). This one is OUT, GND, VS.",
+     "ref": "",
+     "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+    },
+    {
+     "text": "Remotes using other carriers (36 or 40 kHz) still work at short range, but weaker.",
+     "ref": "",
+     "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+    }
+   ],
+   "music": "Future Setting A.mp3",
+   "duration": 34.37,
+   "created": "2027-01-01T12:17:35.246154+00:00",
+   "posted": {},
+   "msg_id": 13,
+   "file_id": "BAACAgUAAxkDAAMNazeZYr9pK_2YoocAActewj7hBjhmAAKzIwACzEC5VYveZ4gUGx2uPQQ"
+  },
+  "0007-lolin-d1-mini": {
+   "id": "0007-lolin-d1-mini",
+   "status": "pending",
+   "title": "The LOLIN D1 Mini GPIO 15 Trap #shorts",
+   "description": "GPIO 15 on the LOLIN D1 mini must be pulled low at boot.\nLearn how to avoid this common boot failure.",
+   "hashtags": [
+    "#esp8266",
+    "#lolind1mini",
+    "#microcontroller",
+    "#electronics",
+    "#maker",
+    "#embedded"
+   ],
+   "format": "pin trap",
+   "topic": "chip:esp8266:strap-15",
+   "facts": [
+    {
+     "text": "Boot level: GPIO15 (MTDO): Must be pulled low at boot (straight to GND or an external pull-down). Held high, the esptool docs say nothing on the ESP8266 will work as expected: it will not boot from flash. A sensor or pull-up on it is a boot failure.",
+     "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO15); datasheet Table 2-1 (pin 13, MTDO = GPIO15)",
+     "source": "esptool v4.8.1: Boot Mode Selection (ESP8266)"
+    }
+   ],
+   "music": "Electro Softie.mp3",
+   "duration": 29.14,
+   "created": "2027-01-01T12:41:22.782801+00:00",
+   "posted": {},
+   "msg_id": 14,
+   "file_id": "BAACAgUAAxkDAAMOazee9TKYhVwdX3GtE0uusFEBH5EAArgjAALMQLlV83oUVEuTnHI9BA"
+  },
+  "0008-ldr-gl5528": {
+   "id": "0008-ldr-gl5528",
+   "status": "pending",
+   "title": "How Photoresistors Detect Light #shorts",
+   "description": "Discover how street lights sense the darkness using light dependent resistors. Simple electronics explained.",
+   "hashtags": [
+    "electronics",
+    "arduino",
+    "sensor",
+    "maker",
+    "photoresistor",
+    "circuits"
+   ],
+   "format": "how it works",
+   "topic": "how:ldr-gl5528",
+   "facts": [
+    {
+     "text": "Photoresistors can be placed in streetlights to control when the light is on.",
+     "ref": "",
+     "source": "Wikipedia: Photoresistor"
+    },
+    {
+     "text": "A resistor whose value falls as light rises: about 10 to 20 kOhm in room light, around 1 MOhm in the dark. Pair it with a fixed resistor and read the middle.",
+     "ref": "",
+     "source": "IoT Visualized: Photoresistor (LDR, GL5528)"
+    },
+    {
+     "text": "On its own it does nothing an Arduino can read. It needs a fixed resistor to make a voltage divider.",
+     "ref": "",
+     "source": "IoT Visualized notes on the Photoresistor (LDR, GL5528)"
+    },
+    {
+     "text": "It is slow (tens of milliseconds) and not calibrated. Good for 'dark or light', not for measuring lux.",
+     "ref": "",
+     "source": "IoT Visualized notes on the Photoresistor (LDR, GL5528)"
+    }
+   ],
+   "music": "Electro Chill A.mp3",
+   "duration": 31.07,
+   "created": "2027-01-01T12:48:38.748005+00:00",
+   "posted": {},
+   "msg_id": 15,
+   "file_id": "BAACAgUAAxkDAAMPazegqUfy3GD-Jlokky61nB5w4Z8AArkjAALMQLlV-vZ0LIHT7vE9BA"
   }
  }
 }
