@@ -47,7 +47,11 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -c "import review; review.tell('⚠️ The produce job failed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"
+        run: |
+          python - <<'PY'
+          import review
+          review.tell("⚠️ The produce job failed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
+          PY
       - name: Save state
         if: always()
         run: |
