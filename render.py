@@ -66,7 +66,7 @@ class CDP:
         self.prof = tempfile.mkdtemp()
         exe = next(b for b in BROWSERS if b and Path(b).exists())
         self.proc = subprocess.Popen([exe, "--headless=new", f"--remote-debugging-port={port}", f"--user-data-dir={self.prof}", "--no-first-run",
-                                      "--enable-unsafe-swiftshader", "--hide-scrollbars", "--mute-audio", "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                      "--enable-unsafe-swiftshader", "--hide-scrollbars", "--mute-audio", *(["--use-angle=swiftshader", "--use-gl=angle"] if os.environ.get("SWIFTSHADER") else []), "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(80):
             try: tabs = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json")); break
             except Exception: time.sleep(.25)
@@ -107,7 +107,8 @@ async def frames(spec, tl, total, comp, mp4, wav, only=None):
     wide = spec.get("aspect") == "16:9"
     if spec.get("kind") == "eng":
         m = json.loads((HERE / "data" / "eng_models.json").read_text(encoding="utf-8"))[spec["model"]]
-        S, page = {"spec": spec, "tl": tl, "total": total, "model": {"url": m["url"], "rig": m.get("rig", {})}}, "eng.html"
+        S, page = {"spec": spec, "tl": tl, "total": total, "model": {"url": m["url"], "rig": m.get("rig", {})},
+                   "fast": bool(os.environ.get("CI") or os.environ.get("FAST"))}, "eng.html"
     else:
         S, page = {"spec": spec, "tl": tl, "total": total, "pins": comp["pins"], "camera": comp.get("camera"),
                    "modelUrl": f"{SITE}components/{spec['part']}/model.glb"}, "stage.html"

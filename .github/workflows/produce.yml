@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       count: {description: "new shorts to make", default: "1"}
+      formats: {description: "only these formats (eng,how,chip,gotcha); empty = all", default: ""}
 permissions: {contents: write}
 concurrency: {group: render, cancel-in-progress: false}    # never blocks tick.yml (posting); it only adds files
 jobs:
@@ -41,6 +42,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BROWSER: /usr/bin/google-chrome
+          FORMATS: ${{ github.event.inputs.formats || vars.FORMATS || '' }}
         run: python run.py produce ${{ github.event.inputs.count || vars.DAILY_COUNT || '1' }}
       - name: Report failure to Telegram
         if: failure()

@@ -143,6 +143,8 @@ def next_topics(n):
     engs = sorted([t for t in eng_topics() if t["key"] not in u], key=lambda t: (failed.get(t["key"], 0), _h(t["key"])))
     out, last = [], None
     cycle = ["eng", "how", "chip", "eng", "how", "gotcha"]     # broad-audience formats lead; maker formats keep the core audience
+    only = [f for f in os.environ.get("FORMATS", "").split(",") if f]       # e.g. FORMATS=how,chip,gotcha for one run
+    if only: cycle = [c for c in cycle if c in only] or cycle
     while len(out) < n and (chips or gots or hows or engs):
         want = cycle[len(out) % len(cycle)]
         pool = {"eng": engs, "how": hows, "chip": chips, "gotcha": gots}[want] or hows or chips or gots or engs
