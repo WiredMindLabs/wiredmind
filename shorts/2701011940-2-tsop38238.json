@@ -1,0 +1,137 @@
+{
+ "title": "How IR Receivers Decode TV Remotes #shorts",
+ "description": "Learn how 38 kHz infrared receivers detect signals from TV remotes.\nHere is how the TSOP38238 sensor handles carrier frequencies and pinout.",
+ "hashtags": [
+  "#electronics",
+  "#microcontroller",
+  "#arduino",
+  "#sensors",
+  "#diy",
+  "#stem"
+ ],
+ "beats": [
+  {
+   "say": "How does your TV read your remote control?",
+   "show": "How does your TV read your remote control?",
+   "head": "<em>TV</em> remotes",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Remotes send digitally coded pulses of infrared radiation.",
+   "show": "Remotes send digitally coded pulses of infrared radiation.",
+   "head": "<em>Infrared</em> pulses",
+   "cam": {
+    "part": "lens"
+   },
+   "end": false
+  },
+  {
+   "say": "This sensor only responds to infrared flashing at 38 kilohertz.",
+   "show": "This sensor only responds to infrared flashing at 38 kHz.",
+   "cards": [
+    {
+     "k": "Carrier",
+     "v": "38 kHz",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "It turns bursts into digital pulses, going low while a burst arrives.",
+   "show": "It turns bursts into digital pulses, going low while a burst arrives.",
+   "head": "<em>Active</em> low",
+   "cards": [
+    {
+     "k": "Output",
+     "v": "Active low",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "pin": "OUT"
+   },
+   "end": false
+  },
+  {
+   "say": "Remotes using 36 or 40 kilohertz work weaker at short range.",
+   "show": "Remotes using 36 or 40 kHz work weaker at short range.",
+   "cards": [
+    {
+     "k": "36 or 40 kHz",
+     "v": "Weaker range",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "part": "lens"
+   },
+   "end": false
+  },
+  {
+   "say": "Its pin order is OUT, GND, VS, with a supply voltage from 2.0 to 5.5 volts.",
+   "show": "Its pin order is OUT, GND, VS, with a supply voltage from 2.0 to 5.5 V.",
+   "head": "<em>Pin</em> order",
+   "cards": [
+    {
+     "k": "Pin order",
+     "v": "OUT, GND, VS",
+     "tone": ""
+    },
+    {
+     "k": "Supply",
+     "v": "2.0 to 5.5 V",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "VS"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you decoded TV remotes before? Tell me below, and follow for one every day!",
+   "show": "Have you decoded TV remotes before? Tell me below, and follow for one every day!",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "tsop38238",
+ "topic": "how:tsop38238",
+ "source": "Vishay TSOP382 datasheet (PDF) · Wikipedia",
+ "facts": [
+  {
+   "text": "Present-day remote controls are commonly consumer infrared devices which send digitally coded pulses of infrared radiation.",
+   "ref": "",
+   "source": "Wikipedia: Remote control"
+  },
+  {
+   "text": "Reads TV remotes. It only responds to infrared flashing at 38 kHz and turns the bursts into clean digital pulses.",
+   "ref": "",
+   "source": "IoT Visualized: IR receiver (TSOP38238)"
+  },
+  {
+   "text": "Pin orders differ between IR receivers (some are GND-VS-OUT). This one is OUT, GND, VS.",
+   "ref": "",
+   "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+  },
+  {
+   "text": "Remotes using other carriers (36 or 40 kHz) still work at short range, but weaker.",
+   "ref": "",
+   "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701011940-2-tsop38238"
+}
