@@ -1,0 +1,29 @@
+{
+ "id": "0007-lolin-d1-mini",
+ "status": "pending",
+ "title": "The LOLIN D1 Mini GPIO 15 Trap #shorts",
+ "description": "GPIO 15 on the LOLIN D1 mini must be pulled low at boot.\nLearn how to avoid this common boot failure.",
+ "hashtags": [
+  "#esp8266",
+  "#lolind1mini",
+  "#microcontroller",
+  "#electronics",
+  "#maker",
+  "#embedded"
+ ],
+ "format": "pin trap",
+ "topic": "chip:esp8266:strap-15",
+ "facts": [
+  {
+   "text": "Boot level: GPIO15 (MTDO): Must be pulled low at boot (straight to GND or an external pull-down). Held high, the esptool docs say nothing on the ESP8266 will work as expected: it will not boot from flash. A sensor or pull-up on it is a boot failure.",
+   "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO15); datasheet Table 2-1 (pin 13, MTDO = GPIO15)",
+   "source": "esptool v4.8.1: Boot Mode Selection (ESP8266)"
+  }
+ ],
+ "music": "Electro Softie.mp3",
+ "duration": 29.14,
+ "created": "2027-01-01T12:41:22.782801+00:00",
+ "posted": {},
+ "msg_id": 14,
+ "file_id": "BAACAgUAAxkDAAMOazee9TKYhVwdX3GtE0uusFEBH5EAArgjAALMQLlV83oUVEuTnHI9BA"
+}

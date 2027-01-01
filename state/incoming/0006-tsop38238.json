@@ -1,0 +1,43 @@
+{
+ "id": "0006-tsop38238",
+ "status": "pending",
+ "title": "How IR Receivers Work #shorts",
+ "description": "Learn how IR receivers process remote signals.\nSimple breakdown of how infrared receivers work.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "stem",
+  "diy",
+  "tech"
+ ],
+ "format": "how it works",
+ "topic": "how:tsop38238",
+ "facts": [
+  {
+   "text": "Present-day remote controls are commonly consumer infrared devices which send digitally coded pulses of infrared radiation.",
+   "ref": "",
+   "source": "Wikipedia: Remote control"
+  },
+  {
+   "text": "Reads TV remotes. It only responds to infrared flashing at 38 kHz and turns the bursts into clean digital pulses.",
+   "ref": "",
+   "source": "IoT Visualized: IR receiver (TSOP38238)"
+  },
+  {
+   "text": "Pin orders differ between IR receivers (some are GND-VS-OUT). This one is OUT, GND, VS.",
+   "ref": "",
+   "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+  },
+  {
+   "text": "Remotes using other carriers (36 or 40 kHz) still work at short range, but weaker.",
+   "ref": "",
+   "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+  }
+ ],
+ "music": "Future Setting A.mp3",
+ "duration": 34.37,
+ "created": "2027-01-01T12:17:35.246154+00:00",
+ "posted": {},
+ "msg_id": 13,
+ "file_id": "BAACAgUAAxkDAAMNazeZYr9pK_2YoocAActewj7hBjhmAAKzIwACzEC5VYveZ4gUGx2uPQQ"
+}

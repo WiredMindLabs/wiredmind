@@ -1,0 +1,1 @@
+chip:esp8266:strap-15

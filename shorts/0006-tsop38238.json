@@ -1,0 +1,131 @@
+{
+ "title": "How IR Receivers Work #shorts",
+ "description": "Learn how IR receivers process remote signals.\nSimple breakdown of how infrared receivers work.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "stem",
+  "diy",
+  "tech"
+ ],
+ "beats": [
+  {
+   "say": "How does your TV read your remote control commands?",
+   "show": "How does your TV read your remote control commands?",
+   "head": "<em>TV</em> remotes",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This kind of sensor catches digitally coded pulses of infrared radiation.",
+   "show": "This kind of sensor catches digitally coded pulses of infrared radiation.",
+   "head": "<em>Infrared</em> pulses",
+   "cam": {
+    "part": "lens"
+   },
+   "end": false
+  },
+  {
+   "say": "It looks for infrared light flashing at 38 kilohertz.",
+   "show": "It looks for infrared light flashing at 38 kHz.",
+   "head": "<em>38 kHz</em> target",
+   "cards": [
+    {
+     "k": "Carrier",
+     "v": "38 kHz",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "The receiver turns those bursts into clean digital pulses.",
+   "show": "The receiver turns those bursts into clean digital pulses.",
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "The output stays low while receiving a burst.",
+   "show": "The output stays low while receiving a burst.",
+   "cards": [
+    {
+     "k": "Output",
+     "v": "active low",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "pin": "OUT"
+   },
+   "end": false
+  },
+  {
+   "say": "Remotes using 36 or 40 kilohertz still work at short range, but weaker.",
+   "show": "Remotes using 36 or 40 kHz still work at short range, but weaker.",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Pin order here is OUT, GND, VS, not GND, VS, OUT.",
+   "show": "Pin order here is OUT, GND, VS, not GND, VS, OUT.",
+   "cards": [
+    {
+     "k": "Pinout",
+     "v": "OUT, GND, VS",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "pin": "GND"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you used an IR receiver before? Comment below and follow daily!",
+   "show": "Have you used an IR receiver before? Comment below and follow daily!",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "tsop38238",
+ "topic": "how:tsop38238",
+ "source": "Vishay TSOP382 datasheet (PDF) · Wikipedia",
+ "facts": [
+  {
+   "text": "Present-day remote controls are commonly consumer infrared devices which send digitally coded pulses of infrared radiation.",
+   "ref": "",
+   "source": "Wikipedia: Remote control"
+  },
+  {
+   "text": "Reads TV remotes. It only responds to infrared flashing at 38 kHz and turns the bursts into clean digital pulses.",
+   "ref": "",
+   "source": "IoT Visualized: IR receiver (TSOP38238)"
+  },
+  {
+   "text": "Pin orders differ between IR receivers (some are GND-VS-OUT). This one is OUT, GND, VS.",
+   "ref": "",
+   "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+  },
+  {
+   "text": "Remotes using other carriers (36 or 40 kHz) still work at short range, but weaker.",
+   "ref": "",
+   "source": "IoT Visualized notes on the IR receiver (TSOP38238)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "0006-tsop38238"
+}

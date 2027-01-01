@@ -1,0 +1,132 @@
+{
+ "title": "How Photoresistors Detect Light #shorts",
+ "description": "Discover how street lights sense the darkness using light dependent resistors. Simple electronics explained.",
+ "hashtags": [
+  "electronics",
+  "arduino",
+  "sensor",
+  "maker",
+  "photoresistor",
+  "circuits"
+ ],
+ "beats": [
+  {
+   "say": "How do street lights know when to turn on at night?",
+   "show": "How do street lights know when to turn on at night?",
+   "head": "<em>Street</em> lights",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "They often use this kind of sensor called a photoresistor.",
+   "show": "They often use this kind of sensor called a photoresistor.",
+   "head": "The <em>Photoresistor</em>",
+   "cam": {
+    "part": "track"
+   },
+   "end": false
+  },
+  {
+   "say": "The resistance of this component changes based on light intensity.",
+   "show": "The resistance of this component changes based on light intensity.",
+   "cam": {
+    "pin": "L1"
+   },
+   "end": false
+  },
+  {
+   "say": "It stays around 10 to 20 kilo Ohms in room light.",
+   "show": "It stays around 10 to 20 kΩ in room light.",
+   "cards": [
+    {
+     "k": "Light Res",
+     "v": "10-20 kΩ",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "L2"
+   },
+   "end": false
+  },
+  {
+   "say": "In the dark, that resistance jumps up to 1 Mega Ohm.",
+   "show": "In the dark, that resistance jumps up to 1 MΩ.",
+   "cards": [
+    {
+     "k": "Dark Res",
+     "v": "1 MΩ",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "part": "track"
+   },
+   "end": false
+  },
+  {
+   "say": "Pair it with a fixed resistor to make a voltage divider.",
+   "show": "Pair it with a fixed resistor to make a voltage divider.",
+   "head": "Voltage <em>Divider</em>",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "It takes tens of milliseconds to react, so it is slow.",
+   "show": "It takes tens of ms to react, so it is slow.",
+   "cards": [
+    {
+     "k": "Response",
+     "v": "20-30 ms",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "part": "track"
+   },
+   "end": false
+  },
+  {
+   "say": "Ever used an LDR in a project? Let me know and follow.",
+   "show": "Ever used an LDR in a project? Let me know and follow.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "ldr-gl5528",
+ "topic": "how:ldr-gl5528",
+ "source": "GL55 series photoresistor datasheet (Ele · Wikipedia",
+ "facts": [
+  {
+   "text": "Photoresistors can be placed in streetlights to control when the light is on.",
+   "ref": "",
+   "source": "Wikipedia: Photoresistor"
+  },
+  {
+   "text": "A resistor whose value falls as light rises: about 10 to 20 kOhm in room light, around 1 MOhm in the dark. Pair it with a fixed resistor and read the middle.",
+   "ref": "",
+   "source": "IoT Visualized: Photoresistor (LDR, GL5528)"
+  },
+  {
+   "text": "On its own it does nothing an Arduino can read. It needs a fixed resistor to make a voltage divider.",
+   "ref": "",
+   "source": "IoT Visualized notes on the Photoresistor (LDR, GL5528)"
+  },
+  {
+   "text": "It is slow (tens of milliseconds) and not calibrated. Good for 'dark or light', not for measuring lux.",
+   "ref": "",
+   "source": "IoT Visualized notes on the Photoresistor (LDR, GL5528)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "0008-ldr-gl5528"
+}
