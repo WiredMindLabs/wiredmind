@@ -41,8 +41,11 @@ def produce(n):
         try:
             made.append(make(by_key[s["topic"]], s["notes"])); s2 = review.load(); s2["shorts"][s["id"]]["status"] = "replaced"; review.save(s2)
         except Exception as e: review.tell(f"⚠️ Could not remake {s['id']}: {str(e)[:300]}")
-    for t in topics.next_topics(n):
-        try: made.append(make(t))
+    fresh, spare = 0, 4                     # a failed topic hands its slot to the next one (up to 4 extra tries a night)
+    queue = topics.next_topics(n + spare)
+    for t in queue:
+        if fresh >= n: break
+        try: made.append(make(t)); fresh += 1
         except Exception as e:
             traceback.print_exc()
             fails = json.loads((HERE / "state" / "failed.json").read_text()) if (HERE / "state" / "failed.json").exists() else {}

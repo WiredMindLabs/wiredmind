@@ -149,14 +149,18 @@ JUDGE = """You are a tough YouTube Shorts editor. The script may only use its so
 that go beyond what it already says; judge how well it tells the story with those facts. Score 1-10 on:
 hook (would a stranger stop scrolling in the first 2 seconds?), story (one clear idea that builds to a payoff, not a list of facts),
 clarity (a 12-year-old follows it on one listen), visuals (each beat's actions show what is being said).
+Your "fix" may only use information from FACTS below (no outside facts, comparisons or analogies that add information).
 Return JSON: {{"hook": n, "story": n, "clarity": n, "visuals": n, "fix": "the single most important change"}}
+FACTS:
+{facts}
 SCRIPT:
 {lines}"""
 
 
-def judge(spec):
+def judge(spec, t=None):
     lines = chr(10).join(f"{i + 1}. {b.get('say')}   [visual: {b.get('do') or b.get('cam')}]" for i, b in enumerate(spec["beats"]))
-    r = gemini(JUDGE.format(lines=lines), temp=0, role="check")
+    facts = json.dumps([f["text"] for f in (t or {}).get("facts", [])], ensure_ascii=False)
+    r = gemini(JUDGE.format(lines=lines, facts=facts), temp=0, role="check")
     need = {"hook": 7, "story": 6, "clarity": 6, "visuals": 5}
     low = {k: r.get(k, 0) for k in need if r.get(k, 0) < need[k]}
     return [f"editor: {low} -> {r.get('fix', '')}"] if low else []
@@ -170,7 +174,7 @@ def write(t, tries=6):
         if not errs:
             bad = verify(spec, t)
             errs = [f"{c['claim'] if c['claim'].startswith('UNCLEAR') else 'unsupported claim: ' + c['claim']} ({c.get('why', '')})" for c in bad]
-        if not errs and eng: errs = judge(spec)
+        if not errs and eng: errs = judge(spec, t)
         print(f"  attempt {k + 1}: {'OK' if not errs else '; '.join(errs)[:300]}", flush=True)
         if not errs:
             for b in spec["beats"]:
