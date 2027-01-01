@@ -5,7 +5,10 @@ from pathlib import Path
 
 IOTV = Path(os.environ.get("IOTV_REPO", str(Path(__file__).parent / "iotv")))
 sys.path.insert(0, str(IOTV / "tools"))
-import chipfacts      # the site's own header-pin -> chip GPIO resolver (direct numbers, official variant tables, aliases)
+try:
+    import chipfacts  # the site's own header-pin -> chip GPIO resolver (direct numbers, official variant tables, aliases)
+except ImportError:   # engineering-only jobs can run without the IoT Visualized checkout
+    chipfacts = None
 POPULAR = ["hc-sr04", "dht22", "dht11", "bme280", "mpu6050", "ws2812b", "ina219", "ds18b20", "a4988", "tm1637"]
 STATE = Path(__file__).parent / "state" / "used.json"
 
@@ -29,6 +32,7 @@ def cams(c, pin_ids=()):
 
 
 def chip_topics():
+    if chipfacts is None: return []
     _, variants, boards = chipfacts.load()
     out = []
     for f in sorted((IOTV / "data" / "chips").glob("*.json")):

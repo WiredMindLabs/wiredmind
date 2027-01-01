@@ -12,6 +12,16 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+      - name: IoT Visualized data (facts, pins, resolver)
+        uses: actions/checkout@v4
+        with:
+          repository: JSA-Masterchief/iot-visualized
+          path: iotv
+          sparse-checkout: |
+            data/chips
+            tools/chipfacts.py
+            components
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
@@ -27,6 +37,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
+          IOTV_REPO: ${{ github.workspace }}/iotv
           BROWSER: /usr/bin/google-chrome
         run: python run.py long
       - name: Report failure to Telegram
