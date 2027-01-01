@@ -123,7 +123,7 @@
   },
   "0004-hc-sr501": {
    "id": "0004-hc-sr501",
-   "status": "pending",
+   "status": "redo",
    "title": "How PIR Motion Sensors Work #shorts",
    "description": "Here is how PIR sensors detect movement using body heat.\nLearn how the HC-SR501 triggers and why it needs time to settle.",
    "hashtags": [
@@ -163,11 +163,13 @@
    "created": "2027-01-01T11:37:09.835444+00:00",
    "posted": {},
    "msg_id": 12,
-   "file_id": "BAACAgUAAxkDAAMMazeP6PxUvlB1ecA1jtCNYpMo7yMAAp4jAALMQLlV6TAfP37bNt09BA"
+   "file_id": "BAACAgUAAxkDAAMMazeP6PxUvlB1ecA1jtCNYpMo7yMAAp4jAALMQLlV6TAfP37bNt09BA",
+   "decided": "2027-01-01T14:09:45.066610+00:00",
+   "notes": "Pin labels were misplaced (floating off the legs); the stage now snaps them onto the pins. Keep the script close to the original."
   },
   "0006-tsop38238": {
    "id": "0006-tsop38238",
-   "status": "pending",
+   "status": "redo",
    "title": "How IR Receivers Work #shorts",
    "description": "Learn how IR receivers process remote signals.\nSimple breakdown of how infrared receivers work.",
    "hashtags": [
@@ -206,11 +208,13 @@
    "created": "2027-01-01T12:17:35.246154+00:00",
    "posted": {},
    "msg_id": 13,
-   "file_id": "BAACAgUAAxkDAAMNazeZYr9pK_2YoocAActewj7hBjhmAAKzIwACzEC5VYveZ4gUGx2uPQQ"
+   "file_id": "BAACAgUAAxkDAAMNazeZYr9pK_2YoocAActewj7hBjhmAAKzIwACzEC5VYveZ4gUGx2uPQQ",
+   "decided": "2027-01-01T14:09:45.066610+00:00",
+   "notes": "Pin labels were misplaced (floating off the legs); the stage now snaps them onto the pins. Keep the script close to the original."
   },
   "0007-lolin-d1-mini": {
    "id": "0007-lolin-d1-mini",
-   "status": "pending",
+   "status": "approved",
    "title": "The LOLIN D1 Mini GPIO 15 Trap #shorts",
    "description": "GPIO 15 on the LOLIN D1 mini must be pulled low at boot.\nLearn how to avoid this common boot failure.",
    "hashtags": [
@@ -235,11 +239,12 @@
    "created": "2027-01-01T12:41:22.782801+00:00",
    "posted": {},
    "msg_id": 14,
-   "file_id": "BAACAgUAAxkDAAMOazee9TKYhVwdX3GtE0uusFEBH5EAArgjAALMQLlV83oUVEuTnHI9BA"
+   "file_id": "BAACAgUAAxkDAAMOazee9TKYhVwdX3GtE0uusFEBH5EAArgjAALMQLlV83oUVEuTnHI9BA",
+   "decided": "2027-01-01T14:09:45.066610+00:00"
   },
   "0008-ldr-gl5528": {
    "id": "0008-ldr-gl5528",
-   "status": "pending",
+   "status": "approved",
    "title": "How Photoresistors Detect Light #shorts",
    "description": "Discover how street lights sense the darkness using light dependent resistors. Simple electronics explained.",
    "hashtags": [
@@ -279,7 +284,8 @@
    "created": "2027-01-01T12:48:38.748005+00:00",
    "posted": {},
    "msg_id": 15,
-   "file_id": "BAACAgUAAxkDAAMPazegqUfy3GD-Jlokky61nB5w4Z8AArkjAALMQLlV-vZ0LIHT7vE9BA"
+   "file_id": "BAACAgUAAxkDAAMPazegqUfy3GD-Jlokky61nB5w4Z8AArkjAALMQLlV-vZ0LIHT7vE9BA",
+   "decided": "2027-01-01T14:09:45.066610+00:00"
   }
  }
 }

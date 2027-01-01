@@ -89,9 +89,18 @@ window.boot = async S => {
   const anchors = {}, byPin = new Map(pins.map(p => [p.id, p]));
   m.traverse(o => { if (o.name && (o.name.startsWith('P__') || o.name.startsWith('C__'))) anchors[o.name] = o; });
   const pos = n => anchors[n].getWorldPosition(new THREE.Vector3());
-  const tip = id => { const o = m.getObjectByName(id + '_pin');
-    if (!o) return pos('P__' + id);
-    const bb = new THREE.Box3().setFromObject(o), c = bb.getCenter(new THREE.Vector3()); c.y = bb.max.y; return c; };
+  // the site's P__ anchors sit just past the leg tip (where its labels go); snap onto the metal itself
+  const small = []; m.traverse(o => { if (o.isMesh) { const bb = new THREE.Box3().setFromObject(o);
+    if (bb.getSize(new THREE.Vector3()).length() < radius * .5) small.push(bb); } });
+  const tipCache = {}, tip = id => (tipCache[id] || (tipCache[id] = tip0(id))).clone(), tip0 = id => {
+    const want = new Set(['lead_', 'pin_', 'hdr_', 'leg_', 'pad_'].map(k => (k + id).toLowerCase()).concat([(id + '_pin').toLowerCase()]));
+    let o = null; m.traverse(x => { if (!o && x.name && want.has(x.name.toLowerCase())) o = x; });
+    if (!anchors['P__' + id]) { if (!o) return mid.clone(); const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); return c; }
+    const a = pos('P__' + id);
+    if (o) return new THREE.Box3().setFromObject(o).clampPoint(a, new THREE.Vector3());
+    let best = null, bd = Infinity;
+    small.forEach(bb => { const d = bb.distanceToPoint(a); if (d < bd) { bd = d; best = bb; } });
+    return best && bd < radius * .3 ? best.clampPoint(a, new THREE.Vector3()) : a; };
   const dotEls = Object.keys(anchors).filter(n => n.startsWith('P__') && byPin.has(n.slice(3))).map(n => {
     const e = document.createElement('div'); e.className = 'dot'; e.style.background = KIND[byPin.get(n.slice(3)).kind] || '#888';
     return [n, e];
