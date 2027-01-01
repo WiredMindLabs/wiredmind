@@ -98,10 +98,10 @@ window.boot = async S => {
 
   // ---- renderer, image-based lighting (CC0 HDRIs), sun + rim, shadows
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  const FAST = !!S.fast, PR = FAST ? 2 / 3 : 1;      // fast = CPU rendering on GitHub: 3D at 2/3 size, upscaled; text stays sharp
+  const O = S.opts || {}; const FAST = !!S.fast, PR = O.pr || (FAST ? 2 / 3 : 1);      // fast = CPU rendering on GitHub: 3D at 2/3 size, upscaled; text stays sharp
   r.setPixelRatio(PR); r.setSize(W, H);
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = THREE.SRGBColorSpace;
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.shadowMap.enabled = !O.noshadow; r.shadowMap.type = THREE.PCFSoftShadowMap;
   $('#stage').appendChild(r.domElement);
   document.querySelectorAll('.bgl').forEach(e => e.style.display = 'none');
   const scene = new THREE.Scene();
@@ -206,7 +206,7 @@ window.boot = async S => {
   const composer = new EffectComposer(r); composer.setPixelRatio(PR); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, cam));
   const bokeh = new BokehPass(scene, cam, { focus: 10, aperture: 0.00012, maxblur: 0.005 }); if (!FAST) composer.addPass(bokeh);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(W * PR / 2, H * PR / 2), 0.28, 0.35, 0.97);   // only flames and hot highlights composer.addPass(bloom);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W * PR / 2, H * PR / 2), 0.28, 0.35, 0.97);   // only flames and hot highlights if (!O.nobloom) composer.addPass(bloom);
   const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, seed: { value: 0 }, asp: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform float seed; uniform float asp; varying vec2 vUv;
@@ -215,7 +215,7 @@ window.boot = async S => {
         vec3 c = vec3(texture2D(tDiffuse, vUv - d*.0025).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv + d*.0025).b);
         c *= 1. - .55*smoothstep(.12, .85, r2); c += (h(vUv*vec2(1080.,1920.)) - .5) * .035;
         gl_FragColor = vec4(c, 1.); }` });
-  composer.addPass(grade); composer.addPass(new OutputPass());
+  if (!O.nograde) composer.addPass(grade); composer.addPass(new OutputPass());
 
   // ---- beat state: every beat's "do" list changes some targets; each value eases from the previous beat over its duration
   const DEF = { explode: 0, spread: 0, ghost: null, exhaust: 0, env: 'studio', ruler: 0, lift: 0, shake: 0, clip: -1, spin: [], drop: 0, callouts: [],

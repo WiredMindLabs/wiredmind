@@ -108,7 +108,7 @@ async def frames(spec, tl, total, comp, mp4, wav, only=None):
     if spec.get("kind") == "eng":
         m = json.loads((HERE / "data" / "eng_models.json").read_text(encoding="utf-8"))[spec["model"]]
         S, page = {"spec": spec, "tl": tl, "total": total, "model": {"url": m["url"], "rig": m.get("rig", {})},
-                   "fast": bool(os.environ.get("CI") or os.environ.get("FAST"))}, "eng.html"
+                   "fast": bool(os.environ.get("CI") or os.environ.get("FAST")), "opts": json.loads(os.environ.get("OPTS", "{}"))}, "eng.html"
     else:
         S, page = {"spec": spec, "tl": tl, "total": total, "pins": comp["pins"], "camera": comp.get("camera"),
                    "modelUrl": f"{SITE}components/{spec['part']}/model.glb"}, "stage.html"

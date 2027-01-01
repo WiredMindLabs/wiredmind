@@ -27,10 +27,10 @@ def next_id():
     return max(ids, default=0) + 1
 
 
-def make(t, notes="", replaces=None):
+def make(t, notes="", replaces=None, num=None):
     import topics, writer
     spec = writer.write(t) if not notes else writer.write_with_notes(t, notes)
-    spec["id"] = f"{next_id():04d}-{t['part']}"[:60]
+    spec["id"] = (f"{num}-{t['part']}" if num else f"{next_id():04d}-{t['part']}")[:60]
     out = render(spec); review.send(out, replaces=replaces); topics.mark_used(t["key"])
     return spec["id"]
 
@@ -56,6 +56,36 @@ def produce(n):
             review.tell(f"⚠️ Skipped {t['key']} ({'dropped' if nf >= 2 else 'will retry later'}): {str(e)[:250]}")
     pend = sum(1 for s in review.load()["shorts"].values() if s["status"] == "pending")
     print("made", made, "| pending review:", pend)
+
+
+def plan(n):
+    """Parallel nightly run, step 1: choose topics. Each job gets a main topic and a backup, plus its own id number."""
+    import topics
+    q = review.load()
+    by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics()}
+    redo = [s for s in q["shorts"].values() if s["status"] == "redo" and s.get("notes") and s.get("topic") in by_key
+            and not any(x.get("replaces") == s["id"] for x in q["shorts"].values())]
+    ts = [t["key"] for t in topics.next_topics(2 * n)]
+    stamp, jobs = datetime.now(IST).strftime("%y%m%d%H%M"), []     # ids like 2701011930-1-saturn-v: unique even across overlapping runs
+    for r in redo: jobs.append({"keys": r["topic"], "redo": r["id"], "notes": r["notes"]})
+    for i in range(n): jobs.append({"keys": ",".join(k for k in (ts[i:i + 1] + ts[n + i:n + i + 1]))})
+    for i, j in enumerate(jobs): j["num"] = f"{stamp}-{i + 1}"
+    print(json.dumps(jobs))
+
+
+def make_job(keys, num, redo="", notes=""):
+    """Parallel nightly run, step 2 (one machine per short): try the main topic, then the backup."""
+    import topics
+    by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics()}
+    for k in [k for k in keys.split(",") if k in by_key]:
+        try:
+            make(by_key[k], notes, replaces=redo or None, num=num); return
+        except Exception as e:
+            traceback.print_exc()
+            nf = topics.mark_failed(k)
+            if nf >= 2: topics.mark_used(k)
+            review.tell(f"⚠️ Skipped {k} ({'dropped' if nf >= 2 else 'will retry later'}): {str(e)[:250]}")
+    review.tell(f"⚠️ No short from job {num}: every topic it tried failed its checks.")
 
 
 def produce_long():
@@ -93,4 +123,6 @@ def tick():
 
 
 if __name__ == "__main__":
-    {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick, "long": produce_long}[sys.argv[1]]()
+    {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick, "long": produce_long,
+     "plan": lambda: plan(int(sys.argv[2]) if len(sys.argv) > 2 else 1),
+     "make": lambda: make_job(*sys.argv[2:6])}[sys.argv[1]]()

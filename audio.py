@@ -81,7 +81,7 @@ def pick_music(key, total):
     """Same short -> same track; the start point is the first stretch at full energy, so no quiet intro."""
     track = MUSIC[int(hashlib.md5(key.encode()).hexdigest(), 16) % len(MUSIC)]
     m = load(track)
-    win = SR // 2; rms = np.sqrt(np.convolve(m ** 2, np.ones(win) / win, "valid")[::win])
+    win = SR // 2; e = np.cumsum(m ** 2); rms = np.sqrt(np.maximum(0, (e[win::win] - e[:-win:win][:len(e[win::win])]) / win))   # running sum, O(n)
     ok = np.where(rms > np.median(rms) * 0.9)[0]
     start = ok[0] * win if len(ok) else 0
     body = m[start:]
@@ -102,7 +102,7 @@ def mix(voice_wav, events, total, key, out_wav):
     v = load(voice_wav, VOICE_FX)[:n]; v = np.pad(v, (0, n - len(v)))
     music, name = pick_music(key, total)
     # duck the music under the voice: fast attack, slow release envelope
-    env = np.abs(v); k = int(0.03 * SR); env = np.convolve(env, np.ones(k) / k, "same")
+    env = np.abs(v); k = int(0.03 * SR); c = np.concatenate([[0], np.cumsum(env)]); env = np.pad((c[k:] - c[:-k]) / k, (k // 2, k - 1 - k // 2), mode="edge")   # moving average, O(n)
     rel = np.empty_like(env); s = 0.0; a_up, a_dn = 1 - np.exp(-1 / (0.01 * SR)), 1 - np.exp(-1 / (0.35 * SR))
     for i, e in enumerate(env): s += (a_up if e > s else a_dn) * (e - s); rel[i] = s
     talk = np.clip(rel / (np.percentile(rel, 90) + 1e-9), 0, 1)
