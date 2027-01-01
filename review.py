@@ -22,12 +22,25 @@ API = lambda m: f"https://api.telegram.org/bot{env('TELEGRAM_BOT_TOKEN')}/{m}"
 OWNER = lambda: int(env("TELEGRAM_CHAT_ID"))
 
 
+INCOMING = HERE / "state" / "incoming"       # one file per new short: the render job never edits queue.json, so it needs no lock
+
+
 def load():
-    return json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else {"offset": 0, "shorts": {}}
+    q = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else {"offset": 0, "shorts": {}}
+    for f in sorted(INCOMING.glob("*.json")) if INCOMING.exists() else []:
+        s = json.loads(f.read_text(encoding="utf-8"))
+        if s["id"] not in q["shorts"]:
+            q["shorts"][s["id"]] = s
+            old = q["shorts"].get(s.get("replaces") or "")
+            if old and old["status"] == "redo": old["status"] = "replaced"
+    return q
 
 
 def save(q):
+    """Only the tick job (which holds the state lock) saves; incoming files it has merged are removed."""
     QUEUE.parent.mkdir(exist_ok=True); QUEUE.write_text(json.dumps(q, indent=1, ensure_ascii=False), encoding="utf-8")
+    for f in INCOMING.glob("*.json") if INCOMING.exists() else []:
+        if json.loads(f.read_text(encoding="utf-8"))["id"] in q["shorts"]: f.unlink()
 
 
 def answer(cid, text):
@@ -59,11 +72,11 @@ def caption(s, status=None):
             f"Format: {s.get('format')} · {s.get('duration', 0):.0f}s · music: {s.get('music', '-')}\nSources:\n{facts}")[:1024]
 
 
-def send(out_dir, yt_id=None):
+def send(out_dir, yt_id=None, replaces=None):
     """Queue one rendered short (out/<id>/ with short.mp4 + meta.json + spec.json) for review."""
     out = Path(out_dir); meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
     spec = json.loads((out / "spec.json").read_text(encoding="utf-8")) if (out / "spec.json").exists() else {}
-    q = load(); sid = meta["id"]
+    sid = meta["id"]
     s = {"id": sid, "status": "pending", "title": spec.get("title") or meta.get("title"), "description": spec.get("description", ""),
          "hashtags": spec.get("hashtags", []), "format": spec.get("format"), "topic": spec.get("topic"), "facts": spec.get("facts", []),
          "music": meta.get("music"), "duration": meta.get("duration", 0), "created": datetime.now(timezone.utc).isoformat(), "posted": {}}
@@ -73,7 +86,9 @@ def send(out_dir, yt_id=None):
         m = tg("sendVideo", chat_id=OWNER(), caption=caption(s), parse_mode="HTML", supports_streaming=True, width=w, height=h,
                duration=int(s["duration"]), reply_markup=BUTTONS(sid), files={"video": (name, f, "video/mp4")})
     s["msg_id"], s["file_id"] = m["message_id"], m["video"]["file_id"]
-    q["shorts"][sid] = s; save(q)
+    if replaces: s["replaces"] = replaces
+    INCOMING.mkdir(parents=True, exist_ok=True)
+    (INCOMING / f"{sid}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False), encoding="utf-8")
     print("sent for review:", sid)
 
 

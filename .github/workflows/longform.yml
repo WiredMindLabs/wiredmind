@@ -5,7 +5,7 @@ on:
   schedule: [{cron: "30 3 * * 6"}]          # Saturday 09:00 IST
   workflow_dispatch:
 permissions: {contents: write}
-concurrency: {group: state, cancel-in-progress: false}
+concurrency: {group: render, cancel-in-progress: false}    # never blocks tick.yml (posting); it only adds files
 jobs:
   long:
     runs-on: ubuntu-latest

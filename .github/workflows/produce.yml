@@ -6,7 +6,7 @@ on:
     inputs:
       count: {description: "new shorts to make", default: "1"}
 permissions: {contents: write}
-concurrency: {group: state, cancel-in-progress: false}
+concurrency: {group: render, cancel-in-progress: false}    # never blocks tick.yml (posting); it only adds files
 jobs:
   produce:
     runs-on: ubuntu-latest

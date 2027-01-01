@@ -23,25 +23,26 @@ def render(spec):
 
 def next_id():
     ids = [int(p.stem.split("-")[0]) for p in (HERE / "shorts").glob("*.json") if p.stem.split("-")[0].isdigit()]
+    ids += [int(k.split("-")[0]) for k in review.load()["shorts"] if k.split("-")[0].isdigit()]
     return max(ids, default=0) + 1
 
 
-def make(t, notes=""):
+def make(t, notes="", replaces=None):
     import topics, writer
     spec = writer.write(t) if not notes else writer.write_with_notes(t, notes)
     spec["id"] = f"{next_id():04d}-{t['part']}"[:60]
-    out = render(spec); review.send(out); topics.mark_used(t["key"])
+    out = render(spec); review.send(out, replaces=replaces); topics.mark_used(t["key"])
     return spec["id"]
 
 
 def produce(n):
+    """Runs without the state lock: it only adds files (shorts/, state/incoming/, state/marks/), never edits queue.json."""
     import topics
-    review.poll()
     q = review.load(); made = []
     by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics()}
     for s in [s for s in q["shorts"].values() if s["status"] == "redo" and s.get("notes") and s.get("topic") in by_key]:
-        try:
-            made.append(make(by_key[s["topic"]], s["notes"])); s2 = review.load(); s2["shorts"][s["id"]]["status"] = "replaced"; review.save(s2)
+        if any(x.get("replaces") == s["id"] for x in q["shorts"].values()): continue
+        try: made.append(make(by_key[s["topic"]], s["notes"], replaces=s["id"]))
         except Exception as e: review.tell(f"⚠️ Could not remake {s['id']}: {str(e)[:300]}")
     fresh, spare = 0, 4                     # a failed topic hands its slot to the next one (up to 4 extra tries a night)
     queue = topics.next_topics(n + spare)
@@ -50,19 +51,16 @@ def produce(n):
         try: made.append(make(t)); fresh += 1
         except Exception as e:
             traceback.print_exc()
-            fails = json.loads((HERE / "state" / "failed.json").read_text()) if (HERE / "state" / "failed.json").exists() else {}
-            fails[t["key"]] = fails.get(t["key"], 0) + 1
-            (HERE / "state" / "failed.json").write_text(json.dumps(fails, indent=0))
-            if fails[t["key"]] >= 2: topics.mark_used(t["key"])     # one retry on a later night, then dropped
-            review.tell(f"⚠️ Skipped {t['key']} ({'dropped' if fails[t['key']] >= 2 else 'will retry later'}): {str(e)[:250]}")
+            nf = topics.mark_failed(t["key"])
+            if nf >= 2: topics.mark_used(t["key"])     # one retry on a later night, then dropped
+            review.tell(f"⚠️ Skipped {t['key']} ({'dropped' if nf >= 2 else 'will retry later'}): {str(e)[:250]}")
     pend = sum(1 for s in review.load()["shorts"].values() if s["status"] == "pending")
     print("made", made, "| pending review:", pend)
 
 
 def produce_long():
-    """Weekly: a 5-minute deep dive on an engineering subject that hasn't had one yet."""
+    """Weekly: a 5-minute deep dive on an engineering subject that hasn't had one yet. Like produce(), it only adds files."""
     import topics, writer, publish
-    review.poll()
     used = topics.used()
     subjects = {}
     for t in topics.eng_topics(): subjects.setdefault(t["model"], []).append(t)

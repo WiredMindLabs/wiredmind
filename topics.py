@@ -97,19 +97,45 @@ def how_topics():
     return out
 
 
+MARKS = Path(__file__).parent / "state" / "marks"      # one empty file per used topic: safe to add from any job
+
+
+def _mark_file(kind, key): return MARKS / kind / (hashlib.md5(key.encode()).hexdigest()[:16] + ".txt")
+
+
 def used():
-    return set(json.loads(STATE.read_text())) if STATE.exists() else set()
+    s = set(json.loads(STATE.read_text())) if STATE.exists() else set()
+    d = MARKS / "used"
+    if d.exists(): s |= {f.read_text(encoding="utf-8").strip() for f in d.glob("*.txt")}
+    return s
 
 
 def mark_used(key):
-    s = used(); s.add(key); STATE.parent.mkdir(exist_ok=True); STATE.write_text(json.dumps(sorted(s), indent=0))
+    f = _mark_file("used", key); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(key, encoding="utf-8")
+
+
+def unmark_used(key):
+    f = _mark_file("used", key)
+    if f.exists(): f.unlink()
+
+
+def failures():
+    d = MARKS / "failed"; out = {}
+    for f in d.glob("*.txt") if d.exists() else []:
+        k, n = f.read_text(encoding="utf-8").rsplit("|", 1); out[k] = int(n)
+    return out
+
+
+def mark_failed(key):
+    n = failures().get(key, 0) + 1
+    f = _mark_file("failed", key); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(f"{key}|{n}", encoding="utf-8")
+    return n
 
 
 def next_topics(n):
     """Rotation across formats; a topic that failed once goes to the back of its queue."""
     u = used()
-    fp = Path(__file__).parent / "state" / "failed.json"
-    failed = json.loads(fp.read_text()) if fp.exists() else {}
+    failed = failures()
     chips = sorted([t for t in chip_topics() if t["key"] not in u], key=lambda t: (t["sev"] != "danger", t["format"] != "pin trap", _h(t["key"])))
     pop = {p: i for i, p in enumerate(POPULAR)}
     gots = sorted([t for t in gotcha_topics() if t["key"] not in u], key=lambda t: (pop.get(t["part"], 99), _h(t["key"])))
