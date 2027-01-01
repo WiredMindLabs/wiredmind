@@ -4,7 +4,7 @@ on:
   schedule: [{cron: "30 13 * * *"}]          # 19:00 IST
   workflow_dispatch:
     inputs:
-      count: {description: "new shorts to make", default: "1"}
+      count: {description: "new shorts to make (blank = DAILY_COUNT)", default: ""}
       formats: {description: "only these formats (eng,how,chip,gotcha); empty = all", default: ""}
 permissions: {contents: write}
 concurrency: {group: render, cancel-in-progress: false}    # never blocks tick.yml (posting); it only adds files
