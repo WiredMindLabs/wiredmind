@@ -56,11 +56,11 @@ def produce_long():
     review.poll()
     used = topics.used()
     subjects = {}
-    for t in topics.eng_topics(): subjects.setdefault(t["model"], t)
-    todo = [t for m, t in subjects.items() if f"eng:{m}:long" not in used]
-    if not todo: review.tell("ℹ️ No engineering subject left for a long video. Add models to data/eng_models.json."); return
-    t = dict(todo[0], angle="a complete deep dive: what it is, how big, how it works, its key moments and its most surprising numbers")
-    spec = writer.write_long(t)
+    for t in topics.eng_topics(): subjects.setdefault(t["model"], []).append(t)
+    todo = [m for m in subjects if f"eng:{m}:long" not in used and len(subjects[m]) >= 5]
+    if not todo: review.tell("ℹ️ No engineering subject left for a long video. Add models to data/eng_models.json and run stories.py."); return
+    ts = subjects[todo[0]]
+    spec = writer.write_long(dict(ts[0], stories=[x["story"] for x in ts]))
     spec["id"] = f"{next_id():04d}-{t['model']}-long"
     out = render(spec)
     yt_id = publish.youtube_private_long(spec, out / "short.mp4")

@@ -1,0 +1,142 @@
+[
+ {
+  "hook": "Why did the Space Shuttle bend two feet right before liftoff?",
+  "payoff": "Between T-6.6 and T-3 seconds, offset thrust caused the Shuttle to pitch 25.5 inches; a 3-second delay allowed the stack to return to vertical, a movement called the 'twang.'",
+  "quotes": [
+   "Between T−6.6 seconds and T−3 seconds, while the RS-25 engines were firing but the SRBs were still bolted to the pad, the offset thrust would cause the Space Shuttle to pitch down 650 mm (25.5 in) measured at the tip of the external tank; the 3-second delay allowed the stack to return to nearly vertical before SRB ignition. This movement was nicknamed the \"twang.\""
+  ],
+  "visual": "launch",
+  "part": "external tank",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why was the iconic external fuel tank originally painted white?",
+  "payoff": "The first two missions used 595 pounds of white latex paint for UV protection, but research showed the orange foam was sufficiently protected, so the paint was removed.",
+  "quotes": [
+   "For the first two missions, STS-1 and STS-2, the ET was covered in 270 kg (595 lb) of white fire-retardant latex paint to provide protection against damage from ultraviolet radiation. Further research determined that the orange foam itself was sufficiently protected, and the ET was no longer covered in latex paint beginning on STS-3."
+  ],
+  "visual": "scale ruler",
+  "part": "external tank",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why did NASA dump 300,000 gallons of water during Shuttle launches?",
+  "payoff": "At T-16 seconds, a sound suppression system drenched the pad with 300,000 gallons of water to protect the orbiter from acoustic energy and reflected exhaust.",
+  "quotes": [
+   "At T−16 seconds, the GPCs armed the SRBs, the sound suppression system (SPS) began to drench the MLP and SRB trenches with 1,100,000 L (300,000 U.S. gal) of water to protect the orbiter vehicle from damage by acoustical energy and rocket exhaust reflected from the flame trench and MLP during lift-off."
+  ],
+  "visual": "launch",
+  "part": "sound suppression system",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why were sparks fired under the Space Shuttle right before launch?",
+  "payoff": "At T-10 seconds, hydrogen igniters burned off stagnant gas inside the engine bells to prevent overpressure and potential explosions during ignition.",
+  "quotes": [
+   "At T−10 seconds, hydrogen igniters were activated under each engine bell to quell the stagnant gas inside the cones before ignition. Failure to burn these gases could trip the onboard sensors and create the possibility of an overpressure and explosion of the vehicle during the firing phase."
+  ],
+  "visual": "launch",
+  "part": "RS-25 main engines",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why couldn't the Space Shuttle fly across New Year's Eve?",
+  "payoff": "The Shuttle could not launch if the flight crossed from December to January because the computers required a reset; a software patch in 2007 fixed this.",
+  "quotes": [
+   "The Space Shuttle was not launched if its flight would run from December to January, as its flight software would have required the orbiter vehicle's computers to be reset at the year change. In 2007, NASA engineers devised a solution so Space Shuttle flights could cross the year-end boundary."
+  ],
+  "visual": "in space",
+  "part": "Data Processing System",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How did NASA make sure the massive external tank destroyed itself?",
+  "payoff": "At separation, gaseous oxygen was vented from the nose to force the tank to tumble, ensuring it would break up during reentry.",
+  "quotes": [
+   "At the time of separation, gaseous oxygen was vented from the nose to cause the ET to tumble, ensuring that it would break up upon reentry."
+  ],
+  "visual": "staging",
+  "part": "external tank",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why did the Space Shuttle open its cargo doors in space?",
+  "payoff": "The payload bay doors functioned as radiators to reject heat once the orbiter reached orbit.",
+  "quotes": [
+   "The payload bay doors served an additional function as radiators for the orbiter vehicle's heat, and were opened upon reaching orbit for heat rejection."
+  ],
+  "visual": "in space",
+  "part": "payload bay doors",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why did Space Shuttle main engines routinely operate at 104% thrust?",
+  "payoff": "To keep thrust values consistent with existing documentation and software, NASA kept the original thrust defined as 100% even as the engines operated at higher power.",
+  "quotes": [
+   "To keep the engine thrust values consistent with previous documentation and software, NASA kept the originally specified thrust at 100%, but had the RS-25 operate at higher thrust."
+  ],
+  "visual": "x-ray on a part",
+  "part": "RS-25 main engines",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How could a Space Shuttle launch accidentally trigger a lightning bolt?",
+  "payoff": "The Shuttle was not launched in conditions where it could be struck by lightning, as the exhaust plume could provide a conductive path to the ground.",
+  "quotes": [
+   "The Space Shuttle was not launched under conditions where it could have been struck by lightning, as its exhaust plume could have triggered lightning by providing a current path to ground after launch, which occurred on Apollo 12."
+  ],
+  "visual": "launch",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why did the Space Shuttle carry a fifth, completely separate computer?",
+  "payoff": "A fifth computer ran independent backup software to control the Shuttle if the four main computers experienced a shared software error.",
+  "quotes": [
+   "In case of a software error that would cause erroneous reports from the four PASS GPCs, a fifth GPC ran the Backup Flight System, which used a different program and could control the Space Shuttle through ascent, orbit, and reentry, but could not support an entire mission."
+  ],
+  "visual": "exploded view",
+  "part": "Data Processing System",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How did liquid fuel keep rocket nozzles from melting during launch?",
+  "payoff": "The engine nozzle was cooled by 1,080 interior lines carrying liquid hydrogen.",
+  "quotes": [
+   "The nozzle is cooled by 1,080 interior lines carrying liquid hydrogen and is thermally protected by insulative and ablative material."
+  ],
+  "visual": "x-ray on a part",
+  "part": "RS-25 main engines",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How did the Space Shuttle slow down without traditional wing brakes?",
+  "payoff": "The orbiter's vertical stabilizer contained a rudder that could split to act as a speed brake.",
+  "quotes": [
+   "The orbiter's vertical stabilizer was swept backwards at 45° and contained a rudder that could split to act as a speed brake."
+  ],
+  "visual": "in space",
+  "part": "vertical stabilizer",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "Why did NASA install SR-71 ejection seats and then remove them?",
+  "payoff": "Columbia originally had modified SR-71 ejection seats for early missions, but they were disabled after STS-4 and removed after STS-9.",
+  "quotes": [
+   "Columbia originally had modified SR-71 zero-zero ejection seats installed for the ALT and first four missions, but these were disabled after STS-4 and removed after STS-9."
+  ],
+  "visual": "exploded view",
+  "part": "ejection seats",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ },
+ {
+  "hook": "How did NASA transport a landed Space Shuttle across the country?",
+  "payoff": "If the Shuttle landed at Edwards, it was flown back to KSC mounted on top of a modified Boeing 747.",
+  "quotes": [
+   "If the landing occurred at Edwards, the orbiter was flown back to KSC atop the Shuttle Carrier Aircraft (SCA), a specially modified Boeing 747 designed to carry the orbiter above it."
+  ],
+  "visual": "scale ruler",
+  "part": "Shuttle Carrier Aircraft",
+  "url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+ }
+]

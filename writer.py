@@ -5,7 +5,11 @@ import json, os, re, sys, time, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).parent
-MODELS = [m for m in os.environ.get("GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m]   # free tier; next one on rate limit
+# Free-tier models by job. Writing gets the strongest models; checking and judging use the Lite ones so writing keeps its daily quota.
+# Each list is tried in order; a rate-limited model (HTTP 429) passes the job to the next.
+ROLES = {"write": os.environ.get("GEMINI_WRITE", "gemini-3.5-flash,gemini-flash-latest,gemini-3-flash-preview,gemini-3.5-flash-lite").split(","),
+         "check": os.environ.get("GEMINI_CHECK", "gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3-flash-preview,gemini-flash-latest").split(",")}
+MODELS = ROLES["write"]
 
 
 def key():
@@ -16,18 +20,20 @@ def key():
     return k
 
 
-def gemini(prompt, temp=0.9):
+def gemini(prompt, temp=0.9, role="write"):
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temp, "responseMimeType": "application/json"}}
     last = ""
-    for model in MODELS:
+    for model in ROLES[role]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key()}"
         for attempt in range(3):
             try:
                 req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
                 r = json.load(urllib.request.urlopen(req, timeout=300))
                 txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
-                return json.loads(txt)
+                out = json.loads(txt)
+                if isinstance(out, list): out = next((x for x in out if isinstance(x, dict)), {})    # sometimes wrapped in a list
+                return out
             except urllib.error.HTTPError as e:            # before URLError: HTTPError is a subclass of it
                 last = f"{model} {e.code}: {e.read()[:200]}"
                 if e.code == 429: break                    # quota: move to the next free model
@@ -135,11 +141,26 @@ SCRIPT:
 TITLE: {spec.get('title')}
 Also act as a listener hearing each line once at speed: list any line that is ambiguous, garbled, or could be misheard to mean
 something else (for example "the docs say nothing will work" heard as "the docs say nothing").
-Return JSON: {{"claims": [{{"claim": "...", "supported": true|false, "why": "..."}}], "unclear": [{{"line": "...", "why": "..."}}]}}""", temp=0)
+Return JSON: {{"claims": [{{"claim": "...", "supported": true|false, "why": "..."}}], "unclear": [{{"line": "...", "why": "..."}}]}}""", temp=0, role="check")
     return [c for c in r.get("claims", []) if not c.get("supported")] +            [{"claim": "UNCLEAR: " + u.get("line", ""), "why": u.get("why", "")} for u in r.get("unclear", [])]
 
 
-def write(t, tries=4):
+JUDGE = """You are a tough YouTube Shorts editor. Score this script 1-10 on:
+hook (would a stranger stop scrolling in the first 2 seconds?), story (one clear idea that builds to a payoff, not a list of facts),
+clarity (a 12-year-old follows it on one listen), visuals (each beat's actions show what is being said).
+Return JSON: {{"hook": n, "story": n, "clarity": n, "visuals": n, "fix": "the single most important change"}}
+SCRIPT:
+{lines}"""
+
+
+def judge(spec):
+    lines = chr(10).join(f"{i + 1}. {b.get('say')}   [visual: {b.get('do') or b.get('cam')}]" for i, b in enumerate(spec["beats"]))
+    r = gemini(JUDGE.format(lines=lines), temp=0, role="check")
+    low = {k: r.get(k, 0) for k in ("hook", "story", "clarity", "visuals") if r.get(k, 0) < (8 if k == "hook" else 7)}
+    return [f"editor: {low} -> {r.get('fix', '')}"] if low else []
+
+
+def write(t, tries=6):
     notes, last, eng = "", None, t.get("format") == "engineering"
     for k in range(tries):
         spec = gemini(prompt_eng(t, notes) if eng else prompt(t, notes))
@@ -147,6 +168,7 @@ def write(t, tries=4):
         if not errs:
             bad = verify(spec, t)
             errs = [f"{c['claim'] if c['claim'].startswith('UNCLEAR') else 'unsupported claim: ' + c['claim']} ({c.get('why', '')})" for c in bad]
+        if not errs and eng: errs = judge(spec)
         print(f"  attempt {k + 1}: {'OK' if not errs else '; '.join(errs)[:300]}", flush=True)
         if not errs:
             for b in spec["beats"]:
@@ -189,7 +211,9 @@ RULES FOR ACTIONS
 - Every beat has at least one action, and something visible changes on at least every other beat (not just the camera).
 - GROUP must be one of GROUPS. "sliceN" are height sections counted from the bottom; they are NOT guaranteed to match real stages or parts,
   so a callout on a slice may only say things like "lowest section" or show a number; only named groups may be called by their name.
-- Callout text, cards, ruler labels and headlines may only contain numbers that appear in the facts (same units as the facts)."""
+- Callout text, cards, ruler labels and headlines may only contain numbers that appear in the facts (same units as the facts).
+- Environments tell a continuous story: "sky" while on or near the ground, "space" only after the subject is in space (never in the same beat as liftoff).
+  Start launches with {"lift": 1} + exhaust in "sky"; cut to "space" on a later beat and set lift 0 there."""
 
 ENG_STYLE = STYLE.replace('"cam": pick one object from CAMERAS (copy it exactly, without the label). Change the camera at least 3 times. If a focus pin is given, use it on the beats about that pin.',
                           'Use the ACTIONS below in a "do" list on every beat instead of "cam".').replace(
@@ -203,7 +227,17 @@ def prompt_eng(t, notes=""):
 
 {ENG_ACTIONS}
 
-FORMAT: engineering, for a general audience. Angle of this short: {t['angle']}.
+FORMAT: engineering story for a general audience. ONE story per short:
+  STORY HOOK: {t.get('story', {}).get('hook', t['angle'])}
+  STORY PAYOFF: {t.get('story', {}).get('payoff', '')}
+  BEST VISUAL: {t.get('story', {}).get('visual', '')}   PART: {t.get('story', {}).get('part', '') or 'none'}
+STRUCTURE (follow it):
+  beat 1  the hook, said so it stops the scroll, naming the subject (you may sharpen the wording, not the facts). Visual: a dramatic shot.
+  beat 2  raise the stakes: what was the problem, or why is this surprising? NO definitions, NO history, NO "X was a ...": the viewer can see it.
+  beats 3-5  tell the story step by step, one idea per beat, each with a visual that shows exactly what's being said.
+  beat 6  the payoff or twist that answers the hook.
+  last   the comment question + follow (end card).
+  Use at most 3 numbers in the whole short, and only numbers that matter to the story. Never list specs.
 SUBJECT: {t['part_name']} (a real NASA 3D model, {t['kind']})
 GROUPS: {json.dumps(t['groups'])}   (named parts: {json.dumps(t['named_groups']) or 'none'})
 CLIPS: {reg.get('clips', 0)}
@@ -261,28 +295,36 @@ if __name__ == "__main__":
 
 # ---------------- long-form deep dives (16:9, about 5 minutes, chapters) ----------------
 def write_long(t, tries=4):
-    """A deep dive on one subject: 5 chapters built from the same facts and actions, for YouTube long-form."""
-    base = prompt_eng(t).replace("- 6 to 8 beats. Total spoken words (all \"say\" fields) between 60 and 90.",
-                                 "- 30 to 45 beats in 5 chapters. Total spoken words between 650 and 1000 (about 5 minutes).")
-    base = base.replace("Beat 1 is the hook: at most 12 words", "Beat 1 is the hook: at most 20 words, a promise of what the viewer will understand by the end")
-    extra = """
-LONG-FORM RULES
-- This is a 16:9 YouTube video, not a Short. Open with a hook beat, then 5 chapters. The first beat of each chapter has
-  "chapter": {"n": "Chapter N", "title": "2-4 words"} and a short spoken intro to that chapter.
-- Use every kind of action over the video (explode, ghost with callouts, spread/drop for rockets, ruler, env changes, spin/clip if available).
-- Each chapter ends on a memorable number or idea. No filler, no repeating the same fact twice.
-- "title": max 70 chars, a curiosity question or promise, no #shorts. "description": 3 lines. Also return "chapters": list of chapter titles."""
+    """A deep dive: hook, then 5 chapters, each one sourced story about the subject (t["stories"])."""
+    stories = t["stories"][:5]
+    base = prompt_eng(dict(t, story=stories[0]))
+    a = base.index("FORMAT: engineering story"); b = base.index("Never list specs.") + len("Never list specs.")
+    plan = chr(10).join(f"  Chapter {i + 1}: HOOK: {st['hook']} | PAYOFF: {st['payoff']} | VISUAL: {st['visual']}" for i, st in enumerate(stories))
+    base = base[:a] + f"""FORMAT: a 16:9 YouTube deep dive (about 5 minutes) for a curious general audience.
+STRUCTURE:
+  beat 1-2  a hook for the whole video: the most surprising of the stories below, as a promise of what they'll understand by the end.
+  then 5 chapters, in this order, each telling ONE story: open with its hook, build it step by step (5-7 beats), land its payoff.
+{plan}
+  last beat  the comment question + follow.
+  The first beat of each chapter has "chapter": {{"n": "Chapter N", "title": "2-4 words"}}.
+  Use numbers only where they matter to a story. Never list specs.""" + base[b:]
+    base = base.replace("- 6 to 8 beats. Total spoken words (all \"say\" fields) between 60 and 90.",
+                        "- 30 to 45 beats in total. Total spoken words between 650 and 1000.")
+    base = base.replace("Beat 1 is the hook: at most 12 words", "Beat 1 is the hook: at most 20 words")
+    base = base.replace("end with \" #shorts\")", "no #shorts; a curiosity question or promise)")
+    t = dict(t, facts=[f for st in stories for f in [{"text": q, "source": t["source_line"]} for q in st["quotes"]]] + t["facts"][-4:])
     notes = ""
     for k in range(tries):
-        spec = gemini(base + extra + ((chr(10) + "REVIEWER NOTES FROM LAST ATTEMPT (fix these): " + notes) if notes else ""), temp=0.8)
+        spec = gemini(base + ((chr(10) + "REVIEWER NOTES FROM LAST ATTEMPT (fix these): " + notes) if notes else ""), temp=0.8)
         errs = mechanical_eng(spec, t, nbeats=(25, 50), nwords=(600, 1100), hook=22)
         if not errs:
             bad = verify(spec, t)
             errs = [f"{c['claim'] if c['claim'].startswith('UNCLEAR') else 'unsupported claim: ' + c['claim']} ({c.get('why', '')})" for c in bad]
         print(f"  long attempt {k + 1}: {'OK' if not errs else '; '.join(errs)[:300]}", flush=True)
         if not errs:
-            spec.update({"format": "deep dive", "part": t["part"], "topic": t["key"].rsplit(":", 1)[0] + ":long", "source": t["source_line"],
+            spec.update({"format": "deep dive", "part": t["part"], "topic": f"eng:{t['model']}:long", "source": t["source_line"],
                          "facts": t["facts"][:6], "voice": "af_heart", "speed": 1.08, "kind": "eng", "model": t["model"], "aspect": "16:9", "long": True})
+            spec["title"] = spec.get("title", "").replace("#shorts", "").strip()
             return spec
         notes = "; ".join(errs)
-    raise RuntimeError(f"no usable long script for {t['key']}: {notes}")
+    raise RuntimeError(f"no usable long script for {t['model']}: {notes}")

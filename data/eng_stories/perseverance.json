@@ -1,0 +1,157 @@
+[
+ {
+  "hook": "NASA turned Mars' thin atmosphere into breathable oxygen.",
+  "payoff": "Perseverance tests technologies for human exploration, including an experiment that successfully produced oxygen from the Martian atmosphere.",
+  "quotes": [
+   "Perseverance also tests technologies intended to support later human exploration, including an experiment that successfully produced oxygen from the thin carbon-dioxide atmosphere."
+  ],
+  "visual": "in space",
+  "part": "MOXIE",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "Sound travels slower and quieter on Mars than on Earth.",
+  "payoff": "Microphone studies showed that the speed of sound is slower and the volume of sounds is lower on Mars than on Earth.",
+  "quotes": [
+   "The microphone studies showed that the speed of sound is slower and the volumes of sounds transmitted through the atmosphere is lower, than on Earth."
+  ],
+  "visual": "in space",
+  "part": "microphones",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "NASA redesigned Mars rover wheels to stop them from breaking.",
+  "payoff": "Engineers designed the rover wheels to be more robust than Curiosity's, featuring thicker aluminum, reduced width, greater diameter, and curved titanium spokes.",
+  "quotes": [
+   "Engineers designed the rover wheels to be more robust than Curiosity's wheels, which had sustained some damage.",
+   "Perseverance has thicker, more durable aluminum wheels, with reduced width and a greater diameter, 52.5 cm (20.7 in), than Curiosity's 50 cm (20 in) wheels.",
+   "The aluminum wheels are covered with cleats for traction and curved titanium spokes for springy support."
+  ],
+  "visual": "exploded view",
+  "part": "aluminum wheels",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "The most complex mechanism sent to space sits under a rover.",
+  "payoff": "The Sample Handling Assembly is a secondary arm that stores samples and is the most complicated mechanism ever built for spaceflight.",
+  "quotes": [
+   "There is also a secondary arm hidden below the rover that helps store the chalk-sized samples.",
+   "This arm is known as the Sample Handling Assembly (SHA), and is responsible for moving the soil samples to various stations within the Adaptive Caching Assembly (ACA) on the underside of the rover.",
+   "Owing to the small space in which the SHA must operate, as well as load requirements during sealing activities, the Sample Caching System \"is the most complicated, most sophisticated mechanism that we have ever built, tested and readied for spaceflight.\""
+  ],
+  "visual": "exploded view",
+  "part": "Sample Handling Assembly",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "Perseverance runs on nuclear decay instead of solar panels.",
+  "payoff": "The rover uses a 45 kg multi-mission radioisotope thermoelectric generator with 4.8 kg of plutonium-238 oxide, allowing operation at night, during dust storms, and through winter.",
+  "quotes": [
+   "The rover's multi-mission radioisotope thermoelectric generator (MMRTG) has a mass of 45 kg (99 lb) and uses 4.8 kg (11 lb) of plutonium-238 oxide as its power source.",
+   "Unlike solar panels, the MMRTG provides engineers with significant flexibility in operating the rover's instruments even at night, during dust storms, and through winter."
+  ],
+  "visual": "exploded view",
+  "part": "multi-mission radioisotope thermoelectric generator",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "NASA hid a secret binary message inside a landing parachute.",
+  "payoff": "Systems engineer Ian Clark used binary code to hide the message 'dare mighty things' in the 320-piece parachute color pattern.",
+  "quotes": [
+   "NASA's systems engineer Ian Clark used binary code to hide the message \"dare mighty things\" in the parachute color pattern.",
+   "The 21-meter-wide (70 ft) parachute consisted of 80 strips of fabric that form a hemisphere-shape canopy, and each strip consisted of four pieces.",
+   "Dr. Clark thus had 320 pieces with which to encode the message."
+  ],
+  "visual": "in space",
+  "part": "parachute",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "Terrain Relative Navigation enabled Mars' most precise landing ever.",
+  "payoff": "Terrain Relative Navigation allows the rover to compare images of the surface during descent with reference maps to make course adjustments, enabling more accurate landings.",
+  "quotes": [
+   "Having come within five meters (16 ft) of its target, the landing was more accurate than any previous Mars landing; a feat enabled by the experience gained from Curiosity's landing and the use of new steering technology.",
+   "One such new technology is Terrain Relative Navigation (TRN), a technique in which the rover compares images of the surface taken during its descent with reference maps, allowing it to make last minute adjustments to its course."
+  ],
+  "visual": "staging",
+  "part": "descent stage",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "A Martian rock hitched a ride in Perseverance's wheel for a year.",
+  "payoff": "A small rock dropped into one of the rover's wheels and stayed there for 427 sols while the rover traveled over 6 miles, leading NASA to joke that it had adopted a pet rock.",
+  "quotes": [
+   "During its travels on Mars, NASA scientists had observed around Sol 341 (February 4, 2022) that a small rock had dropped into one of its wheels while the rover was studying the Máaz rock formation.",
+   "The rock has since stayed on Perseverance's wheel for around 427 sols (439 days) as the rover traveled over 6 miles (9.7 km) on the Martian surface.",
+   "NASA deemed that Perseverance had adopted a pet rock for its journey."
+  ],
+  "visual": "spinning part",
+  "part": "wheel",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "A tiny Martian helicopter built for five flights completed 72.",
+  "payoff": "The Ingenuity helicopter carried two cameras, communicated via Perseverance, and exceeded its three-flight test plan by completing 72 flights in nearly three years.",
+  "quotes": [
+   "It carried two cameras but no scientific instruments and communicated with Earth via a base station onboard Perseverance.",
+   "Its pre-launch experimental test plan was three flights in 45 days, but it far exceeded expectations and made 72 flights in nearly three years."
+  ],
+  "visual": "spinning part",
+  "part": "rotor blade",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "NASA put an active geocaching item on Mars.",
+  "payoff": "Perseverance carries a geocaching trackable item on a disk made of prototype astronaut helmet visor material to be tested for future crewed missions.",
+  "quotes": [
+   "Part of Perseverance's cargo is a geocaching trackable item viewable with the SHERLOC's WATSON camera.",
+   "The disk is made of a prototype astronaut helmet visor material that will be tested for its potential use in crewed missions to Mars."
+  ],
+  "visual": "scale ruler",
+  "part": "calibration target",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "NASA built an identical twin rover on Earth to solve space problems.",
+  "payoff": "JPL built a twin rover named OPTIMISM to test operational procedures and solve problems for the Perseverance mission.",
+  "quotes": [
+   "JPL built a copy of the Perseverance; a twin rover used for testing and problem solving, OPTIMISM (Operational Perseverance Twin for Integration of Mechanisms and Instruments Sent to Mars), a vehicle system test bed (VSTB).",
+   "It is housed at the JPL Mars Yard and is used to test operational procedures and to aid in problem solving should any issues arise with Perseverance."
+  ],
+  "visual": "scale ruler",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "Perseverance's heat shield withstands extreme entry temperatures.",
+  "payoff": "The heat shield was made of phenolic-impregnated carbon ablator to withstand up to 2,400 degrees Fahrenheit.",
+  "quotes": [
+   "The heat shield for the rover was made out of phenolic-impregnated carbon ablator (PICA), to allow it to withstand up to 2,400 °F (1,320 °C) of heat."
+  ],
+  "visual": "exploded view",
+  "part": "heat shield",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "Perseverance runs on a ruggedized 133 megahertz processor.",
+  "payoff": "The rover's computer uses a radiation-hardened RAD750 processor based on a PowerPC G3, with 128 megabytes of DRAM running at 133 MHz.",
+  "quotes": [
+   "The rover's computer uses the BAE Systems RAD750 radiation-hardened single board computer based on a ruggedized PowerPC G3 microprocessor (PowerPC 750).",
+   "The computer contains 128 megabytes of volatile DRAM, and runs at 133 MHz."
+  ],
+  "visual": "x-ray on a part",
+  "part": "single board computer",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ },
+ {
+  "hook": "Perseverance carries a tribute plate honoring Earth's healthcare workers.",
+  "payoff": "An 8 cm by 13 cm plate with a staff-and-serpent medical symbol was placed on the rover to show appreciation for healthcare workers during the 2020 pandemic.",
+  "quotes": [
+   "To show appreciation for healthcare workers who helped during the pandemic, an 8 cm × 13 cm (3.1 in × 5.1 in) plate with a staff-and-serpent symbol (a Greek symbol of medicine) was placed on the rover.",
+   "The project manager, Matt Wallace, said he hoped that future generations going to Mars would be able to appreciate healthcare workers during 2020."
+  ],
+  "visual": "scale ruler",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+ }
+]

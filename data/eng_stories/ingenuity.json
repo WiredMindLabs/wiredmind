@@ -1,0 +1,149 @@
+[
+ {
+  "hook": "How do engineers test a Mars helicopter in Earth's gravity?",
+  "payoff": "To simulate Mars' 38% gravity, 62% of Earth's gravity was offset by a line pulling upwards, and a wall of 900 computer fans provided wind.",
+  "quotes": [
+   "In order to simulate the much-reduced gravity field of Mars (38% of Earth's), 62% of Earth's gravity was offset by a line pulling upwards during flight tests.",
+   "A \"wind-wall\" consisting of almost 900 computer fans was used to provide wind in the chamber."
+  ],
+  "visual": "spinning part",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "The Mars helicopter wasn't limited by battery life.",
+  "payoff": "Flight duration is limited by thermals, as drive motors heat up by 1 °C per second and the thin atmosphere provides poor cooling.",
+  "quotes": [
+   "Flight duration is not constrained by available battery power, but by thermals – during flight, the drive motors heat up by 1 °C every second, and the thin Martian atmosphere makes for poor heat dissipation."
+  ],
+  "visual": "x-ray on a part",
+  "part": "drive motors",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "Flying on Mars requires spinning blades ten times faster.",
+  "payoff": "To stay aloft, the blades must rotate between 2400 and 2900 rpm, about 10 times faster than on Earth.",
+  "quotes": [
+   "To keep Ingenuity aloft, its specially shaped blades of enlarged size must rotate between 2400 and 2900 rpm, or about 10 times faster than what is needed on Earth."
+  ],
+  "visual": "spinning part",
+  "part": "rotor blades",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "The first aircraft on Mars runs on a smartphone processor.",
+  "payoff": "The helicopter uses a Qualcomm Snapdragon 801 processor running a Linux operating system.",
+  "quotes": [
+   "The helicopter uses a Qualcomm Snapdragon 801 processor running a Linux operating system."
+  ],
+  "visual": "x-ray on a part",
+  "part": "Qualcomm Snapdragon 801 processor",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "An actual piece of the Wright Flyer is on Mars.",
+  "payoff": "A piece of wing cloth from the 1903 Wright Flyer is attached under Ingenuity's solar panel.",
+  "quotes": [
+   "A small piece of the wing cloth from the Wright brothers' 1903 Wright Flyer is attached to a cable underneath Ingenuity's solar panel."
+  ],
+  "visual": "exploded view",
+  "part": "solar panel",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "Featureless sand dunes caused a fatal crash landing on Mars.",
+  "payoff": "During flight 72, the navigation system could not find enough surface features to track.",
+  "quotes": [
+   "Data from flight 72 showed that, around 20 seconds after takeoff, the navigation system could not find enough surface features to track."
+  ],
+  "visual": "in space",
+  "part": "navigation system",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "NASA intentionally froze their Mars helicopter to save power.",
+  "payoff": "Controllers turned off the heaters at night to conserve power, exposing components to extreme cold.",
+  "quotes": [
+   "Controllers decided to turn off the helicopter's heaters at night to conserve power, accepting the risk of exposing components to nighttime's extreme cold."
+  ],
+  "visual": "in space",
+  "part": "heaters",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "When a critical sensor broke, engineers fixed it with software.",
+  "payoff": "After the inclination sensor failed, controllers used the inertial measurement unit to provide equivalent data.",
+  "quotes": [
+   "On 6 June 2022, JPL reported Ingenuity's inclination sensor had stopped working.",
+   "Mission controllers developed a workaround using the craft's inertial measurement unit (IMU) to provide equivalent data to the onboard navigation computer."
+  ],
+  "visual": "x-ray on a part",
+  "part": "inclination sensor",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "How do you take 3D photos without a 3D camera?",
+  "payoff": "The helicopter creates 3D images by taking duplicate photos of the same terrain from slightly offset positions.",
+  "quotes": [
+   "Unlike Perseverance, Ingenuity does not have a special stereo camera for taking twin photos for 3D pictures simultaneously.",
+   "However, the helicopter can make such images by taking duplicate color photos of the same terrain while hovering in slightly offset positions, as in flight 11, or by taking an offset picture on the return leg of a roundtrip flight, as in flight 12."
+  ],
+  "visual": "scale ruler",
+  "part": "Return to Earth camera",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "NASA lost contact with the Mars helicopter for 63 days.",
+  "payoff": "JPL had no contact with the helicopter for 63 days after flight 52 because the rover drove out of range.",
+  "quotes": [
+   "JPL had no contact with the helicopter for 63 days after flight 52 on 26 April 2023.",
+   "Perseverance controllers, however, changed their exploration plans and drove further out of range, and then had difficulty collecting rock samples, adding another delay before finally driving toward the helicopter and re-establishing contact on 28 June."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "Grounded forever, this Mars helicopter turned into a weather station.",
+  "payoff": "New software commands direct the helicopter to continue collecting data for up to 20 years after communications cease.",
+  "quotes": [
+   "Following a few final transmissions and a farewell message by the rotorcraft on 16 April 2024, the JPL team uploaded new software commands that direct the helicopter to continue collecting data well after its communications with the rover have ceased.",
+   "Engineers expect Ingenuity to store up to 20 years of daily data, if the craft is unhampered by the local conditions."
+  ],
+  "visual": "in space",
+  "part": "",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "Hard impact on a sand dune snapped all four blades.",
+  "payoff": "Sudden tilting caused loads on the rotor blades beyond their design limits, snapping all four off near the tips.",
+  "quotes": [
+   "The sudden tilting resulted in loads on the fast-rotating rotor blades beyond their design limits, snapping all four of them off at their weakest point—about a third of the way from the tip."
+  ],
+  "visual": "spinning part",
+  "part": "rotor blades",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "A Mars helicopter was built using everyday off-the-shelf parts.",
+  "payoff": "The helicopter uses a Bosch BMI-160 inertial measurement unit, a Murata SCA100T-D02 inclinometer, and a Garmin LIDAR Lite v3 altimeter.",
+  "quotes": [
+   "It consists of a cellphone-grade Bosch BMI-160 inertial measurement unit (IMU) and an inclinometer (Murata SCA100T-D02); the inclinometer is used to calibrate the IMU while on the ground prior to flight.",
+   "The Lower Sensor Assembly consists of an altimeter (Garmin LIDAR Lite v3), cameras, and a secondary IMU, all mounted directly on the Electronics Core Module (not on the mast)."
+  ],
+  "visual": "exploded view",
+  "part": "altimeter",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ },
+ {
+  "hook": "Thinning Martian air risked destroying the helicopter with vibrations.",
+  "payoff": "Lower atmospheric density required higher rotor speeds, which could cause dangerous vibration, power consumption, and drag if blade tips approach the speed of sound.",
+  "quotes": [
+   "This lowered the atmospheric density, which required higher rotor speed for flight: probably 2700 rpm, according to the flight team's calculations.",
+   "JPL said this might cause dangerous vibration, power consumption, and aerodynamic drag if the blade tips approach the speed of sound."
+  ],
+  "visual": "spinning part",
+  "part": "rotor blades",
+  "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+ }
+]

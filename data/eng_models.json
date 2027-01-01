@@ -1,5 +1,5 @@
 {
- "_comment": "Public-domain NASA models (github.com/nasa/NASA-3D-Resources). rig: upright = stand the longest axis up; slices = stacked sections for 'spread'/'drop'; groups = name regex -> part; plume = exhaust length as a fraction of height.",
+ "_comment": "Public-domain NASA models (github.com/nasa/NASA-3D-Resources). rig: upright = stand the longest axis up; slices = stacked sections for 'spread'/'drop'; groups = name regex -> part; plume = exhaust length as a fraction of height. flip = turn it upside down (check an orientation still for every new model).",
  "saturn-v": {
   "name": "Saturn V",
   "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Saturn%20V/Saturn%20V.glb",
@@ -19,7 +19,8 @@
   "rig": {
    "upright": true,
    "slices": 3,
-   "plume": 0.5
+   "plume": 0.5,
+   "flip": true
   }
  },
  "perseverance": {

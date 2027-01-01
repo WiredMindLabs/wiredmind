@@ -133,19 +133,24 @@ ANGLES = {   # what each short about a subject focuses on; the writer picks acti
 
 
 def eng_topics():
+    """One topic per sourced story (data/eng_stories/<model>.json, made by stories.py)."""
     reg = json.loads((Path(__file__).parent / "data" / "eng_models.json").read_text(encoding="utf-8")); reg.pop("_comment", None)
     out = []
     for mid, m in reg.items():
+        sp = Path(__file__).parent / "data" / "eng_stories" / f"{mid}.json"
         fp = Path(__file__).parent / "data" / "eng_facts" / f"{mid}.json"
-        if not fp.exists(): continue
-        facts = json.loads(fp.read_text(encoding="utf-8"))
-        if len(facts) < 5: continue
+        if not sp.exists(): continue
+        lead = json.loads(fp.read_text(encoding="utf-8"))[:4] if fp.exists() else []
         rig = m.get("rig", {})
         groups = ["all"] + [f"slice{i}" for i in range(rig.get("slices", 4))] + list(rig.get("groups", {}))
-        for angle, what in ANGLES.get(m["kind"], {}).items():
-            out.append({"key": f"eng:{mid}:{angle}", "format": "engineering", "sev": "info", "part": mid, "part_name": m["name"], "model": mid,
-                        "kind": m["kind"], "angle": what, "facts": facts, "specs": [], "groups": groups, "named_groups": list(rig.get("groups", {})),
-                        "focus_pin": None, "cams": [], "source_line": f"Wikipedia: {m['wiki'].replace('_', ' ')} · NASA 3D model"})
+        for k, st in enumerate(json.loads(sp.read_text(encoding="utf-8"))):
+            src = f"Wikipedia: {m['wiki'].replace('_', ' ')}"
+            out.append({"key": f"eng:{mid}:s{k}", "format": "engineering", "sev": "info", "part": mid, "part_name": m["name"], "model": mid,
+                        "kind": m["kind"], "story": st, "angle": st["hook"],
+                        "facts": [{"text": q, "ref": "story", "source": src, "url": st["url"]} for q in st["quotes"]] +
+                                 [{"text": f["text"], "ref": "context", "source": src, "url": f.get("url", "")} for f in lead],
+                        "specs": [], "groups": groups, "named_groups": list(rig.get("groups", {})),
+                        "focus_pin": None, "cams": [], "source_line": f"{src} · NASA 3D model"})
     return out
 
 
