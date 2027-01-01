@@ -1,0 +1,132 @@
+{
+ "title": "How PIR Motion Sensors Work #shorts",
+ "description": "Here is how PIR sensors detect movement using body heat.\nLearn how the HC-SR501 triggers and why it needs time to settle.",
+ "hashtags": [
+  "#electronics",
+  "#arduino",
+  "#sensors",
+  "#hcsr501",
+  "#maker",
+  "#diy"
+ ],
+ "beats": [
+  {
+   "say": "How do motion lights and burglar alarms know you are there?",
+   "show": "How do motion lights and burglar alarms know you are there?",
+   "head": "How motion <em>lights</em> work",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "They rely on passive infrared sensors like this HC-SR501.",
+   "show": "They rely on passive infrared sensors like this HC-SR501.",
+   "cards": [
+    {
+     "k": "Detects",
+     "v": "People & animals",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "lens"
+   },
+   "end": false
+  },
+  {
+   "say": "It detects people and animals by the infrared their bodies give off.",
+   "show": "It detects people and animals by the infrared their bodies give off.",
+   "head": "Detecting <em>warmth</em>",
+   "cam": {
+    "part": "pyro"
+   },
+   "end": false
+  },
+  {
+   "say": "When something warm moves across its view, output goes to 3.3 volts.",
+   "show": "When something warm moves across its view, output goes to 3.3 V.",
+   "head": "3.3 volt <em>trigger</em>",
+   "cards": [
+    {
+     "k": "Output",
+     "v": "3.3 V high",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "OUT"
+   },
+   "end": false
+  },
+  {
+   "say": "You can set that hold time from about 5 seconds to 5 minutes.",
+   "show": "You can set that hold time from about 5 s to 5 min.",
+   "cards": [
+    {
+     "k": "Hold time",
+     "v": "5 s to 5 min",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "delay"
+   },
+   "end": false
+  },
+  {
+   "say": "After power-up it needs up to a minute to settle; early triggers are not real.",
+   "show": "After power-up it needs up to a minute to settle; early triggers are not real.",
+   "head": "Startup <em>delay</em>",
+   "cards": [
+    {
+     "k": "Warmup",
+     "v": "Up to 1 min",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you used this motion sensor? Tell me below, and follow for one every day.",
+   "show": "Have you used this motion sensor? Tell me below, and follow for one every day.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "hc-sr501",
+ "topic": "how:hc-sr501",
+ "source": "Handsontec HC-SR501 user guide (PDF) · Wikipedia",
+ "facts": [
+  {
+   "text": "PIR sensors are commonly used in security alarms and automatic lighting applications.",
+   "ref": "",
+   "source": "Wikipedia: Passive infrared sensor"
+  },
+  {
+   "text": "Detects people and animals by the infrared their bodies give off. When something warm moves across its view, the output goes high for a time you set.",
+   "ref": "",
+   "source": "IoT Visualized: HC-SR501 PIR motion sensor"
+  },
+  {
+   "text": "After power-up it needs up to a minute to settle; early triggers are not real.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+  },
+  {
+   "text": "After each trigger it ignores motion for a few seconds (a blocking period).",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "0004-hc-sr501"
+}

@@ -1,0 +1,108 @@
+{
+ "title": "Why GPIO15 Stops Your ESP8266 From Booting #shorts",
+ "description": "GPIO15 must be pulled low at boot or your ESP8266 will fail to boot from flash.\nHere is what you need to know before wiring sensors to it.",
+ "hashtags": [
+  "#esp8266",
+  "#d1mini",
+  "#microcontroller",
+  "#electronics",
+  "#maker",
+  "#embedded"
+ ],
+ "beats": [
+  {
+   "say": "Your board will not boot if this pin is held high.",
+   "show": "Your board will not boot if this pin is held high.",
+   "head": "Boot <em>Trap</em>",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "That pin is GPIO 15, also labeled MTDO on the ESP 8266EX.",
+   "show": "That pin is GPIO15, also labeled MTDO on the ESP-8266EX.",
+   "head": "Pin <em>GPIO15</em>",
+   "cards": [
+    {
+     "k": "Pin",
+     "v": "GPIO15 / MTDO",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "pin": "15"
+   },
+   "end": false
+  },
+  {
+   "say": "At boot, GPIO 15 must be pulled low straight to ground or with an external pull-down.",
+   "show": "At boot, GPIO15 must be pulled low straight to GND or with an external pull-down.",
+   "cards": [
+    {
+     "k": "Boot State",
+     "v": "Pull LOW",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "15"
+   },
+   "end": false
+  },
+  {
+   "say": "If it is held high, it will not boot from flash.",
+   "show": "If it is held high, it will not boot from flash.",
+   "head": "Flash <em>Boot</em>",
+   "cards": [
+    {
+     "k": "Held High",
+     "v": "No Flash Boot",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "part": "flash"
+   },
+   "end": false
+  },
+  {
+   "say": "Connecting a sensor or a pull-up resistor here causes a boot failure.",
+   "show": "Connecting a sensor or a pull-up resistor here causes a boot failure.",
+   "cards": [
+    {
+     "k": "Pull-up / Sensor",
+     "v": "Boot Failure",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "pin": "15"
+   },
+   "end": false
+  },
+  {
+   "say": "Has GPIO 15 ever caught you out? Tell me below, and follow for daily tips.",
+   "show": "Has GPIO15 ever caught you out? Tell me below, and follow for daily tips.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "pin trap",
+ "part": "lolin-d1-mini",
+ "topic": "chip:esp8266:strap-15",
+ "source": "esptool v4.8.1: Boot Mode Selection · esptool Boot Mode Selection, 'Required Pins' tab",
+ "facts": [
+  {
+   "text": "Boot level: GPIO15 (MTDO): Must be pulled low at boot (straight to GND or an external pull-down). Held high, the esptool docs say nothing on the ESP8266 will work as expected: it will not boot from flash. A sensor or pull-up on it is a boot failure.",
+   "ref": "esptool Boot Mode Selection, 'Required Pins' table (GPIO15); datasheet Table 2-1 (pin 13, MTDO = GPIO15)",
+   "source": "esptool v4.8.1: Boot Mode Selection (ESP8266)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "0005-lolin-d1-mini"
+}

@@ -120,6 +120,50 @@
    "posted": {},
    "msg_id": 5,
    "file_id": "BAACAgUAAxkDAAMFazdPcdTIPkj1VWjc-ccAAT5NpPUXAAL1IgACzEC5VWpSjdjkhJ3dPQQ"
+  },
+  "0004-hc-sr501": {
+   "id": "0004-hc-sr501",
+   "status": "pending",
+   "title": "How PIR Motion Sensors Work #shorts",
+   "description": "Here is how PIR sensors detect movement using body heat.\nLearn how the HC-SR501 triggers and why it needs time to settle.",
+   "hashtags": [
+    "#electronics",
+    "#arduino",
+    "#sensors",
+    "#hcsr501",
+    "#maker",
+    "#diy"
+   ],
+   "format": "how it works",
+   "topic": "how:hc-sr501",
+   "facts": [
+    {
+     "text": "PIR sensors are commonly used in security alarms and automatic lighting applications.",
+     "ref": "",
+     "source": "Wikipedia: Passive infrared sensor"
+    },
+    {
+     "text": "Detects people and animals by the infrared their bodies give off. When something warm moves across its view, the output goes high for a time you set.",
+     "ref": "",
+     "source": "IoT Visualized: HC-SR501 PIR motion sensor"
+    },
+    {
+     "text": "After power-up it needs up to a minute to settle; early triggers are not real.",
+     "ref": "",
+     "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+    },
+    {
+     "text": "After each trigger it ignores motion for a few seconds (a blocking period).",
+     "ref": "",
+     "source": "IoT Visualized notes on the HC-SR501 PIR motion sensor"
+    }
+   ],
+   "music": "Electro Chill C.mp3",
+   "duration": 33.18,
+   "created": "2027-01-01T11:37:09.835444+00:00",
+   "posted": {},
+   "msg_id": 12,
+   "file_id": "BAACAgUAAxkDAAMMazeP6PxUvlB1ecA1jtCNYpMo7yMAAp4jAALMQLlV6TAfP37bNt09BA"
   }
  }
 }
