@@ -108,10 +108,29 @@ def produce_long():
     if not todo: review.tell("ℹ️ No engineering subject left for a long video. Add models to data/eng_models.json and run stories.py."); return
     ts = subjects[todo[0]]
     spec = writer.write_long(dict(ts[0], stories=[x["story"] for x in ts]))
-    spec["id"] = f"{next_id():04d}-{t['model']}-long"
+    model = ts[0]["model"]
+    spec["id"] = f"{next_id():04d}-{model}-long"
     out = render(spec)
     yt_id = publish.youtube_private_long(spec, out / "short.mp4")
-    review.send(out, yt_id=yt_id); topics.mark_used(f"eng:{t['model']}:long")
+    review.send(out, yt_id=yt_id); topics.mark_used(f"eng:{model}:long")
+    print("long video ready for review:", spec["id"], yt_id)
+
+
+def long_from_file(path):
+    """A hand-written deep dive (scripts/<model>-long.json): same mechanical checks, no Gemini; uploaded private, sent for review."""
+    import topics, writer, publish
+    spec = json.loads(Path(path).read_text(encoding="utf-8"))
+    model = Path(path).stem.replace("-long", "")
+    ts = [t for t in topics.eng_topics() if t["model"] == model]
+    t = dict(ts[0], facts=[{"text": q, "source": ts[0]["source_line"]} for x in ts for q in x["story"]["quotes"]] + ts[0]["facts"][-4:])
+    errs = writer.mechanical_eng(spec, t, nbeats=(25, 50), nwords=(600, 1100), hook=22)
+    if errs: raise SystemExit("script fails checks: " + "; ".join(errs))
+    spec.update({"format": "deep dive", "part": model, "topic": f"eng:{model}:long", "source": t["source_line"], "facts": t["facts"][:6],
+                 "voice": "af_heart", "speed": 1.08, "kind": "eng", "model": model, "aspect": "16:9", "long": True,
+                 "id": f"{datetime.now(IST).strftime('%y%m%d%H%M')}-{model}-long"})
+    out = render(spec)
+    yt_id = publish.youtube_private_long(spec, out / "short.mp4")
+    review.send(out, yt_id=yt_id); topics.mark_used(f"eng:{model}:long")
     print("long video ready for review:", spec["id"], yt_id)
 
 
@@ -216,5 +235,6 @@ def slot_check():
 
 if __name__ == "__main__":
     {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick, "long": produce_long,
+     "longfile": lambda: long_from_file(sys.argv[2]),
      "plan": lambda: plan(sys.argv[2] if len(sys.argv) > 2 else "auto"),
      "make": lambda: make_job(*sys.argv[2:6])}[sys.argv[1]]()

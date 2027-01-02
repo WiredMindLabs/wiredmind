@@ -4,6 +4,8 @@ name: longform
 on:
   schedule: [{cron: "30 3 * * 6"}]          # Saturday 09:00 IST
   workflow_dispatch:
+    inputs:
+      file: {description: "hand-written script to render instead of asking Gemini, e.g. scripts/voyager-long.json", default: ""}
 permissions: {contents: write}
 concurrency: {group: render, cancel-in-progress: false}    # never blocks tick.yml (posting); it only adds files
 jobs:
@@ -39,7 +41,7 @@ jobs:
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           IOTV_REPO: ${{ github.workspace }}/iotv
           BROWSER: /usr/bin/google-chrome
-        run: python run.py long
+        run: python run.py ${{ github.event.inputs.file && format('longfile {0}', github.event.inputs.file) || 'long' }}
       - name: Report failure to Telegram
         if: failure()
         env:
