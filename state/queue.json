@@ -636,7 +636,8 @@
    "posted": {},
    "msg_id": 34,
    "file_id": "BAACAgUAAxkDAAMiazi_qXx35W0-xsqAPk9rciCZouoAArMtAALXGclVh0ZjbHyJTjU9BA",
-   "decided": "2027-01-02T09:39:16.344680+00:00"
+   "decided": "2027-01-02T09:39:16.344680+00:00",
+   "notes": "The animation is garbage the whole video is shaking and the blades and stuff is not even proper make it properly"
   },
   "2701021429-3-adafruit-fan-5v-3368": {
    "id": "2701021429-3-adafruit-fan-5v-3368",
@@ -912,7 +913,8 @@
   413605636,
   413605637,
   413605638,
-  413605639
+  413605639,
+  413605640
  ],
  "report_sent": "2027-01-02"
 }
