@@ -127,9 +127,21 @@ def tick(minutes=None):
         if review.poll(wait=25 if minutes else 0): push_state()
         slot_check(); push_state()
         try:
+            daily_report()
+        except Exception as e: print("daily_report:", e)
+        try:
             import publish; publish.retry_missing(); push_state()
         except Exception as e: print("retry_missing:", e)
         if time.time() >= end: break
+
+
+def daily_report():
+    """Once a day after 09:00 IST: views, likes and subscribers to Telegram."""
+    q = review.load(); now = datetime.now(IST); today = now.strftime("%Y-%m-%d")
+    if now.hour < 9 or q.get("report_sent") == today: return
+    import analytics
+    review.tell(analytics.daily())
+    q = review.load(); q["report_sent"] = today; review.save(q); push_state()
 
 
 def slot_check():

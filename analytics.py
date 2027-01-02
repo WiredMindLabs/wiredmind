@@ -37,5 +37,30 @@ def report(days=28):
     return "By format (last %d days):\n" % days + "\n".join(lines) + "\n\nTop shorts:\n" + "\n".join(top)
 
 
+def live():
+    """Real-time counters (Analytics lags 1-3 days): channel totals and every short's views/likes/comments."""
+    yt = publish._yt()
+    ch = yt.channels().list(part="statistics,contentDetails", mine=True).execute()["items"][0]
+    up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids = [i["contentDetails"]["videoId"] for i in yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute()["items"]]
+    vs = yt.videos().list(part="snippet,statistics", id=",".join(ids)).execute()["items"] if ids else []
+    vs.sort(key=lambda v: -int(v["statistics"].get("viewCount", 0)))
+    st = ch["statistics"]
+    return (f"Channel: {st.get('subscriberCount')} subscribers, {st.get('viewCount')} views, {st.get('videoCount')} videos\n" +
+            "\n".join(f"{v['statistics'].get('viewCount', 0)} views, {v['statistics'].get('likeCount', 0)} likes: {v['snippet']['title'].replace(' #shorts', '')}"
+                      for v in vs[:8]))
+
+
+def daily():
+    """The morning report sent to Telegram by the tick loop."""
+    text = "📊 <b>Daily report</b>\n" + live()
+    try:
+        r = report(7)
+        if "views avg" in r: text += "\n\n" + r
+    except Exception as e:
+        text += f"\n(analytics not available yet: {str(e)[:80]})"
+    return text
+
+
 if __name__ == "__main__":
     print(report())
