@@ -1674,6 +1674,29 @@
    "msg_id": 79,
    "file_id": "BAACAgUAAxkDAANPazlQFUb-rOQZv5gz5TYoO0eRwo4AAtkuAALXGclV-EM3C3vq6NY9BA",
    "decided": "2027-01-02T19:36:29.018241+00:00"
+  },
+  "2701030051-adafruit-reed-door-sensor-flag": {
+   "id": "2701030051-adafruit-reed-door-sensor-flag",
+   "status": "pending",
+   "title": "How Does Your Laptop Know You Closed the Lid? #shorts",
+   "description": "From the laptop lid down to two metal reeds in glass: how a reed switch works.\nQuick test at the end: what would you answer?\nDesk and lamp models: Poly Haven (CC0).",
+   "hashtags": [
+    "engineering",
+    "electronics",
+    "howitworks",
+    "laptop",
+    "magnets",
+    "physics"
+   ],
+   "format": "how it works",
+   "topic": "studio:reed:laptop",
+   "facts": [],
+   "music": "Electro Softie.mp3",
+   "duration": 50.65,
+   "created": "2027-01-02T19:43:30.995153+00:00",
+   "posted": {},
+   "msg_id": 80,
+   "file_id": "BAACAgUAAxkDAANQazlTZjOhB1db0A_zAnnvQlZ7xKQAAt8uAALXGclVodH5sbJDQkI9BA"
   }
  },
  "slots_done": [
