@@ -1532,7 +1532,7 @@
   },
   "2701022358-ldr-gl5528-flag": {
    "id": "2701022358-ldr-gl5528-flag",
-   "status": "pending",
+   "status": "replaced",
    "title": "How Does a Street Light Know It's Dark? #shorts",
    "description": "From the street lamp down to the sensor: how a photoresistor turns darkness into a signal.\nQuick test at the end: what would you answer?\nStreet lamp model: Poly Haven (CC0).",
    "hashtags": [
@@ -1552,7 +1552,7 @@
    "posted": {},
    "msg_id": 73,
    "file_id": "BAACAgUAAxkDAANJazlGF0sm3zbYkepZmC21FS28KVsAArwuAALXGclVdxgWCozHAQo9BA",
-   "decided": null
+   "decided": "2027-01-02T19:10:33.580915+00:00"
   },
   "2701030010-tsop38238-flag": {
    "id": "2701030010-tsop38238-flag",
