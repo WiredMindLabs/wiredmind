@@ -391,7 +391,7 @@
   },
   "2701011940-2-tsop38238": {
    "id": "2701011940-2-tsop38238",
-   "status": "approved",
+   "status": "posted",
    "title": "How IR Receivers Decode TV Remotes #shorts",
    "description": "Learn how 38 kHz infrared receivers detect signals from TV remotes.\nHere is how the TSOP38238 sensor handles carrier frequencies and pinout.",
    "hashtags": [
@@ -433,6 +433,10 @@
     "youtube": {
      "url": "https://youtube.com/shorts/cMEcUfj0HI8",
      "at": "2027-01-02T16:00:16.765592+00:00"
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhtFF4ZvHrD/",
+     "at": "2027-01-02T19:00:55.571994+00:00"
     }
    },
    "msg_id": 16,
@@ -444,8 +448,8 @@
    },
    "retries": {
     "instagram": {
-     "n": 1,
-     "at": "2027-01-02T16:00:52.421577+00:00"
+     "n": 2,
+     "at": "2027-01-02T19:00:55.571994+00:00"
     }
    }
   },
@@ -1571,7 +1575,8 @@
    "created": "2027-01-02T18:59:59.320288+00:00",
    "posted": {},
    "msg_id": 74,
-   "file_id": "BAACAgUAAxkDAANKazlJMj9Ug5-0-BtbGvg-VUXzL08AAssuAALXGclVHjve9AwVCBk9BA"
+   "file_id": "BAACAgUAAxkDAANKazlJMj9Ug5-0-BtbGvg-VUXzL08AAssuAALXGclVHjve9AwVCBk9BA",
+   "decided": null
   }
  },
  "slots_done": [
