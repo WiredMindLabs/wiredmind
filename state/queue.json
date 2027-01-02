@@ -59,7 +59,8 @@
    "posted": {},
    "msg_id": 4,
    "file_id": "BAACAgUAAxkDAAMEazbCkVLFPCq4_PhGFnYHnVKoOEsAAqAkAALMQLFVFlH7rG9908o9BA",
-   "notes": "cancelled by owner: made before the follow/comment ending"
+   "notes": "cancelled by owner: made before the follow/comment ending",
+   "decided": null
   },
   "0003-space-shuttle": {
    "id": "0003-space-shuttle",
@@ -549,6 +550,257 @@
    "msg_id": 19,
    "file_id": "BAACAgUAAxkDAAMTaze7WaXHbPc3p8IaY-EkDDYEJZgAAjwkAALMQLlVJ8EXixGdzeE9BA",
    "decided": "2027-01-02T07:12:50.528717+00:00"
+  },
+  "2701021429-1-adafruit-sths34pf80": {
+   "id": "2701021429-1-adafruit-sths34pf80",
+   "status": "pending",
+   "title": "STHS34PF80 IR Sensor Explained #shorts",
+   "description": "How thermal presence sensing works on the STHS34PF80.\nLearn how it detects moving and still targets over I2C.",
+   "hashtags": [
+    "#electronics",
+    "#microcontroller",
+    "#sensors",
+    "#adafruit",
+    "#embedded",
+    "#iot"
+   ],
+   "format": "how it works",
+   "topic": "how:adafruit-sths34pf80",
+   "facts": [
+    {
+     "text": "Firefighters use thermography to see through smoke, to find persons, and to locate the base of a fire.",
+     "ref": "",
+     "source": "Wikipedia: Thermography"
+    },
+    {
+     "text": "An ST STHS34PF80 infrared presence and motion sensor that reaches up to 4 meters without a lens, on a STEMMA QT breakout.",
+     "ref": "",
+     "source": "IoT Visualized: STHS34PF80 IR presence and motion sensor (Adafruit, STEMMA QT)"
+    },
+    {
+     "text": "It detects stationary as well as moving objects, and can tell them apart (product page).",
+     "ref": "",
+     "source": "IoT Visualized notes on the STHS34PF80 IR presence and motion sensor (Adafruit, STEMMA QT)"
+    },
+    {
+     "text": "INT polarity and output type are set in software over I2C (guide).",
+     "ref": "",
+     "source": "IoT Visualized notes on the STHS34PF80 IR presence and motion sensor (Adafruit, STEMMA QT)"
+    }
+   ],
+   "music": "Hip Hop Driver.mp3",
+   "duration": 36.3,
+   "created": "2027-01-02T09:14:45.190304+00:00",
+   "posted": {},
+   "msg_id": 36,
+   "file_id": "BAACAgUAAxkDAAMkazjAB6pF0eTRFgABLlo_qirvTaKxAAK1LQAC1xnJVUTOuZ2SzWGmPQQ"
+  },
+  "2701021429-2-ingenuity": {
+   "id": "2701021429-2-ingenuity",
+   "status": "pending",
+   "title": "Ingenuity's 4-Gram Mars Antenna #shorts",
+   "description": "How NASA saved weight on the Mars helicopter radio antenna.\nIntegrated into the solar panel, it weighs just 4 grams.",
+   "hashtags": [
+    "ingenuity",
+    "mars",
+    "nasa",
+    "robotics",
+    "engineering"
+   ],
+   "format": "engineering",
+   "topic": "eng:ingenuity:s4",
+   "facts": [
+    {
+     "text": "The telecommunication system consists of two identical radios with monopole antennae for data exchange between the helicopter and rover.",
+     "ref": "story",
+     "source": "Wikipedia: Ingenuity (helicopter)",
+     "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+    },
+    {
+     "text": "The omnidirectional antenna is part of the helicopter's solar panel assembly and weighs 4 grams (0.14 oz).",
+     "ref": "story",
+     "source": "Wikipedia: Ingenuity (helicopter)",
+     "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+    },
+    {
+     "text": "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+     "ref": "context",
+     "source": "Wikipedia: Ingenuity (helicopter)",
+     "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+    }
+   ],
+   "music": "Future Setting C.mp3",
+   "duration": 35.01,
+   "created": "2027-01-02T09:13:08.810971+00:00",
+   "posted": {},
+   "msg_id": 34,
+   "file_id": "BAACAgUAAxkDAAMiazi_qXx35W0-xsqAPk9rciCZouoAArMtAALXGclVh0ZjbHyJTjU9BA"
+  },
+  "2701021429-3-adafruit-fan-5v-3368": {
+   "id": "2701021429-3-adafruit-fan-5v-3368",
+   "status": "pending",
+   "title": "How Miniature Cooling Fans Work #shorts",
+   "description": "Learn how miniature brushless fans work and how to power them safely.\nHere is what you need to know about wiring a 5V fan.",
+   "hashtags": [
+    "#electronics",
+    "#arduino",
+    "#makers",
+    "#diyelectronics",
+    "#hardware",
+    "#coolingfan"
+   ],
+   "format": "how it works",
+   "topic": "how:adafruit-fan-5v-3368",
+   "facts": [
+    {
+     "text": "The laptop may be placed on a cooler – somewhat like a tray with fans built in – to ensure adequate cooling.",
+     "ref": "",
+     "source": "Wikipedia: Computer fan"
+    },
+    {
+     "text": "A 30 x 30 x 8 mm brushless 5 V fan that draws 0.2 A: it has its own driver electronics, so it simply connects to 5 V and ground.",
+     "ref": "",
+     "source": "IoT Visualized: Adafruit miniature 5 V cooling fan 30 mm (3368)"
+    },
+    {
+     "text": "A fan with built-in electronics has a + and a -: wire it the right way round before powering it.",
+     "ref": "",
+     "source": "IoT Visualized notes on the Adafruit miniature 5 V cooling fan 30 mm (3368)"
+    },
+    {
+     "text": "0.2 A is fine from the Uno's 5 V pin when it is USB-powered, but never from a data pin; to switch it on and off use a transistor (for example 2n2222a-to18 on this site).",
+     "ref": "",
+     "source": "IoT Visualized notes on the Adafruit miniature 5 V cooling fan 30 mm (3368)"
+    }
+   ],
+   "music": "Electro Chill A.mp3",
+   "duration": 30.8,
+   "created": "2027-01-02T09:12:40.955047+00:00",
+   "posted": {},
+   "msg_id": 33,
+   "file_id": "BAACAgUAAxkDAAMhazi_ikHsl-cy2svfbZIDVplVOp4AArItAALXGclVpBGIqlxXmao9BA"
+  },
+  "2701021429-5-adafruit-pc-joystick-seesaw": {
+   "id": "2701021429-5-adafruit-pc-joystick-seesaw",
+   "status": "pending",
+   "title": "Read Classic Gameports Over I2C #shorts",
+   "description": "Connect vintage analog PC joysticks over I2C with an ATtiny816.\nAn onboard boost converter provides 5V for classic hardware.",
+   "hashtags": [
+    "#electronics",
+    "#retrogaming",
+    "#microcontroller",
+    "#adafruit",
+    "#i2c",
+    "#maker"
+   ],
+   "format": "how it works",
+   "topic": "how:adafruit-pc-joystick-seesaw",
+   "facts": [
+    {
+     "text": "Joysticks are often used to control video games, and usually have push-buttons whose state can be read by the computer.",
+     "ref": "",
+     "source": "Wikipedia: Joystick"
+    },
+    {
+     "text": "A DE-15 game-port socket for classic PC joysticks, read over I2C by an ATtiny816 running seesaw, with an on-board 5V boost for the joystick.",
+     "ref": "",
+     "source": "IoT Visualized: PC joystick to seesaw I2C adapter (Adafruit, STEMMA QT)"
+    },
+    {
+     "text": "Joysticks expect 5V; the board has an onboard 5V boost converter for them, so VIN can be 3V on a 3V microcontroller (guide).",
+     "ref": "",
+     "source": "IoT Visualized notes on the PC joystick to seesaw I2C adapter (Adafruit, STEMMA QT)"
+    },
+    {
+     "text": "The 5V LED lights from the boost converter; the red IRQ LED lights when an interrupt fires (guide).",
+     "ref": "",
+     "source": "IoT Visualized notes on the PC joystick to seesaw I2C adapter (Adafruit, STEMMA QT)"
+    }
+   ],
+   "music": "Future Setting C.mp3",
+   "duration": 32.03,
+   "created": "2027-01-02T09:12:23.232266+00:00",
+   "posted": {},
+   "msg_id": 32,
+   "file_id": "BAACAgUAAxkDAAMgazi_ee8QfYodDOUiLyKVsa_dvxwAAqotAALXGclV8o_vd9PotaA9BA"
+  },
+  "2701021429-6-hc-sr04": {
+   "id": "2701021429-6-hc-sr04",
+   "status": "pending",
+   "title": "HC-SR04 ECHO Pin 5 V Warning #shorts",
+   "description": "The HC-SR04 ECHO pin outputs 5 V.\nLearn how to use a voltage divider with 3.3 V boards.",
+   "hashtags": [
+    "#hcsr04",
+    "#esp32",
+    "#raspberrypi",
+    "#electronics",
+    "#microcontroller",
+    "#sensors"
+   ],
+   "format": "never do this",
+   "topic": "gotcha:hc-sr04:0",
+   "facts": [
+    {
+     "text": "ECHO outputs 5 V. Into an ESP32 or Pi it needs a divider, for example 1 kOhm then 2 kOhm to ground, read from the middle.",
+     "ref": "",
+     "source": "IoT Visualized notes on the HC-SR04"
+    },
+    {
+     "text": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+     "ref": "",
+     "source": "part summary"
+    }
+   ],
+   "music": "Electro Softie.mp3",
+   "duration": 30.96,
+   "created": "2027-01-02T09:12:08.060292+00:00",
+   "posted": {},
+   "msg_id": 31,
+   "file_id": "BAACAgUAAxkDAAMfazi_alJw7XRtvC0_XtIt3B6TRdwAAqktAALXGclV5IvLS_2GXdA9BA"
+  },
+  "2701021429-7-cmi-1295-0585t": {
+   "id": "2701021429-7-cmi-1295-0585t",
+   "status": "pending",
+   "title": "How 5V Magnetic Buzzers Work #shorts",
+   "description": "Discover how magnetic buzzer indicators create steady warning tones in household appliances.\nLearn their operating voltage range and current draw.",
+   "hashtags": [
+    "electronics",
+    "microcontroller",
+    "engineering",
+    "tech",
+    "hardware",
+    "maker"
+   ],
+   "format": "how it works",
+   "topic": "how:cmi-1295-0585t",
+   "facts": [
+    {
+     "text": "Microwave ovens and other household appliances",
+     "ref": "",
+     "source": "Wikipedia: Buzzer"
+    },
+    {
+     "text": "A 12 mm round buzzer with two pins. Give it its rated 5 V and it sounds a steady tone about 85 dB loud at 10 cm.",
+     "ref": "",
+     "source": "IoT Visualized: Magnetic buzzer indicator 5 V (CMI-1295-0585T)"
+    },
+    {
+     "text": "Keep the voltage in its 4 to 7 V range. Above it the current and loudness change; this is an indicator, not a sound source you can tune.",
+     "ref": "",
+     "source": "IoT Visualized notes on the Magnetic buzzer indicator 5 V (CMI-1295-0585T)"
+    },
+    {
+     "text": "A Uno pin is rated 40 mA and this part draws about 30 mA at 5 V. Use it alone on its pin, or switch it with a transistor for a louder or longer job.",
+     "ref": "",
+     "source": "IoT Visualized notes on the Magnetic buzzer indicator 5 V (CMI-1295-0585T)"
+    }
+   ],
+   "music": "Hip Hop Driver.mp3",
+   "duration": 30.76,
+   "created": "2027-01-02T09:13:33.435801+00:00",
+   "posted": {},
+   "msg_id": 35,
+   "file_id": "BAACAgUAAxkDAAMjazi_v_1OXS9cl2wrt89vWEBa_vsAArQtAALXGclVEhlw9CYVvzQ9BA"
   }
  },
  "slots_done": [
@@ -569,5 +821,6 @@
   413605626,
   413605627,
   413605628
- ]
+ ],
+ "report_sent": ""
 }
