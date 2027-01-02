@@ -718,7 +718,7 @@
   },
   "2701021429-5-adafruit-pc-joystick-seesaw": {
    "id": "2701021429-5-adafruit-pc-joystick-seesaw",
-   "status": "approved",
+   "status": "posted",
    "title": "Read Classic Gameports Over I2C #shorts",
    "description": "Connect vintage analog PC joysticks over I2C with an ATtiny816.\nAn onboard boost converter provides 5V for classic hardware.",
    "hashtags": [
@@ -756,7 +756,16 @@
    "music": "Future Setting C.mp3",
    "duration": 32.03,
    "created": "2027-01-02T09:12:23.232266+00:00",
-   "posted": {},
+   "posted": {
+    "youtube": {
+     "url": "https://youtube.com/shorts/6d-iklvzYvo",
+     "at": "2027-01-02T16:15:47.033906+00:00"
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhsyMWViI_i/",
+     "at": "2027-01-02T16:16:32.968348+00:00"
+    }
+   },
    "msg_id": 32,
    "file_id": "BAACAgUAAxkDAAMgazi_ee8QfYodDOUiLyKVsa_dvxwAAqotAALXGclV8o_vd9PotaA9BA",
    "decided": "2027-01-02T09:37:10.505795+00:00"
