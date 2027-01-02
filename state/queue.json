@@ -1164,7 +1164,7 @@
   },
   "2701021630-3-m5-atomic-poe-base": {
    "id": "2701021630-3-m5-atomic-poe-base",
-   "status": "pending",
+   "status": "approved",
    "title": "Can a Network Cable Charge a Laptop? #shorts",
    "description": "Power over Ethernet sends power through the network port.\nHigher power versions can even charge laptops.",
    "hashtags": [
@@ -1205,7 +1205,7 @@
    "posted": {},
    "msg_id": 55,
    "file_id": "BAACAgUAAxkDAAM3azja9DxQ_tK0IggB3Yp1XMkxfCoAAvAtAALXGclVQmt5sGjVamY9BA",
-   "decided": null
+   "decided": "2027-01-02T11:13:12.618908+00:00"
   },
   "2701021630-1-ingenuity": {
    "id": "2701021630-1-ingenuity",
@@ -1285,7 +1285,8 @@
   413605643,
   413605644,
   413605645,
-  413605646
+  413605646,
+  413605647
  ],
  "report_sent": "2027-01-02"
 }
