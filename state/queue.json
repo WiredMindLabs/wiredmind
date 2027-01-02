@@ -437,7 +437,7 @@
   },
   "2701011940-3-jwst": {
    "id": "2701011940-3-jwst",
-   "status": "approved",
+   "status": "posted",
    "title": "Aligning Space Mirrors to 10 Nanometers #shorts",
    "description": "How the James Webb Space Telescope adjusts its optics in deep space.\n132 motors work with wavefront sensing for extreme precision.",
    "hashtags": [
@@ -473,7 +473,16 @@
    "music": "Electro Chill A.mp3",
    "duration": 35.78,
    "created": "2027-01-01T14:30:10.281571+00:00",
-   "posted": {},
+   "posted": {
+    "youtube": {
+     "url": "https://youtube.com/shorts/nRZ5nAJ7mQY",
+     "at": "2027-01-02T11:00:31.091304+00:00"
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhsOHA9yjVn/",
+     "at": "2027-01-02T11:01:05.483477+00:00"
+    }
+   },
    "msg_id": 18,
    "file_id": "BAACAgUAAxkDAAMSaze4dQW8oHhGrNrpfFSL-fTou5wAAiokAALMQLlVLTgPqsFW-zs9BA",
    "decided": "2027-01-02T07:12:49.617060+00:00"
