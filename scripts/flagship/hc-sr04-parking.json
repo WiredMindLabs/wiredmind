@@ -635,10 +635,11 @@
      "at": 1.3,
      "wave": {
       "from": "tx",
-      "to": "rx",
-      "n": 10,
+      "to": "tx",
+      "n": 8,
       "speed": 9,
-      "color": "bad"
+      "color": "bad",
+      "spread": 20
      }
     },
     {

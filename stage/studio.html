@@ -10,7 +10,8 @@ body.wide,body.wide html{width:1920px;height:1080px}
 #stage{position:absolute;inset:0}#stage canvas{display:block}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,#05060acc 100%)}
 #wm{position:absolute;top:86px;right:64px;font:500 24px/1 'JetBrains Mono',monospace;color:var(--mut);opacity:.75}
-#code{position:absolute;left:64px;top:150px;right:64px;font:500 30px/1.55 'JetBrains Mono',monospace;color:#c9cdd8;white-space:pre}
+#code{position:absolute;left:48px;top:140px;max-width:984px;width:fit-content;padding:10px 16px;border-radius:12px;background:#05060ae0;font:500 30px/1.55 'JetBrains Mono',monospace;color:#c9cdd8;white-space:pre}
+#code:empty{display:none}
 #code .c{color:var(--mut)} #code .k{color:var(--ac)} #code .r{color:var(--bad)} #code .cur{display:inline-block;width:.55em;height:1.05em;background:var(--ac);vertical-align:-.15em}
 #cap{position:absolute;left:60px;right:60px;top:1655px;text-align:center;font:700 74px/1.12 Inter;letter-spacing:-.02em;text-shadow:0 4px 24px #000}
 #cap span{opacity:.98}#cap span.on{color:var(--ac)}
