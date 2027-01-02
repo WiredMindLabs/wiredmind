@@ -1,0 +1,124 @@
+{
+ "title": "Fix your HC SR04 code timeout #shorts",
+ "description": "Stop your distance sensor from locking up your loop.\nPass a proper timeout to pulseIn.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "arduino",
+  "coding",
+  "maker"
+ ],
+ "beats": [
+  {
+   "say": "Your code might freeze when your sensor misses an echo.",
+   "show": "Your code might freeze when your sensor misses an echo.",
+   "head": "<em>Freeze</em> fix",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "pulseIn waits up to 1 second by default if no echo returns.",
+   "show": "pulseIn waits up to 1 second by default if no echo returns.",
+   "head": "Default <em>wait</em>",
+   "cards": [
+    {
+     "k": "Timeout",
+     "v": "1 second",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Pass a timeout like 30000 microseconds to keep your loop running.",
+   "show": "Pass a timeout like 30000 us to keep your loop running.",
+   "head": "Custom <em>timeout</em>",
+   "cards": [
+    {
+     "k": "Custom",
+     "v": "30000 us",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This ultrasonic distance sensor chirps at 40 kHz.",
+   "show": "This ultrasonic distance sensor chirps at 40 kHz.",
+   "head": "Sensor <em>chirp</em>",
+   "cards": [
+    {
+     "k": "Frequency",
+     "v": "40 kHz",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "tx"
+   },
+   "end": false
+  },
+  {
+   "say": "It listens for the echo and gives you the round trip time.",
+   "show": "It listens for the echo and gives you the round trip time.",
+   "head": "Echo <em>time</em>",
+   "cam": {
+    "part": "rx"
+   },
+   "end": false
+  },
+  {
+   "say": "The range goes from 2 centimeters to 4 meters.",
+   "show": "The range goes from 2 cm to 4 m.",
+   "head": "Sensor <em>range</em>",
+   "cards": [
+    {
+     "k": "Range",
+     "v": "2 cm to 4 m",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Has pulseIn ever locked up your code? Tell me below. Follow for one every day.",
+   "show": "Has pulseIn ever locked up your code? Tell me below. Follow for one every day.",
+   "head": "Daily <em>tips</em>",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "never do this",
+ "part": "hc-sr04",
+ "topic": "gotcha:hc-sr04:3",
+ "source": "Handson Technology HC-SR04 user guide (PDF)",
+ "facts": [
+  {
+   "text": "pulseIn() waits up to 1 second by default if no echo comes back. Pass a timeout, such as 30000 us, so your loop keeps running.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR04"
+  },
+  {
+   "text": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+   "ref": "",
+   "source": "part summary"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021429-4-hc-sr04"
+}
