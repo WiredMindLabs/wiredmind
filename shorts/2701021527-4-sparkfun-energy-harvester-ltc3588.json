@@ -1,0 +1,123 @@
+{
+ "title": "How Can Walking Motion Power a Watch? #shorts",
+ "description": "Learn how energy harvesting turns motion into steady usable voltage.\nHere is how tiny power supply circuits manage kinetic energy.",
+ "hashtags": [
+  "#electronics",
+  "#energyharvesting",
+  "#maker",
+  "#hardware",
+  "#engineering"
+ ],
+ "beats": [
+  {
+   "say": "How can walking around keep an automatic watch powered?",
+   "show": "How can walking around keep an automatic watch powered?",
+   "head": "<em>Kinetic</em> Power",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Energy harvesters collect power from motion using a piezo element.",
+   "show": "Energy harvesters collect power from motion using a piezo element.",
+   "head": "Harvesting <em>Energy</em>",
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "This tiny chip takes 2.7 to 20 volts from piezos or solar cells.",
+   "show": "This tiny chip takes 2.7 to 20 V from piezos or solar cells.",
+   "cards": [
+    {
+     "k": "Input range",
+     "v": "2.7 to 20 V",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "VIN"
+   },
+   "end": false
+  },
+  {
+   "say": "It delivers a steady 3.3 volts by default for low-power loads.",
+   "show": "It delivers a steady 3.3 V by default for low-power loads.",
+   "cards": [
+    {
+     "k": "Default output",
+     "v": "3.3 V",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "VCC"
+   },
+   "end": false
+  },
+  {
+   "say": "Solder jumpers on pins D0 and D1 select voltages up to 3.6 volts.",
+   "show": "Solder jumpers on D0 and D1 select voltages up to 3.6 V.",
+   "head": "Selectable <em>Output</em>",
+   "cam": {
+    "pin": "D0"
+   },
+   "end": false
+  },
+  {
+   "say": "A shunt clamps input to 20 volts, but over 25 milliamps causes overheating.",
+   "show": "A shunt clamps input to 20 V, but over 25 mA causes overheating.",
+   "cards": [
+    {
+     "k": "Clamp limit",
+     "v": "25 mA",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you ever built an energy-harvesting project? Tell me below, and follow for more daily!",
+   "show": "Have you ever built an energy-harvesting project? Tell me below, and follow for more daily!",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "sparkfun-energy-harvester-ltc3588",
+ "topic": "how:sparkfun-energy-harvester-ltc3588",
+ "source": "SparkFun product 9946: Energy harvester  · Wikipedia",
+ "facts": [
+  {
+   "text": "Some wristwatches are powered by kinetic energy (called automatic watches) generated through movement of the arm when walking.",
+   "ref": "",
+   "source": "Wikipedia: Energy harvesting"
+  },
+  {
+   "text": "A nanopower energy-harvesting power supply: it collects charge from a piezo element or a solar cell and delivers a steady 3.3 V (by default) for a small low-power load.",
+   "ref": "",
+   "source": "IoT Visualized: Energy harvester breakout LTC3588 (SparkFun)"
+  },
+  {
+   "text": "The board comes set to 3.3 V output (product page). D0 and D1 are set by two solder jumpers; D0 and D1 must each be tied high to VIN2 or low to GND (datasheet).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Energy harvester breakout LTC3588 (SparkFun)"
+  },
+  {
+   "text": "The input is clamped to 20 V by a shunt, up to 25 mA, so a source that can supply more current will overheat it (datasheet).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Energy harvester breakout LTC3588 (SparkFun)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021527-4-sparkfun-energy-harvester-ltc3588"
+}

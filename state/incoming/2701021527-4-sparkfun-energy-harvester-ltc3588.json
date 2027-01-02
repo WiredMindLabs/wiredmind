@@ -1,0 +1,43 @@
+{
+ "id": "2701021527-4-sparkfun-energy-harvester-ltc3588",
+ "status": "pending",
+ "title": "How Can Walking Motion Power a Watch? #shorts",
+ "description": "Learn how energy harvesting turns motion into steady usable voltage.\nHere is how tiny power supply circuits manage kinetic energy.",
+ "hashtags": [
+  "#electronics",
+  "#energyharvesting",
+  "#maker",
+  "#hardware",
+  "#engineering"
+ ],
+ "format": "how it works",
+ "topic": "how:sparkfun-energy-harvester-ltc3588",
+ "facts": [
+  {
+   "text": "Some wristwatches are powered by kinetic energy (called automatic watches) generated through movement of the arm when walking.",
+   "ref": "",
+   "source": "Wikipedia: Energy harvesting"
+  },
+  {
+   "text": "A nanopower energy-harvesting power supply: it collects charge from a piezo element or a solar cell and delivers a steady 3.3 V (by default) for a small low-power load.",
+   "ref": "",
+   "source": "IoT Visualized: Energy harvester breakout LTC3588 (SparkFun)"
+  },
+  {
+   "text": "The board comes set to 3.3 V output (product page). D0 and D1 are set by two solder jumpers; D0 and D1 must each be tied high to VIN2 or low to GND (datasheet).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Energy harvester breakout LTC3588 (SparkFun)"
+  },
+  {
+   "text": "The input is clamped to 20 V by a shunt, up to 25 mA, so a source that can supply more current will overheat it (datasheet).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Energy harvester breakout LTC3588 (SparkFun)"
+  }
+ ],
+ "music": "Electro Chill E.mp3",
+ "duration": 36.35,
+ "created": "2027-01-02T10:12:33.526674+00:00",
+ "posted": {},
+ "msg_id": 49,
+ "file_id": "BAACAgUAAxkDAAMxazjNkyFA1trO1OREegABcqOHfvEfAALaLQAC1xnJVXybslJOA5RkPQQ"
+}
