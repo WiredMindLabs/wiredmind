@@ -38,6 +38,8 @@ Repository variables (Settings > Secrets and variables > Actions > Variables): `
 4. Preview stills locally (no upload): write a small spec like `shorts_local/test-saturn.json` and run `STILLS=1,5,9 python render.py shorts_local/<file>.json`, then look at `out/<id>/still_*.png`.
 5. Commit. Topics appear automatically (`eng:<id>:<angle>`; angles per kind are in `topics.py` `ANGLES`).
 
+**Find more everyday uses automatically**: `python uses_build.py` (Gemini names each part's Wikipedia article, picks everyday sentences, keeps only verbatim quotes that a judge confirms are true for that kind of part; progress is cached in `data/uses_cache.json`). Read the new entries and delete weak ones.
+
 **Add an everyday use ("how it works")**: add an entry to `data/uses.json` with a quote copied exactly from the Wikipedia article and its URL. Only parts that have a page on IoT Visualized.
 
 **Change how many shorts or when they post**: edit the `DAILY_COUNT` / `SLOTS` variables (no code change). YouTube API quota allows about 6 uploads a day.
