@@ -1,0 +1,487 @@
+{
+ "kind": "studio",
+ "part": "tsop38238",
+ "aspect": "9:16",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "world": {
+  "preset": "livingroom"
+ },
+ "format": "how it works",
+ "topic": "studio:tsop:remote",
+ "title": "How Does Your TV Know Which Button You Pressed? #shorts",
+ "description": "From the remote in your hand to the chip in the TV: how infrared remote control works.\nQuick test at the end: what would you answer?\nFurniture models: Poly Haven (CC0).",
+ "hashtags": [
+  "engineering",
+  "electronics",
+  "howitworks",
+  "tv",
+  "infrared",
+  "physics"
+ ],
+ "source": "Vishay TSOP382 datasheet · Wikipedia: Remote control",
+ "beats": [
+  {
+   "say": "How does your TV know which button you pressed?",
+   "show": "How does your TV know which button you pressed?",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": [
+       0,
+       12,
+       -12
+      ],
+      "dist": 74,
+      "az": -24,
+      "el": 14
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": [
+       0,
+       12,
+       -13
+      ],
+      "dist": 66,
+      "az": -20,
+      "el": 13
+     },
+     "dur": 3.2
+    },
+    {
+     "tv": {
+      "on": 1,
+      "ch": "1"
+     },
+     "dur": 0.6
+    },
+    {
+     "at": 1.3,
+     "press": {}
+    },
+    {
+     "at": 1.35,
+     "ir": {
+      "from": "remotetip",
+      "to": "tvsensor"
+     }
+    },
+    {
+     "at": 2.0,
+     "tv": {
+      "on": 1,
+      "ch": "2"
+     },
+     "dur": 0.01
+    }
+   ]
+  },
+  {
+   "say": "Remote controls send digitally coded pulses of infrared radiation.",
+   "show": "Remote controls send digitally coded pulses of infrared radiation.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "remote",
+      "dist": 13,
+      "az": 125,
+      "el": 22
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.8,
+     "press": {}
+    },
+    {
+     "at": 0.85,
+     "ir": {
+      "from": "remotetip",
+      "to": "tvsensor"
+     }
+    },
+    {
+     "at": 2.6,
+     "press": {}
+    },
+    {
+     "at": 2.65,
+     "ir": {
+      "from": "remotetip",
+      "to": "tvsensor",
+      "code": [
+       1,
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "at": 1.2,
+     "tag": {
+      "on": "remotetip",
+      "text": "infrared pulses",
+      "accent": true,
+      "side": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "On the TV, a receiver like this one catches them.",
+   "show": "On the TV, a receiver like this one catches them.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "tvsensor",
+      "dist": 30,
+      "az": -24,
+      "el": 10
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.3,
+     "press": {}
+    },
+    {
+     "at": 0.35,
+     "ir": {
+      "from": "remotetip",
+      "to": "tvsensor"
+     }
+    },
+    {
+     "at": 1.0,
+     "tag": {
+      "on": "tvsensor",
+      "text": "IR receiver",
+      "accent": true,
+      "side": -1
+     }
+    }
+   ]
+  },
+  {
+   "say": "Its dark dome is a filter. It passes infrared and blocks most visible light.",
+   "show": "Its dark dome is a filter. It passes infrared and blocks most visible light.",
+   "scene": "part",
+   "do": [
+    {
+     "cam": {
+      "target": "lens",
+      "dist": 30,
+      "az": 25,
+      "el": 15
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": "lens",
+      "dist": 24,
+      "az": 40,
+      "el": 12
+     },
+     "dur": 3
+    },
+    {
+     "at": 0.5,
+     "hl": "lens"
+    },
+    {
+     "at": 0.8,
+     "tag": {
+      "on": "lens",
+      "text": "IR filter dome",
+      "accent": true,
+      "side": 1
+     }
+    },
+    {
+     "at": 1.0,
+     "light": {
+      "on": "lens",
+      "level": 0.8,
+      "span": 3,
+      "color": "#8d7dff",
+      "electrons": false
+     },
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "say": "It only responds to infrared flashing at 38 kilohertz.",
+   "show": "It only responds to infrared flashing at 38 kHz.",
+   "scene": "part",
+   "do": [
+    {
+     "at": 0.2,
+     "scope": {
+      "signals": {
+       "IR light": [
+        [
+         "b4+0.6",
+         "b4+1.3"
+        ],
+        [
+         "b4+1.8",
+         "b4+2.2"
+        ],
+        [
+         "b5+0.5",
+         "b5+1.2"
+        ],
+        [
+         "b5+1.7",
+         "b5+2.0"
+        ],
+        [
+         "b6+0.4",
+         "b6+1.1"
+        ]
+       ],
+       "OUT": [
+        [
+         "b5+0.5",
+         "b5+1.2"
+        ],
+        [
+         "b5+1.7",
+         "b5+2.0"
+        ],
+        [
+         "b6+0.4",
+         "b6+1.1"
+        ]
+       ]
+      },
+      "styles": {
+       "IR light": "carrier",
+       "OUT": "activelow"
+      },
+      "window": "b7+0.5",
+      "accent": "OUT"
+     }
+    },
+    {
+     "at": 0.6,
+     "code": {
+      "line": "carrier  = 38 kHz"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Inside, a photodiode, an amplifier, a 38 kilohertz filter and a demodulator turn the bursts into clean digital pulses.",
+   "show": "Inside, a photodiode, an amplifier, a 38 kHz filter and a demodulator turn the bursts into clean digital pulses.",
+   "scene": "part",
+   "do": [
+    {
+     "hl": "chip"
+    },
+    {
+     "cam": {
+      "target": "chip",
+      "dist": 26,
+      "az": -25,
+      "el": 20
+     },
+     "dur": 2
+    },
+    {
+     "light": {
+      "on": "lens",
+      "level": 0,
+      "span": 3
+     },
+     "dur": 0.4
+    },
+    {
+     "at": 0.6,
+     "tag": {
+      "on": "chip",
+      "text": "receiver chip",
+      "accent": true,
+      "side": -1
+     }
+    },
+    {
+     "at": 2.0,
+     "code": {
+      "line": "bursts   -> clean pulses"
+     }
+    }
+   ]
+  },
+  {
+   "say": "The output goes low while a burst arrives. That is called active low.",
+   "show": "The output goes low while a burst arrives. That is called active low.",
+   "scene": "part",
+   "do": [
+    {
+     "hl": "OUT"
+    },
+    {
+     "cam": {
+      "target": [
+       0,
+       -6,
+       0
+      ],
+      "dist": 40,
+      "az": 15,
+      "el": 10
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.3,
+     "code": {
+      "line": "OUT      = LOW during a burst"
+     }
+    }
+   ]
+  },
+  {
+   "say": "That pattern of pulses is the code for the button you pressed.",
+   "show": "That pattern of pulses is the code for the button you pressed.",
+   "scene": "world",
+   "do": [
+    {
+     "scope": {
+      "show": false
+     }
+    },
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "hl": ""
+    },
+    {
+     "cam": {
+      "target": [
+       0,
+       11,
+       -8
+      ],
+      "dist": 80,
+      "az": -32,
+      "el": 17
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": [
+       0,
+       12,
+       -12
+      ],
+      "dist": 70,
+      "az": -24,
+      "el": 14
+     },
+     "dur": 3.4
+    },
+    {
+     "at": 0.4,
+     "press": {}
+    },
+    {
+     "at": 0.45,
+     "ir": {
+      "from": "remotetip",
+      "to": "tvsensor",
+      "code": [
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "at": 1.4,
+     "tv": {
+      "on": 1,
+      "ch": "3"
+     },
+     "dur": 0.01
+    }
+   ]
+  },
+  {
+   "say": "Sunlight and fluorescent lamps can jam it, so keep it pointed away from them.",
+   "show": "Sunlight and fluorescent lamps can jam it, so keep it pointed away from them.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "tv",
+      "dist": 40,
+      "az": 40,
+      "el": 14
+     },
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "Quick test. Your remote flashes at 40 kilohertz instead of 38. What happens? Drop your answer in the comments, and follow for more.",
+   "show": "Quick test. Your remote flashes at 40 kHz instead of 38. What happens? Drop your answer in the comments, and follow for more.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "room",
+      "dist": 80,
+      "az": 20,
+      "el": 18
+     },
+     "dur": 4
+    },
+    {
+     "at": 0.3,
+     "quiz": {
+      "q": "Your remote flashes at 40 kHz instead of 38. What happens?",
+      "options": [
+       "Nothing works at all",
+       "It works, but weaker, at short range",
+       "It works from further away",
+       "The TV switches off"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

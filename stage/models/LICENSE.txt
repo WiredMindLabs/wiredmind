@@ -1,4 +1,4 @@
 carconcept.glb: "Car Concept" from the Khronos glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept),
 licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Started from a public domain (CC0) model by Unity Fan on Sketchfab.
 Khronos logos and trademarks are excluded from the licence; the renderer hides the logo and licence-plate meshes.
-ph/: models from Poly Haven (https://polyhaven.com), CC0 (public domain): street_lamp_01 (Josh Dean), modular_street_seating (Stuart Attenborrow), fire_hydrant (Gonçalo Felício).
+ph/: models from Poly Haven (https://polyhaven.com), CC0 (public domain): street_lamp_01 (Josh Dean), modular_street_seating (Stuart Attenborrow), fire_hydrant (Gonçalo Felício), sofa_03 (Fran Calvente), modern_coffee_table_01 (Amin), potted_plant_01 (Rico Cilliers), modern_wooden_cabinet (Patrik Pangerl).

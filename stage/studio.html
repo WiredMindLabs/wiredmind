@@ -192,8 +192,9 @@ window.boot = async S => {
     const curb = new THREE.Mesh(new THREE.BoxGeometry(6, 2, 90), matte('#1f2330', .95)); curb.position.set(-67, 1, 0); world.sc.add(curb); }
   }
   if (preset === 'street') await buildStreet();
-  world.mid = preset === 'street' ? street.mid : new THREE.Vector3(-30, 6, 0);
-  world.find = n => { if (preset === 'street') return street.find(n); if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
+  if (preset === 'livingroom') await buildLivingRoom();
+  world.mid = preset === 'street' ? street.mid : preset === 'livingroom' ? street.mid : new THREE.Vector3(-30, 6, 0);
+  world.find = n => { if (preset === 'street' || preset === 'livingroom') return street.find(n); if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
     if (n === 'bumper') return new THREE.Vector3(world.carBox.min.x - .3, 5, 0).add(car.position);
     if (n === 'wall') return new THREE.Vector3(world.wall.position.x + 1, 4, 0); return null; };
 
@@ -254,6 +255,54 @@ window.boot = async S => {
   const trackBox = () => { const b = new THREE.Box3(); meshes.forEach(({ o, nm }) => { if (/cds|track/i.test(nm)) b.expandByObject(o); }); return b.isEmpty() ? null : b; };
   const trackTop = (name, fallback) => { const b = trackBox(); return b ? b.max.y : fallback; };
   const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+  // ---- LIVING ROOM preset: Poly Haven CC0 furniture; the flat TV and the remote are built here (plain geometry, like the real things)
+  async function buildLivingRoom() {
+    const prop = async (name, size, axis, pos, rotY) => { const g2 = await new Promise((ok, no) => new GLTFLoader().load(`models/ph/${name}/${name}.gltf`, ok, undefined, no));
+      const o = g2.scene; o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); o.rotation.y = rotY || 0; o.updateMatrixWorld(true);
+      let b2 = new THREE.Box3().setFromObject(o); o.scale.setScalar(size / b2.getSize(new THREE.Vector3())[axis]); o.updateMatrixWorld(true);
+      b2 = new THREE.Box3().setFromObject(o); o.position.set(pos[0] - (b2.min.x + b2.max.x) / 2, pos[1] - b2.min.y, pos[2] - (b2.min.z + b2.max.z) / 2); world.sc.add(o); o.updateMatrixWorld(true);
+      return new THREE.Box3().setFromObject(o); };
+    // room shell: warm dark floor, a back wall with soft light
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#1a1714', roughness: .55 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.sc.add(floor);
+    const wallM = new THREE.MeshStandardMaterial({ color: '#2a2d38', roughness: .9 });
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(400, 60), wallM); back.position.set(0, 30, -34); back.receiveShadow = true; world.sc.add(back);
+    const cab = await prop('modern_wooden_cabinet', 24.4, 'x', [0, 0, -29], 0);
+    // flat TV: 1.22 m x 0.70 m panel on a stand
+    const tv = new THREE.Group(); world.sc.add(tv);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(12.4, 7.2, .5), new THREE.MeshPhysicalMaterial({ color: '#0c0d10', roughness: .25, metalness: .6, clearcoat: 1 })); frame.castShadow = true; tv.add(frame);
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 576; const screenTex = new THREE.CanvasTexture(cv); screenTex.colorSpace = THREE.SRGBColorSpace;
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(12.0, 6.75), new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffffff', emissiveMap: screenTex, emissiveIntensity: 0, roughness: .2 })); screen.position.z = .26; tv.add(screen);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(4, .3, 2.2), frame.material); foot.position.set(0, -4.05, 0); tv.add(foot);
+    const neck = new THREE.Mesh(new THREE.BoxGeometry(.8, .9, .3), frame.material); neck.position.set(0, -3.6, -.1); tv.add(neck);
+    const irWin = new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 8), new THREE.MeshPhysicalMaterial({ color: '#2a0f18', roughness: .1, clearcoat: 1 })); irWin.position.set(4.6, -3.35, .28); tv.add(irWin);
+    tv.position.set(0, cab.max.y + 4.2, -29); tv.updateMatrixWorld(true);
+    const drawScreen = (ch, k) => { const c = cv.getContext('2d'), g = c.createLinearGradient(0, 0, 1024, 576);
+      const hue = (parseInt(ch || '1') * 47) % 360; g.addColorStop(0, `hsl(${hue},55%,22%)`); g.addColorStop(1, `hsl(${(hue + 60) % 360},60%,10%)`); c.fillStyle = g; c.fillRect(0, 0, 1024, 576);
+      c.fillStyle = 'rgba(255,255,255,.9)'; c.font = '700 64px Inter, sans-serif'; c.fillText('CH ' + (ch || '1'), 60, 110); screenTex.needsUpdate = true; };
+    await prop('sofa_03', 27, 'x', [0, 0, 32], Math.PI);
+    await prop('modern_coffee_table_01', 12, 'x', [0, 0, 14], 0);
+    await prop('potted_plant_01', 13, 'y', [-22, 0, -26], 0);
+    // a lamp-lit room: a warm practical light near the plant, cool fill from the TV side
+    const warm = new THREE.PointLight('#ffcf9a', 260, 90, 1.6); warm.position.set(-20, 18, -14); warm.castShadow = true; world.sc.add(warm);
+    // the remote: a slim rounded bar with a few buttons, held over the coffee table, pointing at the TV
+    const rem = new THREE.Group(); world.sc.add(rem);
+    const bodyG = new THREE.CapsuleGeometry(.42, 3.6, 6, 18); bodyG.rotateX(Math.PI / 2); bodyG.scale(1, .45, 1);
+    const body = new THREE.Mesh(bodyG, new THREE.MeshPhysicalMaterial({ color: '#15161b', roughness: .45, clearcoat: .6 })); body.castShadow = true; rem.add(body);
+    const btns = []; for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .08, 16), new THREE.MeshStandardMaterial({ color: '#3a3d48', emissive: '#8d7dff', emissiveIntensity: 0 }));
+      b.position.set((i % 2 ? .16 : -.16), .2, -.9 + Math.floor(i / 2) * .6); rem.add(b); btns.push(b); }
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(.18, 16, 8), new THREE.MeshPhysicalMaterial({ color: '#2a0f18', roughness: .1 })); tip.position.set(0, 0, -2.2); rem.add(tip);
+    rem.position.set(-3, 9, 18); rem.updateMatrixWorld(true);
+    const irW = irWin.getWorldPosition(new THREE.Vector3()); rem.lookAt(irW.clone().multiplyScalar(2).sub(rem.position)); rem.rotateY(Math.PI); rem.updateMatrixWorld(true);
+    const tipW = () => tip.getWorldPosition(new THREE.Vector3());
+    street.set = (on, night) => {};
+    street.tv = (on, ch, press) => { screen.material.emissiveIntensity = 1.2 * on; if (ch !== street._ch) { drawScreen(ch); street._ch = ch; } btns[1].material.emissiveIntensity = 2.5 * press; };
+    street.mid = new THREE.Vector3(0, 10, 0);
+    street.find = n => ({ tv: tv.getWorldPosition(new THREE.Vector3()), tvsensor: irW.clone(), remote: rem.getWorldPosition(new THREE.Vector3()), remotetip: tipW(),
+      sofa: new THREE.Vector3(0, 6, 32), room: new THREE.Vector3(0, 10, 0) })[n] || null;
+    street.isRoom = true;
+    drawScreen('1');
+  }
   const scenes = { part, world };
   // ---- cinematic post: depth of field on the camera's target, bloom on lights, vignette + film grain + slight lens fringe
   const PR = S.fast ? 1 : 1.5, composer = new EffectComposer(r); composer.setPixelRatio(PR); composer.setSize(W, H);
@@ -307,6 +356,8 @@ window.boot = async S => {
       const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationAxis(w.axle, ang)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
       new THREE.Matrix4().copy(par.matrixWorld).invert().multiply(R).multiply(restW).decompose(w.o.position, w.o.quaternion, w.o.scale); });
     if (street.set) street.set(tween(t, 'lamp', 'world', v => v.on, 0), tween(t, 'sky', 'world', v => v.night, 0));
+    if (street.tv) { const tc = last(t, 'tv', 'world'), pr = last(t, 'press', 'world'), pk2 = pr ? clamp(1 - Math.abs(t - pr.t0 - .25) / .35) : 0;
+      street.tv(tween(t, 'tv', 'world', v => v.on ?? 1, 0), tc ? String(tc.v.ch || '1') : '1', pk2); }
     const wallY = tween(t, 'wall', 'part', v => v.y, 70); part.wall.position.set(mid.x, wallY, mid.z);
     const wShow = last(t, 'wall', 'part') ? 1 : 0; part.wall.visible = !!wShow;
 
@@ -356,21 +407,29 @@ window.boot = async S => {
         const parts = outK > 0 ? runs(arc(src, axO, sideO, Math.max(.4, sDist), half, 60)).map(p => [p, outK]) : [];
         if (dst && sDist > goM - 2) parts.push(...runs(arc(img, axR, sideR, sDist, half, 60)).map(p => [p, 1]));   // the echo, heading for the receiver
         for (const [pts, k] of parts) { if (pts.length < 2) continue;
-          const l = getArc(SC, used++); setPts(l, pts.flatMap(q => [q.x, q.y, q.z])); l.material.color.copy(color); l.material.opacity = clamp(fade * k); l.visible = true; }
+          const l = getArc(SC, used++); l.material.linewidth = 3; setPts(l, pts.flatMap(q => [q.x, q.y, q.z])); l.material.color.copy(color); l.material.opacity = clamp(fade * k); l.visible = true; }
       }
     }
+    // infrared packets: coded bursts of short dashes flying from the remote to the receiver
+    for (const c of upto(t, 'ir', sn)) { const v = c.v, a0 = P(v.from || 'remotetip'), b0 = P(v.to || 'tvsensor'), dirv = b0.clone().sub(a0), L = dirv.length(); dirv.normalize();
+      const speed = v.speed ?? 50, code = v.code || [1, 0, 1, 1, 0, 1, 0, 0, 1, 1], dash = v.dash ?? 2.2, gapL = v.gapLen ?? 1.4, until = v.until != null ? tl[c.beat].start + v.until : Infinity;
+      if (t > until + L / speed) continue;
+      code.forEach((bit, i) => { if (!bit) return; const emitT = c.t0 + i * (dash + gapL) / speed; if (emitT > until) return; const d0 = (t - emitT) * speed; if (d0 < 0 || d0 - dash > L) return;
+        const s0 = clamp(d0 - dash, 0, L), s1 = clamp(d0, 0, L); if (s1 - s0 < .05) return;
+        const l = getArc(SC, used++); const p0 = a0.clone().addScaledVector(dirv, s0), p1 = a0.clone().addScaledVector(dirv, s1);
+        setPts(l, [p0.x, p0.y, p0.z, p1.x, p1.y, p1.z]); l.material.color.copy(AC); l.material.opacity = .95; l.material.linewidth = 6; l.visible = true; }); }
     // light falling on the sensor: photon streaks land on the track; electrons appear on it in proportion to the light
     const lit = tween(t, 'light', 'part', v => v.level, 0), lc = last(t, 'light', 'part');
     electrons.visible = false;
     if (sn === 'part' && lc) { const tr = P(lc.v.on || 'track'), span = lc.v.span ?? 8, nP = Math.round(lit * 14);
       const surf = trackTop(lc.v.on || 'track', tr.y), fall = span * 2.2, streak = span * .22;     // everything sized to the part, never to the street
       for (let i = 0; i < nP; i++) { const ph = (t * .9 + rnd(i)) % 1, x = tr.x + (rnd(i + 7) - .5) * span * 1.4, z = tr.z + (rnd(i + 13) - .5) * span * 1.4;
-        const y = surf + (1 - ph) * fall, l = getArc(SC, used++); setPts(l, [x, y + streak, z, x, y, z]); l.material.color.set('#ffe2b0'); l.material.opacity = Math.min(1, ph * 4) * .9 * (ph < .97 ? 1 : 0); l.visible = true; }
+        const y = surf + (1 - ph) * fall, l = getArc(SC, used++); l.material.linewidth = 3; setPts(l, [x, y + streak, z, x, y, z]); l.material.color.set(lc.v.color || '#ffe2b0'); l.material.opacity = Math.min(1, ph * 4) * .9 * (ph < .97 ? 1 : 0); l.visible = true; }
       const nE = Math.round(lit * eMax), pa = eGeo.attributes.position;
       const tb = trackBox(), cx0 = tb ? (tb.min.x + tb.max.x) / 2 : tr.x, cz0 = tb ? (tb.min.z + tb.max.z) / 2 : tr.z, rad = tb ? Math.min(tb.max.x - tb.min.x, tb.max.z - tb.min.z) * .42 : span * .4;
       for (let i = 0; i < eMax; i++) { const j = i < nE ? 1 : 0, w = t * 2 + rnd(i) * 6.28, a = rnd(i + 3) * 6.283, r = rad * Math.sqrt(rnd(i + 5));
         pa.setXYZ(i, cx0 + Math.cos(a) * r + Math.sin(w) * rad * .04, j ? surf + rad * .03 : -999, cz0 + Math.sin(a) * r + Math.cos(w) * rad * .04); }
-      pa.needsUpdate = true; electrons.visible = nE > 0; }
+      pa.needsUpdate = true; electrons.visible = nE > 0 && lc.v.electrons !== false; }
     for (const sc of Object.values(scenes)) sc.pool.forEach((l, i) => l.visible = sc === SC && i < used);
 
     // measuring cone (close-up)
@@ -452,9 +511,12 @@ window.boot = async S => {
       let svg = `<svg viewBox="0 0 ${Wp} 250">`;
       names.forEach((nm, ri) => { const y0 = ri * rowH + rowH * .8, y1 = ri * rowH + rowH * .25, highs = sigs[nm];
         svg += `<text x="0" y="${y0}" fill="#7d8396" font-family="JetBrains Mono" font-size="24">${nm}</text><line x1="130" y1="${y0}" x2="${Wp - 10}" y2="${y0}" stroke="#262a3d" stroke-width="2"/>`;
-        let dp = `M 130 ${y0}`, hi = false;
-        highs.forEach(([a, bb]) => { if (a > el2) return; dp += ` L ${xAt(a)} ${y0} L ${xAt(a)} ${y1}`; if (bb <= el2) dp += ` L ${xAt(bb)} ${y1} L ${xAt(bb)} ${y0}`; else hi = true; });
-        dp += ` L ${xAt(el2)} ${hi ? y1 : y0}`;
+        const sty = (scp.v.styles || {})[nm] || '', inv = sty === 'activelow', Yb = inv ? y1 : y0, Ya = inv ? y0 : y1;     // active-low: rests high, dips during each interval
+        let dp = `M 130 ${Yb}`, hi = false;
+        highs.forEach(([a, bb]) => { if (a > el2) return; dp += ` L ${xAt(a)} ${Yb} L ${xAt(a)} ${Ya}`; if (bb <= el2) dp += ` L ${xAt(bb)} ${Ya} L ${xAt(bb)} ${Yb}`; else hi = true; });
+        dp += ` L ${xAt(el2)} ${hi ? Ya : Yb}`;
+        if (sty === 'carrier') { dp = `M 130 ${y0} L ${xAt(el2)} ${y0}`; highs.forEach(([a, bb]) => { if (a > el2) return; const e = Math.min(bb, el2), n = Math.max(2, Math.round((xAt(e) - xAt(a)) / 7));
+          for (let k = 0; k < n; k++) { const x = xAt(a) + (xAt(e) - xAt(a)) * k / n; dp += ` M ${x} ${y0} L ${x} ${y1}`; } }); }
         svg += `<path d="${dp}" fill="none" stroke="${nm === scp.v.accent ? '#8d7dff' : '#f2f3f7'}" stroke-width="4" stroke-linejoin="round"/>`;
         marks.filter(mk => mk.sig === nm && mk.at <= el2).forEach(mk => {
           svg += `<line x1="${xAt(mk.from)}" y1="${y1 - 16}" x2="${xAt(mk.to)}" y2="${y1 - 16}" stroke="#8d7dff" stroke-width="2"/><text x="${(xAt(mk.from) + xAt(mk.to)) / 2}" y="${y1 - 26}" fill="#8d7dff" font-family="JetBrains Mono" font-size="24" text-anchor="middle">${esc(mk.text)}</text>`; }); });
