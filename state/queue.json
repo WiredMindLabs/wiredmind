@@ -1556,7 +1556,7 @@
   },
   "2701030010-tsop38238-flag": {
    "id": "2701030010-tsop38238-flag",
-   "status": "pending",
+   "status": "approved",
    "title": "How Does Your TV Know Which Button You Pressed? #shorts",
    "description": "From the remote in your hand to the chip in the TV: how infrared remote control works.\nQuick test at the end: what would you answer?\nFurniture models: Poly Haven (CC0).",
    "hashtags": [
@@ -1576,7 +1576,7 @@
    "posted": {},
    "msg_id": 74,
    "file_id": "BAACAgUAAxkDAANKazlJMj9Ug5-0-BtbGvg-VUXzL08AAssuAALXGclVHjve9AwVCBk9BA",
-   "decided": null
+   "decided": "2027-01-02T19:08:27.312983+00:00"
   },
   "2701030019-mpu6050-flag": {
    "id": "2701030019-mpu6050-flag",
@@ -1657,7 +1657,8 @@
   413605661,
   413605662,
   413605663,
-  413605664
+  413605664,
+  413605666
  ],
  "report_sent": "2027-01-02"
 }
