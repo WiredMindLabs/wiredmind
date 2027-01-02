@@ -122,6 +122,19 @@ window.boot = async S => {
     fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; world.sc.add(fl);
     const gg = grid(2000, 100, '#2a2f44', '#141724', .28); gg.position.y = .05; world.sc.add(gg); }
   // the car: "Car Concept" (Khronos glTF sample assets, CC-BY 4.0, from a CC0 model by Unity Fan), pearl paint, logos removed
+  const axleOf = obj => { const pts = []; obj.updateMatrixWorld(true);
+    obj.traverse(o => { if (!o.isMesh) return; const pa = o.geometry.attributes.position, step = Math.max(1, Math.floor(pa.count / 1500));
+      for (let i = 0; i < pa.count; i += step) pts.push(new THREE.Vector3().fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld)); });
+    const mu = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(pts.length);
+    const C = [[0,0,0],[0,0,0],[0,0,0]]; pts.forEach(p => { const d = [p.x - mu.x, p.y - mu.y, p.z - mu.z]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i][j] += d[i] * d[j]; });
+    let V = [[1,0,0],[0,1,0],[0,0,1]];
+    for (let sweep = 0; sweep < 30; sweep++) for (let p = 0; p < 2; p++) for (let q = p + 1; q < 3; q++) {
+      if (Math.abs(C[p][q]) < 1e-9) continue; const th = .5 * Math.atan2(2 * C[p][q], C[q][q] - C[p][p]), c = Math.cos(th), s2 = Math.sin(th);
+      for (let k = 0; k < 3; k++) { const a = C[k][p], b = C[k][q]; C[k][p] = c * a - s2 * b; C[k][q] = s2 * a + c * b; }
+      for (let k = 0; k < 3; k++) { const a = C[p][k], b = C[q][k]; C[p][k] = c * a - s2 * b; C[q][k] = s2 * a + c * b; }
+      for (let k = 0; k < 3; k++) { const a = V[k][p], b = V[k][q]; V[k][p] = c * a - s2 * b; V[k][q] = s2 * a + c * b; } }
+    const i = [0, 1, 2].reduce((m, k) => C[k][k] < C[m][m] ? k : m, 0), ax = new THREE.Vector3(V[0][i], V[1][i], V[2][i]).normalize();
+    return ax.z < 0 ? ax.negate() : ax; };
   const car = new THREE.Group(); world.sc.add(car);
   const wheels = [];
   { const cg = await new Promise((ok, no) => new GLTFLoader().load('models/carconcept.glb', ok, undefined, no));
@@ -141,15 +154,21 @@ window.boot = async S => {
     cm.updateMatrixWorld(true);
     const hood = cm.getObjectByName('BodyHood'), rear = cm.getObjectByName('BodyRearPanelsColor1');
     const hv = new THREE.Box3().setFromObject(hood).getCenter(new THREE.Vector3()), rv = new THREE.Box3().setFromObject(rear).getCenter(new THREE.Vector3());
-    const pivot = new THREE.Group(); pivot.add(cm); pivot.rotation.y = -Math.atan2(-(hv.z - rv.z), hv.x - rv.x) + Math.PI;      // rear toward -x (the wall): it reverses in
-    pivot.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(pivot); sz = bb.getSize(new THREE.Vector3());
+    const pivot = new THREE.Group(); pivot.add(cm); pivot.rotation.y = -Math.atan2(-(hv.z - rv.z), hv.x - rv.x);
+    pivot.updateMatrixWorld(true);
+    { const hx = new THREE.Box3().setFromObject(hood).getCenter(new THREE.Vector3()).x, rx2 = new THREE.Box3().setFromObject(rear).getCenter(new THREE.Vector3()).x;
+      if (hx < rx2) { pivot.rotation.y += Math.PI; pivot.updateMatrixWorld(true); } }     // measured, not guessed: hood toward +x, rear toward the wall at -x
+    bb = new THREE.Box3().setFromObject(pivot); sz = bb.getSize(new THREE.Vector3());
     const k = 44 / sz.x; pivot.scale.setScalar(k); pivot.updateMatrixWorld(true);
     bb = new THREE.Box3().setFromObject(pivot); const c = bb.getCenter(new THREE.Vector3());
     pivot.position.set(-c.x, -bb.min.y, -c.z); car.add(pivot); car.updateMatrixWorld(true);
     world.carBox = new THREE.Box3().setFromObject(car);
+    // wheels: rim, tyre and disc turn about the rim's own centre; the brake caliper stays put, like on a real car
     ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'].forEach(n => { const w = cm.getObjectByName(n); if (!w) return;
-      const wb = new THREE.Box3().setFromObject(w), ctr = wb.getCenter(new THREE.Vector3()).sub(car.position), rad = wb.getSize(new THREE.Vector3()).y / 2;
-      wheels.push({ o: w, ctrLocal: ctr, rad, rest: w.matrix.clone() }); }); }
+      const rim = w.children.find(c => /Rim/.test(c.name)) || w, rb = new THREE.Box3().setFromObject(rim);
+      const ctr = rb.getCenter(new THREE.Vector3()).sub(car.position), rad = new THREE.Box3().setFromObject(w).getSize(new THREE.Vector3()).y / 2;
+      const axle = axleOf(rim);       // the real axle direction (front wheels are steered, so it is not simply across the car)
+      w.children.filter(c => !/BrakePad/.test(c.name)).forEach(c => wheels.push({ o: c, ctrLocal: ctr, rad, axle, rest: c.matrix.clone() })); }); }
   world.wall = new THREE.Group(); world.sc.add(world.wall);
   { const w = new THREE.Mesh(new THREE.BoxGeometry(2, 40, 90), matte('#454b5e', .9)); w.position.y = 20; world.wall.add(w);
     const top = mkLine(world.sc, [new THREE.Vector3(1.05, 40, -45), new THREE.Vector3(1.05, 40, 45), new THREE.Vector3(1.05, 0, 45), new THREE.Vector3(1.05, 0, -45), new THREE.Vector3(1.05, 40, -45)], INK, 2); world.sc.remove(top); world.wall.add(top);
@@ -214,7 +233,7 @@ window.boot = async S => {
     car.position.x = tween(t, 'drive', 'world', v => v.x, 30); car.updateMatrixWorld(true);
     wheels.forEach(w => { const par = w.o.parent, c = w.ctrLocal.clone().add(car.position), ang = -(car.position.x - 30) / w.rad;
       const restW = new THREE.Matrix4().multiplyMatrices(par.matrixWorld, w.rest);
-      const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationZ(ang)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
+      const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationAxis(w.axle, ang)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
       new THREE.Matrix4().copy(par.matrixWorld).invert().multiply(R).multiply(restW).decompose(w.o.position, w.o.quaternion, w.o.scale); });
     const wallY = tween(t, 'wall', 'part', v => v.y, 70); part.wall.position.set(mid.x, wallY, mid.z);
     const wShow = last(t, 'wall', 'part') ? 1 : 0; part.wall.visible = !!wShow;

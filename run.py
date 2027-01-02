@@ -157,11 +157,11 @@ def flag_prep(path):
     print(spec["id"])
 
 
-def flag_send(sid):
+def flag_send(sid, replaces=""):
     """Flagship render, last step: send the stitched video for review and mark its topic used."""
     import topics
     out = HERE / "out" / sid; spec = json.loads((out / "spec.json").read_text(encoding="utf-8"))
-    review.send(out); topics.mark_used(spec["topic"])
+    review.send(out, replaces=replaces or None); topics.mark_used(spec["topic"])
 
 
 def merge_queue(mine, theirs):
@@ -266,6 +266,6 @@ def slot_check():
 if __name__ == "__main__":
     {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick, "long": produce_long,
      "longfile": lambda: long_from_file(sys.argv[2]),
-     "flagprep": lambda: flag_prep(sys.argv[2]), "flagsend": lambda: flag_send(sys.argv[2]),
+     "flagprep": lambda: flag_prep(sys.argv[2]), "flagsend": lambda: flag_send(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ""),
      "plan": lambda: plan(sys.argv[2] if len(sys.argv) > 2 else "auto"),
      "make": lambda: make_job(*sys.argv[2:6])}[sys.argv[1]]()

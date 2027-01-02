@@ -6,6 +6,7 @@ on:
     inputs:
       file: {description: "finished script, e.g. scripts/flagship/hc-sr04-parking.json", required: true}
       chunks: {description: "parallel machines", default: "8"}
+      replaces: {description: "queue id of the short this remakes (optional)", default: ""}
 permissions: {contents: write}
 concurrency: {group: flagship, cancel-in-progress: false}
 env:
@@ -87,7 +88,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python render.py "out/${{ needs.prep.outputs.id }}/spec.json"
-          python run.py flagsend "${{ needs.prep.outputs.id }}"
+          python run.py flagsend "${{ needs.prep.outputs.id }}" "${{ github.event.inputs.replaces }}"
       - name: Report failure to Telegram
         if: failure()
         env:
