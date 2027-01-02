@@ -1389,7 +1389,8 @@
    "posted": {},
    "msg_id": 63,
    "file_id": "BAACAgUAAxkDAAM_azkcrQ6DBrs6vkvX59Ucv41JmpMAApguAALXGclVZu3tAvlQGRQ9BA",
-   "decided": "2027-01-02T16:00:07.550449+00:00"
+   "decided": "2027-01-02T16:00:07.550449+00:00",
+   "notes": "Bro again the same mistake tyres are weird as heck and rotating weirdly and car is going towards wall in forward direction not reversing towards it, if u can't use this then change car else learn how to correct it"
   }
  },
  "slots_done": [
@@ -1435,7 +1436,8 @@
   413605650,
   413605651,
   413605652,
-  413605653
+  413605653,
+  413605654
  ],
  "report_sent": "2027-01-02"
 }
