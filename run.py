@@ -117,20 +117,20 @@ def merge_queue(mine, theirs):
     out = dict(theirs); out.update({k: v for k, v in mine.items() if k not in ("shorts", "slots_done", "seen", "report_sent")})
     out["slots_done"] = sorted(set(theirs.get("slots_done", [])) | set(mine.get("slots_done", [])))[-60:]
     out["seen"] = sorted(set(theirs.get("seen", [])) | set(mine.get("seen", [])))[-300:]
-    out["report_sent"] = max(theirs.get("report_sent", ""), mine.get("report_sent", ""))
+    out["report_sent"] = max(theirs.get("report_sent") or "", mine.get("report_sent") or "")
     shorts = dict(theirs.get("shorts", {}))
     for k, v in mine.get("shorts", {}).items():
         t = shorts.get(k)
         if not t: shorts[k] = v; continue
         m = dict(t); m.update(v)
         m["posted"] = {**t.get("posted", {}), **v.get("posted", {})}
-        later = v if v.get("decided", "") >= t.get("decided", "") else t
+        later = v if (v.get("decided") or "") >= (t.get("decided") or "") else t
         m["status"] = "posted" if "posted" in (t["status"], v["status"]) else later["status"]
         m["decided"] = later.get("decided", m.get("decided"))
         r = {}
         for p in set(t.get("retries", {})) | set(v.get("retries", {})):
             a, b = t.get("retries", {}).get(p, {}), v.get("retries", {}).get(p, {})
-            r[p] = a if a.get("n", 0) >= b.get("n", 0) else b
+            r[p] = a if (a.get("n") or 0) >= (b.get("n") or 0) else b
         if r: m["retries"] = r
         shorts[k] = m
     out["shorts"] = shorts
@@ -169,8 +169,12 @@ def tick(minutes=None):
     minutes = float(minutes if minutes is not None else os.environ.get("TICK_MINUTES", 0))
     end = time.time() + minutes * 60
     while True:
-        if review.poll(wait=25 if minutes else 0): push_state()
-        slot_check(); push_state()
+        try:
+            if review.poll(wait=25 if minutes else 0): push_state()
+        except Exception: traceback.print_exc(); time.sleep(10)
+        try:
+            slot_check(); push_state()
+        except Exception: traceback.print_exc()
         try:
             daily_report()
         except Exception as e: print("daily_report:", e)
