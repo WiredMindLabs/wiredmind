@@ -1525,6 +1525,29 @@
    "msg_id": 72,
    "file_id": "BAACAgUAAxkDAANIazk9Sh5MhqD-XQRRCIznlZudFiwAArMuAALXGclVr1GJ-CDXpxA9BA",
    "decided": null
+  },
+  "2701022358-ldr-gl5528-flag": {
+   "id": "2701022358-ldr-gl5528-flag",
+   "status": "pending",
+   "title": "How Does a Street Light Know It's Dark? #shorts",
+   "description": "From the street lamp down to the sensor: how a photoresistor turns darkness into a signal.\nQuick test at the end: what would you answer?\nStreet lamp model: Poly Haven (CC0).",
+   "hashtags": [
+    "engineering",
+    "electronics",
+    "howitworks",
+    "streetlight",
+    "sensors",
+    "physics"
+   ],
+   "format": "how it works",
+   "topic": "studio:ldr:streetlight",
+   "facts": [],
+   "music": "Future Setting A.mp3",
+   "duration": 52.29,
+   "created": "2027-01-02T18:46:42.472034+00:00",
+   "posted": {},
+   "msg_id": 73,
+   "file_id": "BAACAgUAAxkDAANJazlGF0sm3zbYkepZmC21FS28KVsAArwuAALXGclVdxgWCozHAQo9BA"
   }
  },
  "slots_done": [
