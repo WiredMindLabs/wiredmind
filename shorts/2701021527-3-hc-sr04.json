@@ -1,0 +1,114 @@
+{
+ "title": "HC-SR04 Close Range Traps #shorts",
+ "description": "Why your ultrasonic sensor gives bad readings at short distances.\nLearn the minimum reliable range for the HC-SR04.",
+ "hashtags": [
+  "#hcsr04",
+  "#arduino",
+  "#microcontroller",
+  "#robotics",
+  "#electronics",
+  "#sensors"
+ ],
+ "beats": [
+  {
+   "say": "Don't use the HC-SR04 sensor closer than 2 centimeters.",
+   "show": "Don't use the HC-SR04 sensor closer than 2 cm.",
+   "head": "Avoid <em>close range</em>",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This module is an ultrasonic distance sensor that measures from 2 centimeters to 4 meters.",
+   "show": "This module is an ultrasonic distance sensor that measures from 2 cm to 4 m.",
+   "cards": [
+    {
+     "k": "Range",
+     "v": "2 cm to 4 m",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "It chirps sound pulses at 40 kilohertz using this transmitter.",
+   "show": "It chirps sound pulses at 40 kHz using this transmitter.",
+   "head": "<em>Chirps</em> sound",
+   "cards": [
+    {
+     "k": "Frequency",
+     "v": "40 kHz",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "tx"
+   },
+   "end": false
+  },
+  {
+   "say": "Then it listens for the returning echo with this receiver.",
+   "show": "Then it listens for the returning echo with this receiver.",
+   "cam": {
+    "part": "rx"
+   },
+   "end": false
+  },
+  {
+   "say": "Below 2 centimeters, your readings become totally unreliable.",
+   "show": "Below 2 cm, your readings become totally unreliable.",
+   "head": "<em>Unreliable</em> data",
+   "cards": [
+    {
+     "k": "Min range",
+     "v": "2 cm",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "part": "tx"
+   },
+   "end": false
+  },
+  {
+   "say": "The echo arrives while the transmitter is still ringing.",
+   "show": "The echo arrives while the transmitter is still ringing.",
+   "cam": {
+    "part": "chips"
+   },
+   "end": false
+  },
+  {
+   "say": "Have bad ultrasonic readings ever tricked your code? Tell me below and follow for one tip every day.",
+   "show": "Have bad ultrasonic readings ever tricked your code? Tell me below and follow for one tip every day.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "never do this",
+ "part": "hc-sr04",
+ "topic": "gotcha:hc-sr04:4",
+ "source": "Handson Technology HC-SR04 user guide (PDF)",
+ "facts": [
+  {
+   "text": "Readings closer than about 2 cm are unreliable: the echo arrives while the transmitter is still ringing.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR04"
+  },
+  {
+   "text": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+   "ref": "",
+   "source": "part summary"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021527-3-hc-sr04"
+}
