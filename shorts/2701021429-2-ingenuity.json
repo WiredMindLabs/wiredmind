@@ -1,0 +1,187 @@
+{
+ "title": "Ingenuity's 4-Gram Mars Antenna #shorts",
+ "description": "How NASA saved weight on the Mars helicopter radio antenna.\nIntegrated into the solar panel, it weighs just 4 grams.",
+ "hashtags": [
+  "ingenuity",
+  "mars",
+  "nasa",
+  "robotics",
+  "engineering"
+ ],
+ "beats": [
+  {
+   "say": "How light is a radio antenna built for Mars?",
+   "show": "How light is a radio antenna built for Mars?",
+   "head": "<em>Mars</em> Antenna",
+   "cards": [],
+   "do": [
+    {
+     "env": "studio"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 20,
+      "el": 10
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The autonomous Ingenuity helicopter operated on Mars from 2021 to 2024.",
+   "show": "The autonomous Ingenuity helicopter operated on Mars from 2021 to 2024.",
+   "head": "Mission <em>Timeline</em>",
+   "cards": [
+    {
+     "k": "Years active",
+     "v": "2021 to 2024",
+     "tone": ""
+    }
+   ],
+   "do": [
+    {
+     "spin": {
+      "group": "rotor_top",
+      "axis": "y",
+      "rpm": 60
+     }
+    },
+    {
+     "spin": {
+      "group": "rotor_bottom",
+      "axis": "y",
+      "rpm": -60
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Its telecommunication system uses two identical radios with monopole antennae.",
+   "show": "Its telecommunication system uses two identical radios with monopole antennae.",
+   "cards": [],
+   "do": [
+    {
+     "ghost": "body"
+    },
+    {
+     "cam": {
+      "target": "body",
+      "dist": 0.6,
+      "az": 45,
+      "el": 20
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "These radios enable data exchange between the helicopter and rover.",
+   "show": "These radios enable data exchange between the helicopter and rover.",
+   "cards": [],
+   "do": [
+    {
+     "callout": {
+      "group": "body",
+      "text": "Radios",
+      "note": "Data exchange"
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The omnidirectional antenna is part of the solar panel assembly.",
+   "show": "The omnidirectional antenna is part of the solar panel assembly.",
+   "head": "Integrated <em>Design</em>",
+   "cards": [],
+   "do": [
+    {
+     "ghost": "solar_panel"
+    },
+    {
+     "cam": {
+      "target": "solar_panel",
+      "dist": 0.5,
+      "az": 0,
+      "el": 30
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "This omnidirectional antenna weighs a total of 4 grams.",
+   "show": "This omnidirectional antenna weighs a total of 4 g.",
+   "head": "Extreme <em>Weight</em>",
+   "cards": [
+    {
+     "k": "Antenna weight",
+     "v": "4 grams",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "callout": {
+      "group": "solar_panel",
+      "text": "Antenna",
+      "note": "4 grams"
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Have you ever built radio gear this light? Tell me below and follow every day.",
+   "show": "Have you ever built radio gear this light? Tell me below and follow every day.",
+   "cards": [],
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.5,
+      "az": 0,
+      "el": 15
+     }
+    }
+   ],
+   "end": true
+  }
+ ],
+ "format": "engineering",
+ "part": "ingenuity",
+ "topic": "eng:ingenuity:s4",
+ "source": "Wikipedia: Ingenuity (helicopter) · NASA 3D model",
+ "facts": [
+  {
+   "text": "The telecommunication system consists of two identical radios with monopole antennae for data exchange between the helicopter and rover.",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "The omnidirectional antenna is part of the helicopter's solar panel assembly and weighs 4 grams (0.14 oz).",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+   "ref": "context",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "kind": "eng",
+ "model": "ingenuity",
+ "aspect": "9:16",
+ "id": "2701021429-2-ingenuity"
+}
