@@ -15,11 +15,11 @@ The channel runs itself on GitHub Actions. The owner only taps Approve / Reject 
 
 | Time (IST) | Workflow | What happens |
 |---|---|---|
-| 19:00 daily | `produce.yml` | `run.py produce N`: picks N topics (`topics.py`), Gemini writes scripts (`writer.py`), `render.py` renders each, sends to Telegram (`review.py`) |
+| 07:00 and 19:00 | `produce.yml` | `run.py plan auto`: tops the buffer up to `BUFFER` (15) shorts made but not yet posted, at most `MAX_PER_RUN` (8) per run. One machine per short: Gemini writes (`writer.py`), `render.py` renders, `review.py` sends to Telegram |
 | every ~15-60 min | `tick.yml` | `run.py tick`: reads Telegram taps; at a posting slot (`SLOTS` variable) posts the oldest approved item (`publish.py`) |
 | Sat 09:00 | `longform.yml` | `run.py long`: a ~5 min 16:9 deep dive, uploaded to YouTube as private; approval makes it public |
 
-Repository variables (Settings > Secrets and variables > Actions > Variables): `DAILY_COUNT` (shorts per night), `SLOTS` (e.g. `08:00,13:00,18:30`), `PLATFORMS` (default `youtube,instagram`).
+Repository variables (Settings > Secrets and variables > Actions > Variables): `BUFFER` (shorts kept ready), `MAX_PER_RUN`, `SLOTS` (posting times; one approved short per slot) (e.g. `08:00,13:00,18:30`), `PLATFORMS` (default `youtube,instagram`).
 
 ### Files
 - `topics.py`: topic sources. Formats: `pin trap`, `never do this` (electronics), `how it works` (`data/uses.json`), `engineering` (`data/eng_models.json` + `data/eng_facts/`). `next_topics()` sets the rotation. Used topics are in `state/used.json`.

@@ -65,7 +65,12 @@ def plan(n):
     by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics()}
     redo = [s for s in q["shorts"].values() if s["status"] == "redo" and s.get("notes") and s.get("topic") in by_key
             and not any(x.get("replaces") == s["id"] for x in q["shorts"].values())]
-    ts = [t["key"] for t in topics.next_topics(2 * n)]
+    if str(n) == "auto":        # keep a buffer: BUFFER shorts waiting (made, not yet posted), at most MAX_PER_RUN new ones per run
+        stock = sum(1 for s in q["shorts"].values() if s["status"] in ("pending", "approved", "redo") and not s.get("posted"))
+        n = max(0, min(int(os.environ.get("MAX_PER_RUN") or 8), int(os.environ.get("BUFFER") or 15) - stock - len(redo)))
+        print(f"buffer: {stock} waiting, making {n}", file=sys.stderr)
+    n = int(n)
+    ts = [t["key"] for t in topics.next_topics(2 * n)] if n else []
     stamp, jobs = datetime.now(IST).strftime("%y%m%d%H%M"), []     # ids like 2701011930-1-saturn-v: unique even across overlapping runs
     for r in redo: jobs.append({"keys": r["topic"], "redo": r["id"], "notes": r["notes"]})
     for i in range(n): jobs.append({"keys": ",".join(k for k in (ts[i:i + 1] + ts[n + i:n + i + 1]))})
@@ -162,5 +167,5 @@ def slot_check():
 
 if __name__ == "__main__":
     {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick, "long": produce_long,
-     "plan": lambda: plan(int(sys.argv[2]) if len(sys.argv) > 2 else 1),
+     "plan": lambda: plan(sys.argv[2] if len(sys.argv) > 2 else "auto"),
      "make": lambda: make_job(*sys.argv[2:6])}[sys.argv[1]]()

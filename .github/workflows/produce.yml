@@ -1,10 +1,11 @@
 name: produce
-# Nightly: choose topics, then one machine per short writes, renders and sends it to the owner's Telegram. Never posts anything.
+# Twice a day: top the buffer back up to BUFFER waiting shorts (made, not yet posted). One machine per short writes, renders and
+# sends it to the owner's Telegram. Never posts anything.
 on:
-  schedule: [{cron: "30 13 * * *"}]          # 19:00 IST
+  schedule: [{cron: "30 1 * * *"}, {cron: "30 13 * * *"}]          # 07:00 and 19:00 IST
   workflow_dispatch:
     inputs:
-      count: {description: "new shorts to make (blank = DAILY_COUNT)", default: ""}
+      count: {description: "new shorts to make (blank = top up the buffer)", default: ""}
       formats: {description: "only these formats (eng,how,chip,gotcha); empty = all", default: ""}
 permissions: {contents: write}
 concurrency: {group: render, cancel-in-progress: false}    # never blocks tick.yml (posting); it only adds files
@@ -33,10 +34,13 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: echo "jobs=$(python run.py plan ${{ github.event.inputs.count || vars.DAILY_COUNT || '1' }})" >> "$GITHUB_OUTPUT"
+          BUFFER: ${{ vars.BUFFER || '15' }}
+          MAX_PER_RUN: ${{ vars.MAX_PER_RUN || '8' }}
+        run: echo "jobs=$(python run.py plan ${{ github.event.inputs.count || 'auto' }})" >> "$GITHUB_OUTPUT"
 
   make:
     needs: plan
+    if: needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
