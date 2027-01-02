@@ -1110,6 +1110,56 @@
    "file_id": "BAACAgUAAxkDAAM0azjOyaVfxVV3ah_Z0xYJzq_uWxgAAuAtAALXGclVGXD9CdZJdqo9BA",
    "replaces": "2701021429-2-ingenuity",
    "decided": "2027-01-02T10:18:40.424262+00:00"
+  },
+  "2701021549-voyager-long": {
+   "id": "2701021549-voyager-long",
+   "status": "pending",
+   "title": "How Engineers Keep Voyager Working",
+   "description": "A computer fault fixed with a 45-hour round trip, nuclear batteries, a 3.7 m dish and a golden record.\nThe engineering that keeps the Voyager probes going.",
+   "hashtags": [
+    "voyager",
+    "nasa",
+    "space",
+    "engineering",
+    "spacecraft",
+    "science"
+   ],
+   "format": "deep dive",
+   "topic": "eng:voyager:long",
+   "facts": [
+    {
+     "text": "The Flight Data Subsystem (FDS) and a single eight-track digital tape recorder (DTR) provide the data handling functions.",
+     "source": "Wikipedia: Voyager program · NASA 3D model"
+    },
+    {
+     "text": "The DTR is used to record high-rate Plasma Wave Subsystem (PWS) data, which is played back every six months.",
+     "source": "Wikipedia: Voyager program · NASA 3D model"
+    },
+    {
+     "text": "The Imaging Science Subsystem consists of two television-type cameras, each with eight filters in a commandable filter wheel mounted in front of the vidicons.",
+     "source": "Wikipedia: Voyager program · NASA 3D model"
+    },
+    {
+     "text": "One has a low resolution 200 mm (7.9 in) focal length wide-angle lens with an aperture of f/3 (the wide-angle camera), while the other uses a higher resolution 1,500 mm (59 in) narrow-angle f/8.5 lens (the narrow-angle camera).",
+     "source": "Wikipedia: Voyager program · NASA 3D model"
+    },
+    {
+     "text": "The identical Voyager spacecraft use three-axis-stabilized guidance systems that use gyroscopic and accelerometer inputs to their attitude control computers to point their high-gain antennas towards the Earth and their scientific instruments towards their targets",
+     "source": "Wikipedia: Voyager program · NASA 3D model"
+    },
+    {
+     "text": "The custom-built AACS systems on both craft are identical. It has been erroneously reported on the Internet that the Voyager space probes were controlled by a version of the RCA 1802 (RCA CDP1802 \"COSMAC\" microprocessor), but such claims are not supported by the primary design documents.",
+     "source": "Wikipedia: Voyager program · NASA 3D model"
+    }
+   ],
+   "music": "Electronic A Groove Out.mp3",
+   "duration": 255.46,
+   "created": "2027-01-02T11:00:25.420625+00:00",
+   "posted": {},
+   "long": true,
+   "yt_id": "Vvxa_A_OCek",
+   "msg_id": 53,
+   "file_id": "BAACAgUAAxkDAAM1azjYzD0ceqrwFFwpzjCdhBb1-TMAAustAALXGclVYUugQocJL389BA"
   }
  },
  "slots_done": [
