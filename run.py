@@ -75,9 +75,10 @@ def plan(n):
     for r in redo: jobs.append({"keys": r["topic"], "redo": r["id"], "notes": r["notes"]})
     used = topics.used()
     ready = [f for f in sorted((HERE / "scripts" / "ready").glob("*.json")) if json.loads(f.read_text(encoding="utf-8")).get("topic") not in used]
-    for f in ready[:n]: jobs.append({"keys": "file:" + f.relative_to(HERE).as_posix()})       # finished scripts go first
+    ready = ready[:int(os.environ.get("MAX_PER_RUN") or 8)]         # finished, checked scripts are always rendered, even when the buffer is full
+    for f in ready: jobs.append({"keys": "file:" + f.relative_to(HERE).as_posix()})
     taken = {json.loads(f.read_text(encoding="utf-8")).get("topic") for f in ready}
-    n = max(0, n - len(ready[:n])); ts = [k for k in ts if k not in taken]
+    n = max(0, n - len(ready)); ts = [k for k in ts if k not in taken]
     mains = ts[:n]; used_parts = {k.split(":")[1] for k in mains}
     backups = [k for k in ts[n:] if k.split(":")[1] not in used_parts]      # a backup never repeats a part already in this run
     for i in range(n): jobs.append({"keys": ",".join(mains[i:i + 1] + backups[i:i + 1])})

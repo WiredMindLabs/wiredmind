@@ -1,0 +1,127 @@
+{
+ "topic": "how:adafruit-max31856",
+ "title": "How Does a Thermostat Know How Hot It Is? #shorts",
+ "description": "Some thermostats sense temperature with a thermocouple.\nHere is the board that reads one.",
+ "hashtags": [
+  "electronics",
+  "thermostat",
+  "sensors",
+  "howitworks",
+  "engineering",
+  "maker"
+ ],
+ "beats": [
+  {
+   "say": "How does a thermostat know how hot it is?",
+   "show": "How does a thermostat know how hot it is?",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false,
+   "head": "How hot is <em>it</em>?"
+  },
+  {
+   "say": "Some thermostats use a sensor called a thermocouple.",
+   "show": "Some thermostats use a sensor called a thermocouple.",
+   "cam": {
+    "view": "overview",
+    "az": 30
+   },
+   "end": false,
+   "head": "The <em>thermocouple</em>"
+  },
+  {
+   "say": "Gas appliances use them too, as flame sensors in safety devices.",
+   "show": "Gas appliances use them too, as flame sensors in safety devices.",
+   "cam": {
+    "view": "overview",
+    "az": -30
+   },
+   "end": false
+  },
+  {
+   "say": "This board reads one. The thermocouple itself plugs in separately.",
+   "show": "This board reads one. The thermocouple itself plugs in separately.",
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "Its amplifier chip can read eight different kinds of thermocouple.",
+   "show": "Its amplifier chip can read eight different kinds of thermocouple.",
+   "cam": {
+    "part": "chip"
+   },
+   "end": false,
+   "head": "Eight <em>kinds</em>"
+  },
+  {
+   "say": "A small regulator keeps its power at 3.3 volts.",
+   "show": "A small regulator keeps its power at 3.3 V.",
+   "cam": {
+    "part": "regulator"
+   },
+   "end": false,
+   "cards": [
+    {
+     "k": "Regulator",
+     "v": "3.3 V",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "But thermocouples are rough. Most are only accurate to within 2 to 6 degrees.",
+   "show": "But thermocouples are rough. Most are only accurate to within 2 to 6 °C.",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false,
+   "head": "Rough <em>readings</em>",
+   "cards": [
+    {
+     "k": "Typical accuracy",
+     "v": "±2 to ±6 °C",
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "say": "How accurate is your thermostat? Tell me below, and follow for one every day.",
+   "show": "How accurate is your thermostat? Tell me below, and follow for one every day.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "adafruit-max31856",
+ "source": "Adafruit product 3263: Adafruit Universa · Wikipedia",
+ "facts": [
+  {
+   "text": "Thermocouples are also used in homes, offices and businesses as the temperature sensors in thermostats, and also as flame sensors in safety devices for gas-powered appliances.",
+   "ref": "",
+   "source": "Wikipedia: Thermocouple"
+  },
+  {
+   "text": "A MAX31856 thermocouple amplifier for K, J, N, R, S, T, E and B type thermocouples, with a 3.3V regulator and level shifting, over 4-wire SPI.",
+   "ref": "",
+   "source": "IoT Visualized: Universal thermocouple amplifier MAX31856 breakout (Adafruit)"
+  },
+  {
+   "text": "The board does not include a thermocouple (product page).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Universal thermocouple amplifier MAX31856 breakout (Adafruit)"
+  },
+  {
+   "text": "The accuracy of most thermocouples is only about +-2°C to +-6°C or worse, much coarser than the resolution (product page).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Universal thermocouple amplifier MAX31856 breakout (Adafruit)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15
+}

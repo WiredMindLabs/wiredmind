@@ -1,0 +1,118 @@
+{
+ "topic": "how:m5-atomic-poe-base",
+ "title": "Can a Network Cable Charge a Laptop? #shorts",
+ "description": "Power over Ethernet sends power through the network port.\nHigher power versions can even charge laptops.",
+ "hashtags": [
+  "electronics",
+  "ethernet",
+  "poe",
+  "howitworks",
+  "networking",
+  "maker"
+ ],
+ "beats": [
+  {
+   "say": "Can a network cable charge a laptop?",
+   "show": "Can a network cable charge a laptop?",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false,
+   "head": "Power by <em>cable</em>"
+  },
+  {
+   "say": "This board gets its power straight from its network port.",
+   "show": "This board gets its power straight from its network port.",
+   "cam": {
+    "part": "rj45"
+   },
+   "end": false
+  },
+  {
+   "say": "It follows a Power over Ethernet standard called 802.3af.",
+   "show": "It follows a Power over Ethernet standard called 802.3af.",
+   "cam": {
+    "part": "rj45"
+   },
+   "end": false,
+   "head": "Power over <em>Ethernet</em>",
+   "cards": [
+    {
+     "k": "Standard",
+     "v": "IEEE 802.3af",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "say": "So one port gives it both a network connection and its power.",
+   "show": "So one port gives it both a network connection and its power.",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Inside, a network controller chip handles the connection.",
+   "show": "Inside, a network controller chip handles the connection.",
+   "cam": {
+    "part": "w5500"
+   },
+   "end": false
+  },
+  {
+   "say": "Higher power versions of this idea run cameras that pan, tilt and zoom, and wireless access points.",
+   "show": "Higher power versions of this idea run cameras that pan, tilt and zoom, and wireless access points.",
+   "cam": {
+    "view": "overview",
+    "az": -35
+   },
+   "end": false,
+   "head": "More <em>power</em>"
+  },
+  {
+   "say": "And yes, they can even charge laptop batteries.",
+   "show": "And yes, they can even charge laptop batteries.",
+   "cam": {
+    "part": "rj45"
+   },
+   "end": false
+  },
+  {
+   "say": "Would you power a build with one cable? Tell me below, and follow for one every day.",
+   "show": "Would you power a build with one cable? Tell me below, and follow for one every day.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "m5-atomic-poe-base",
+ "source": "M5Stack docs: M5Stack Atomic PoE Base · Wikipedia",
+ "facts": [
+  {
+   "text": "This enables higher power for applications like pan–tilt–zoom cameras (PTZ), high-performance wireless access points (WAPs), or even charging laptop batteries.",
+   "ref": "",
+   "source": "Wikipedia: Power over Ethernet"
+  },
+  {
+   "text": "An Ethernet base for the Atom hosts: a W5500 controller with a 10/100 PHY and power from the Ethernet port (IEEE 802.3af PoE).",
+   "ref": "",
+   "source": "IoT Visualized: M5Stack Atomic PoE Base"
+  },
+  {
+   "text": "The docs' PoE method uses the idle pins of the 10M/100M Ethernet and the J4/J5 and J7/J8 pads; this model does not show those routes.",
+   "ref": "",
+   "source": "IoT Visualized notes on the M5Stack Atomic PoE Base"
+  },
+  {
+   "text": "The docs list 8 independent sockets: a sketch that opens more than one socket must share them.",
+   "ref": "",
+   "source": "IoT Visualized notes on the M5Stack Atomic PoE Base"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15
+}
