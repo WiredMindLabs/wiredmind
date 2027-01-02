@@ -888,7 +888,7 @@
   },
   "2701021527-3-hc-sr04": {
    "id": "2701021527-3-hc-sr04",
-   "status": "pending",
+   "status": "approved",
    "title": "HC-SR04 Close Range Traps #shorts",
    "description": "Why your ultrasonic sensor gives bad readings at short distances.\nLearn the minimum reliable range for the HC-SR04.",
    "hashtags": [
@@ -919,7 +919,7 @@
    "posted": {},
    "msg_id": 48,
    "file_id": "BAACAgUAAxkDAAMwazjM9LLcnyOjFuIJ5nioiS5RYJ0AAtYtAALXGclVSwZ42x5LHFo9BA",
-   "decided": null
+   "decided": "2027-01-02T10:16:06.537020+00:00"
   },
   "2701021527-4-sparkfun-energy-harvester-ltc3588": {
    "id": "2701021527-4-sparkfun-energy-harvester-ltc3588",
@@ -1042,7 +1042,8 @@
   413605637,
   413605638,
   413605639,
-  413605640
+  413605640,
+  413605641
  ],
  "report_sent": "2027-01-02"
 }
