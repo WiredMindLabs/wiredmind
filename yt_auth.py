@@ -9,6 +9,8 @@ HERE = Path(__file__).parent
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",      # upload shorts
     "https://www.googleapis.com/auth/youtube.readonly",    # confirm the channel, read view counts
+    "https://www.googleapis.com/auth/yt-analytics.readonly",   # retention, swipe-away and traffic sources per short
+    "https://www.googleapis.com/auth/youtube.force-ssl",   # post and pin the question comment under each short
 ]
 
 flow = InstalledAppFlow.from_client_secrets_file(HERE / "client_secret.json", SCOPES)

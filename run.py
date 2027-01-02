@@ -126,6 +126,9 @@ def tick(minutes=None):
     while True:
         if review.poll(wait=25 if minutes else 0): push_state()
         slot_check(); push_state()
+        try:
+            import publish; publish.retry_missing(); push_state()
+        except Exception as e: print("retry_missing:", e)
         if time.time() >= end: break
 
 

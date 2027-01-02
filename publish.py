@@ -1,7 +1,7 @@
 """Post approved shorts. The ONLY input is review queue entries with status 'approved' (set by the owner's tap in Telegram).
 Each platform is tried independently and recorded, so a failure on one never re-posts on another."""
 import base64, json, os, subprocess, sys, tempfile, time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import requests
 import review
@@ -186,6 +186,32 @@ def run(limit=1):
         review.save(q)
         review.tell(f"📤 <b>{s['title']}</b>\n" + "\n".join(done))
         print("\n".join(done))
+
+
+def retry_missing():
+    """An approved short that reached some platforms but not others (e.g. a token was broken) gets the missing ones later.
+    Each platform is tried at most 4 times, at least 3 hours apart; Telegram hears only about successes and the final give-up."""
+    q = review.load(); now = datetime.now(timezone.utc)
+    for s in q["shorts"].values():
+        if s["status"] != "approved" or not s["posted"] or s.get("long"): continue
+        missing = [p for p in PLATFORMS if p not in s["posted"]]
+        tries = s.setdefault("retries", {})
+        missing = [p for p in missing if tries.get(p, {}).get("n", 0) < 4 and
+                   now - datetime.fromisoformat(tries.get(p, {}).get("at", "2000-01-01T00:00:00+00:00")) > timedelta(hours=3)]
+        if not missing: continue
+        tmp = Path(tempfile.mkdtemp()) / "short.mp4"; fetch_video(s, tmp)
+        for p in missing:
+            t = tries.setdefault(p, {"n": 0}); t["n"] += 1; t["at"] = now.isoformat()
+            try:
+                s["posted"][p] = {"url": {"youtube": youtube, "instagram": instagram, "x": x}[p](s, tmp), "at": now.isoformat()}
+                review.tell(f"📤 <b>{s['title']}</b> (late)\n{p}: {s['posted'][p]['url']}")
+            except Exception as e:
+                s.setdefault("errors", {})[p] = str(e)[:500]
+                if t["n"] >= 4: review.tell(f"⚠️ Gave up posting <b>{s['title']}</b> to {p}: {str(e)[:200]}")
+            review.save(q)
+        if all(p in s["posted"] for p in PLATFORMS): s["status"] = "posted"
+        review.save(q)
+        return          # one short per loop, so slots are never delayed
 
 
 if __name__ == "__main__":

@@ -142,7 +142,7 @@ def next_topics(n):
     hows = sorted([t for t in how_topics() if t["key"] not in u], key=lambda t: _h(t["key"]))
     engs = sorted([t for t in eng_topics() if t["key"] not in u], key=lambda t: (failed.get(t["key"], 0), _h(t["key"])))
     out, last = [], None
-    cycle = ["eng", "how", "chip", "eng", "how", "gotcha"]     # broad-audience formats lead; maker formats keep the core audience
+    cycle = ["how", "eng", "how", "eng", "how", "gotcha"]     # 2 Jan data: everyday-hook "how it works" got ~50x the views of a pin trap; maker formats are 1 in 6
     only = [f for f in os.environ.get("FORMATS", "").split(",") if f]       # e.g. FORMATS=how,chip,gotcha for one run
     if only: cycle = [c for c in cycle if c in only] or cycle
     while len(out) < n and (chips or gots or hows or engs):
