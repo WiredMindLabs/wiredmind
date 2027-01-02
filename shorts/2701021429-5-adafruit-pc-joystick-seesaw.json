@@ -1,0 +1,117 @@
+{
+ "title": "Read Classic Gameports Over I2C #shorts",
+ "description": "Connect vintage analog PC joysticks over I2C with an ATtiny816.\nAn onboard boost converter provides 5V for classic hardware.",
+ "hashtags": [
+  "#electronics",
+  "#retrogaming",
+  "#microcontroller",
+  "#adafruit",
+  "#i2c",
+  "#maker"
+ ],
+ "beats": [
+  {
+   "say": "How did classic computers control video games?",
+   "show": "How did classic computers control video games?",
+   "head": "<em>Retro</em> Gaming",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "They plugged analog joysticks into a 15-pin DE-15 socket.",
+   "show": "They plugged analog joysticks into a 15-pin DE-15 socket.",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This board reads the joystick X, Y, and two buttons over I2C.",
+   "show": "This board reads the joystick X, Y, and two buttons over I2C.",
+   "head": "<em>I2C</em> Adapter",
+   "cards": [
+    {
+     "k": "I2C address",
+     "v": "0x49 default",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "An ATtiny816 chip handles the reading with seesaw.",
+   "show": "An ATtiny816 chip handles the reading with seesaw.",
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "say": "Joysticks expect 5 volts, so an onboard boost converter steps up from 3 volts.",
+   "show": "Joysticks expect 5 V, so an onboard boost converter steps up from 3 V.",
+   "head": "<em>5V</em> Boost",
+   "cards": [
+    {
+     "k": "Boost output",
+     "v": "5V",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "part": "boost"
+   },
+   "end": false
+  },
+  {
+   "say": "A red IRQ LED lights when an interrupt fires.",
+   "show": "A red IRQ LED lights when an interrupt fires.",
+   "cam": {
+    "pin": "IRQ"
+   },
+   "end": false
+  },
+  {
+   "say": "Ever wired up an old game port? Tell me below, and follow along every day!",
+   "show": "Ever wired up an old game port? Tell me below, and follow along every day!",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "adafruit-pc-joystick-seesaw",
+ "topic": "how:adafruit-pc-joystick-seesaw",
+ "source": "Adafruit product 5753: Adafruit PC Joyst · Wikipedia",
+ "facts": [
+  {
+   "text": "Joysticks are often used to control video games, and usually have push-buttons whose state can be read by the computer.",
+   "ref": "",
+   "source": "Wikipedia: Joystick"
+  },
+  {
+   "text": "A DE-15 game-port socket for classic PC joysticks, read over I2C by an ATtiny816 running seesaw, with an on-board 5V boost for the joystick.",
+   "ref": "",
+   "source": "IoT Visualized: PC joystick to seesaw I2C adapter (Adafruit, STEMMA QT)"
+  },
+  {
+   "text": "Joysticks expect 5V; the board has an onboard 5V boost converter for them, so VIN can be 3V on a 3V microcontroller (guide).",
+   "ref": "",
+   "source": "IoT Visualized notes on the PC joystick to seesaw I2C adapter (Adafruit, STEMMA QT)"
+  },
+  {
+   "text": "The 5V LED lights from the boost converter; the red IRQ LED lights when an interrupt fires (guide).",
+   "ref": "",
+   "source": "IoT Visualized notes on the PC joystick to seesaw I2C adapter (Adafruit, STEMMA QT)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021429-5-adafruit-pc-joystick-seesaw"
+}
