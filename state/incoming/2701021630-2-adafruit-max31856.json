@@ -1,0 +1,44 @@
+{
+ "id": "2701021630-2-adafruit-max31856",
+ "status": "pending",
+ "title": "How Does a Thermostat Know How Hot It Is? #shorts",
+ "description": "Some thermostats sense temperature with a thermocouple.\nHere is the board that reads one.",
+ "hashtags": [
+  "electronics",
+  "thermostat",
+  "sensors",
+  "howitworks",
+  "engineering",
+  "maker"
+ ],
+ "format": "how it works",
+ "topic": "how:adafruit-max31856",
+ "facts": [
+  {
+   "text": "Thermocouples are also used in homes, offices and businesses as the temperature sensors in thermostats, and also as flame sensors in safety devices for gas-powered appliances.",
+   "ref": "",
+   "source": "Wikipedia: Thermocouple"
+  },
+  {
+   "text": "A MAX31856 thermocouple amplifier for K, J, N, R, S, T, E and B type thermocouples, with a 3.3V regulator and level shifting, over 4-wire SPI.",
+   "ref": "",
+   "source": "IoT Visualized: Universal thermocouple amplifier MAX31856 breakout (Adafruit)"
+  },
+  {
+   "text": "The board does not include a thermocouple (product page).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Universal thermocouple amplifier MAX31856 breakout (Adafruit)"
+  },
+  {
+   "text": "The accuracy of most thermocouples is only about +-2°C to +-6°C or worse, much coarser than the resolution (product page).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Universal thermocouple amplifier MAX31856 breakout (Adafruit)"
+  }
+ ],
+ "music": "Future Setting C.mp3",
+ "duration": 34.34,
+ "created": "2027-01-02T11:18:08.171066+00:00",
+ "posted": {},
+ "msg_id": 57,
+ "file_id": "BAACAgUAAxkDAAM5azjc8_24BrpVip5kFBDkoSvqJUMAAvItAALXGclV-KHO6Zo7lwY9BA"
+}
