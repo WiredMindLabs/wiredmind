@@ -1,0 +1,44 @@
+{
+ "id": "2701021429-3-adafruit-fan-5v-3368",
+ "status": "pending",
+ "title": "How Miniature Cooling Fans Work #shorts",
+ "description": "Learn how miniature brushless fans work and how to power them safely.\nHere is what you need to know about wiring a 5V fan.",
+ "hashtags": [
+  "#electronics",
+  "#arduino",
+  "#makers",
+  "#diyelectronics",
+  "#hardware",
+  "#coolingfan"
+ ],
+ "format": "how it works",
+ "topic": "how:adafruit-fan-5v-3368",
+ "facts": [
+  {
+   "text": "The laptop may be placed on a cooler – somewhat like a tray with fans built in – to ensure adequate cooling.",
+   "ref": "",
+   "source": "Wikipedia: Computer fan"
+  },
+  {
+   "text": "A 30 x 30 x 8 mm brushless 5 V fan that draws 0.2 A: it has its own driver electronics, so it simply connects to 5 V and ground.",
+   "ref": "",
+   "source": "IoT Visualized: Adafruit miniature 5 V cooling fan 30 mm (3368)"
+  },
+  {
+   "text": "A fan with built-in electronics has a + and a -: wire it the right way round before powering it.",
+   "ref": "",
+   "source": "IoT Visualized notes on the Adafruit miniature 5 V cooling fan 30 mm (3368)"
+  },
+  {
+   "text": "0.2 A is fine from the Uno's 5 V pin when it is USB-powered, but never from a data pin; to switch it on and off use a transistor (for example 2n2222a-to18 on this site).",
+   "ref": "",
+   "source": "IoT Visualized notes on the Adafruit miniature 5 V cooling fan 30 mm (3368)"
+  }
+ ],
+ "music": "Electro Chill A.mp3",
+ "duration": 30.8,
+ "created": "2027-01-02T09:12:40.955047+00:00",
+ "posted": {},
+ "msg_id": 33,
+ "file_id": "BAACAgUAAxkDAAMhazi_ikHsl-cy2svfbZIDVplVOp4AArItAALXGclVpBGIqlxXmao9BA"
+}
