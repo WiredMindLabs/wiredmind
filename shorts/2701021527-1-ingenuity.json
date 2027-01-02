@@ -1,0 +1,208 @@
+{
+ "title": "Ginny's 4-Gram Mars Antenna #shorts",
+ "description": "NASA's Ingenuity helicopter uses a 4-gram antenna on Mars.\nHere is how its telecommunication system handles data.",
+ "hashtags": [
+  "ingenuity",
+  "mars",
+  "nasa",
+  "space",
+  "telecom"
+ ],
+ "beats": [
+  {
+   "say": "This Mars helicopter antenna weighs just 4 grams.",
+   "show": "This Mars helicopter antenna weighs just 4 g.",
+   "head": "<em>4 Gram</em> Antenna",
+   "cards": [
+    {
+     "k": "Antenna Weight",
+     "v": "4 g",
+     "tone": "ok"
+    }
+   ],
+   "do": [
+    {
+     "env": "sky"
+    },
+    {
+     "cam": {
+      "target": "solar_panel",
+      "dist": 0.8,
+      "az": 0,
+      "el": 20,
+      "follow": false
+     }
+    },
+    {
+     "ghost": "solar_panel"
+    },
+    {
+     "callout": {
+      "group": "solar_panel",
+      "text": "Antenna",
+      "note": "4 g"
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Ingenuity, nicknamed Ginny, was an autonomous helicopter on Mars.",
+   "show": "Ingenuity, nicknamed Ginny, was an autonomous helicopter on Mars.",
+   "head": "<em>Mars</em> Helicopter",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2,
+      "az": 45,
+      "el": 15,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "To talk back to the rover, it needs a telecommunication system.",
+   "show": "To talk back to the rover, it needs a telecommunication system.",
+   "do": [
+    {
+     "cam": {
+      "target": "body",
+      "dist": 1.2,
+      "az": -30,
+      "el": 10,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "That system consists of two identical radios with monopole antennae.",
+   "show": "That system consists of two identical radios with monopole antennae.",
+   "head": "<em>Dual</em> Radios",
+   "do": [
+    {
+     "ghost": "body"
+    },
+    {
+     "cam": {
+      "target": "body",
+      "dist": 0.8,
+      "az": 90,
+      "el": 0,
+      "follow": false
+     }
+    },
+    {
+     "callout": {
+      "group": "body",
+      "text": "Radios",
+      "note": "Monopole"
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "They handle data exchange between the helicopter and rover.",
+   "show": "They handle data exchange between the helicopter and rover.",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.2,
+      "az": 135,
+      "el": 25,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The omnidirectional antenna is part of the solar panel assembly.",
+   "show": "The omnidirectional antenna is part of the solar panel assembly.",
+   "head": "<em>Solar</em> Assembly",
+   "do": [
+    {
+     "ghost": "solar_panel"
+    },
+    {
+     "cam": {
+      "target": "solar_panel",
+      "dist": 0.7,
+      "az": 15,
+      "el": 40,
+      "follow": false
+     }
+    },
+    {
+     "callout": {
+      "group": "solar_panel",
+      "text": "Omnidirectional",
+      "note": "4 g"
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Have you built ultra-light radio gear? Tell me below, and follow for one every day!",
+   "show": "Have you built ultra-light radio gear? Tell me below, and follow for one every day!",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.8,
+      "az": 0,
+      "el": 10,
+      "follow": false
+     }
+    }
+   ],
+   "end": true
+  }
+ ],
+ "format": "engineering",
+ "part": "ingenuity",
+ "topic": "eng:ingenuity:s4",
+ "source": "Wikipedia: Ingenuity (helicopter) · NASA 3D model",
+ "facts": [
+  {
+   "text": "The telecommunication system consists of two identical radios with monopole antennae for data exchange between the helicopter and rover.",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "The omnidirectional antenna is part of the helicopter's solar panel assembly and weighs 4 grams (0.14 oz).",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+   "ref": "context",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "kind": "eng",
+ "model": "ingenuity",
+ "aspect": "9:16",
+ "id": "2701021527-1-ingenuity"
+}

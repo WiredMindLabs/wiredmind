@@ -1,0 +1,42 @@
+{
+ "id": "2701021527-1-ingenuity",
+ "status": "pending",
+ "title": "Ginny's 4-Gram Mars Antenna #shorts",
+ "description": "NASA's Ingenuity helicopter uses a 4-gram antenna on Mars.\nHere is how its telecommunication system handles data.",
+ "hashtags": [
+  "ingenuity",
+  "mars",
+  "nasa",
+  "space",
+  "telecom"
+ ],
+ "format": "engineering",
+ "topic": "eng:ingenuity:s4",
+ "facts": [
+  {
+   "text": "The telecommunication system consists of two identical radios with monopole antennae for data exchange between the helicopter and rover.",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "The omnidirectional antenna is part of the helicopter's solar panel assembly and weighs 4 grams (0.14 oz).",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+   "ref": "context",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  }
+ ],
+ "music": "Electro Softie.mp3",
+ "duration": 32.36,
+ "created": "2027-01-02T10:17:43.249046+00:00",
+ "posted": {},
+ "msg_id": 52,
+ "file_id": "BAACAgUAAxkDAAM0azjOyaVfxVV3ah_Z0xYJzq_uWxgAAuAtAALXGclVGXD9CdZJdqo9BA",
+ "replaces": "2701021429-2-ingenuity"
+}
