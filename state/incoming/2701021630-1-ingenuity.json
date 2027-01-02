@@ -1,0 +1,42 @@
+{
+ "id": "2701021630-1-ingenuity",
+ "status": "pending",
+ "title": "Can a Cellphone Chip Survive on Mars? #shorts",
+ "description": "Ingenuity, nicknamed Ginny, flew on Mars from 2021 to 2024.\nIts motion sensor is a cellphone-grade chip, the Bosch BMI-160.",
+ "hashtags": [
+  "#Mars",
+  "#NASA",
+  "#electronics",
+  "#engineering",
+  "#sensors",
+  "#space"
+ ],
+ "format": "engineering",
+ "topic": "eng:ingenuity:s2",
+ "facts": [
+  {
+   "text": "All sensors are commercial off-the-shelf units.",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "The Upper Sensor Assembly, with associated vibration isolation elements, is mounted on the mast close to the vehicle's center-of-mass to minimize the effects of angular rates and accelerations. It consists of a cellphone-grade Bosch BMI-160 inertial measurement unit (IMU) and an inclinometer (Murata SCA100T-D02); the inclinometer is used to calibrate the IMU while on the ground prior to flight.",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+   "ref": "context",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  }
+ ],
+ "music": "Future Setting C.mp3",
+ "duration": 34.91,
+ "created": "2027-01-02T11:11:07.349873+00:00",
+ "posted": {},
+ "msg_id": 56,
+ "file_id": "BAACAgUAAxkDAAM4azjbTwL6F84kgVbl_LXlk2HAVoAAAvEtAALXGclVcecN4QoxaW89BA"
+}

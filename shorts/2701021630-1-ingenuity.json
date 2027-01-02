@@ -1,0 +1,191 @@
+{
+ "topic": "eng:ingenuity:s2",
+ "title": "Can a Cellphone Chip Survive on Mars? #shorts",
+ "description": "Ingenuity, nicknamed Ginny, flew on Mars from 2021 to 2024.\nIts motion sensor is a cellphone-grade chip, the Bosch BMI-160.",
+ "hashtags": [
+  "#Mars",
+  "#NASA",
+  "#electronics",
+  "#engineering",
+  "#sensors",
+  "#space"
+ ],
+ "beats": [
+  {
+   "say": "Can a standard cellphone chip survive flying on another planet?",
+   "show": "Can a standard cellphone chip survive flying on another planet?",
+   "head": "Cellphone <em>chips</em> on Mars?",
+   "do": [
+    {
+     "env": "sky"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.0,
+      "az": -40,
+      "el": 15,
+      "follow": false
+     }
+    },
+    {
+     "explode": 0
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "It flew on Mars from 2021 to 2024, with standard commercial sensors.",
+   "show": "It flew on Mars from 2021 to 2024, with standard commercial sensors.",
+   "head": "Standard <em>parts</em> on Mars",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.0,
+      "az": 30,
+      "el": 10,
+      "follow": false
+     }
+    },
+    {
+     "explode": 0.4
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The sensor unit sits up on the mast, near the center of mass.",
+   "show": "The sensor unit sits up on the mast, near the center of mass.",
+   "do": [
+    {
+     "env": "sky"
+    },
+    {
+     "cam": {
+      "target": "slice2",
+      "dist": 1.2,
+      "az": 0,
+      "el": 20,
+      "follow": false
+     }
+    },
+    {
+     "explode": 0.8
+    },
+    {
+     "callout": {
+      "group": "slice2",
+      "text": "top section",
+      "note": ""
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "It holds a cellphone-grade motion sensor, the Bosch BMI-160.",
+   "show": "It holds a cellphone-grade motion sensor, the Bosch BMI-160.",
+   "head": "The <em>motion</em> sensor",
+   "do": [
+    {
+     "cam": {
+      "target": "slice2",
+      "dist": 1.2,
+      "az": 60,
+      "el": 20,
+      "follow": false
+     }
+    },
+    {
+     "ghost": "slice2"
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "It also has an inclinometer. It calibrates the motion sensor on the ground before flight.",
+   "show": "It also has an inclinometer. It calibrates the motion sensor on the ground before flight.",
+   "do": [
+    {
+     "cam": {
+      "target": "slice2",
+      "dist": 1.2,
+      "az": -60,
+      "el": 35,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The answer is yes. Its sensors are standard parts, and it flew on Mars.",
+   "show": "The answer is yes. Its sensors are standard parts, and it flew on Mars.",
+   "head": "The <em>answer</em> is yes",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "explode": 0
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.0,
+      "az": 0,
+      "el": 15,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Have you ever trusted a phone chip? Tell me below. Follow for one every day.",
+   "show": "Have you ever trusted a phone chip? Tell me below. Follow for one every day.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.5,
+      "az": 90,
+      "el": 15,
+      "follow": false
+     }
+    }
+   ],
+   "end": true
+  }
+ ],
+ "format": "engineering",
+ "part": "ingenuity",
+ "source": "Wikipedia: Ingenuity (helicopter) · NASA 3D model",
+ "facts": [
+  {
+   "text": "All sensors are commercial off-the-shelf units.",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "The Upper Sensor Assembly, with associated vibration isolation elements, is mounted on the mast close to the vehicle's center-of-mass to minimize the effects of angular rates and accelerations. It consists of a cellphone-grade Bosch BMI-160 inertial measurement unit (IMU) and an inclinometer (Murata SCA100T-D02); the inclinometer is used to calibrate the IMU while on the ground prior to flight.",
+   "ref": "story",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  },
+  {
+   "text": "Ingenuity, nicknamed Ginny, is an autonomous helicopter that operated on Mars from 2021 to 2024 as part of NASA's Mars 2020 mission.",
+   "ref": "context",
+   "source": "Wikipedia: Ingenuity (helicopter)",
+   "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "kind": "eng",
+ "model": "ingenuity",
+ "aspect": "9:16",
+ "id": "2701021630-1-ingenuity"
+}
