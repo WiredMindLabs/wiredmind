@@ -1294,6 +1294,29 @@
    "msg_id": 57,
    "file_id": "BAACAgUAAxkDAAM5azjc8_24BrpVip5kFBDkoSvqJUMAAvItAALXGclV-KHO6Zo7lwY9BA",
    "decided": "2027-01-02T11:21:14.235097+00:00"
+  },
+  "2701021802-1-hc-sr04": {
+   "id": "2701021802-1-hc-sr04",
+   "status": "pending",
+   "title": "How Does a Parking Sensor Know the Wall Is There? #shorts",
+   "description": "From the car bumper down to the chip: how an ultrasonic sensor times an echo.\nQuick test at the end: what would you answer?",
+   "hashtags": [
+    "engineering",
+    "electronics",
+    "howitworks",
+    "cars",
+    "sensors",
+    "physics"
+   ],
+   "format": "how it works",
+   "topic": "studio:hc-sr04:parking",
+   "facts": [],
+   "music": "Electro Softie.mp3",
+   "duration": 69.05,
+   "created": "2027-01-02T12:51:10.909706+00:00",
+   "posted": {},
+   "msg_id": 58,
+   "file_id": "BAACAgUAAxkDAAM6azjywpdZ2h75HKZrU1Dl2yBuIjMAAhkuAALXGclVGIk7lQ2sIms9BA"
   }
  },
  "slots_done": [
