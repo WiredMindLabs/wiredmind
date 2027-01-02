@@ -18,9 +18,16 @@ def fetch_video(s, dest):
     return dest
 
 
+def credit(s):
+    """A plain credit for where the 3D model and facts came from (not a promotion)."""
+    if s.get("format") == "engineering":
+        return "3D model: NASA 3D Resources (public domain). Facts: Wikipedia."
+    return "3D model and pin data: IoT Visualized, an open-source pinout library: https://jsa-masterchief.github.io/iot-visualized/"
+
+
 def text_for(s, limit=None):
     t = s["title"].replace(" #shorts", "").strip()
-    body = f"{t}\n\n{s.get('description', '')}\n\nEvery pin explained free: https://jsa-masterchief.github.io/iot-visualized/\n\n{' '.join(s.get('hashtags', []))}"
+    body = f"{t}\n\n{s.get('description', '')}\n\n{credit(s)}\nVoiceover is AI-generated; facts are from the cited sources.\n\n{' '.join('#' + h.lstrip('#') for h in s.get('hashtags', []))}"
     return body[:limit] if limit else body
 
 
@@ -145,7 +152,7 @@ def x(s, mp4):
     if info and info.get("state") == "failed": raise RuntimeError(f"x processing: {info}")
     t = s["title"].replace(" #shorts", "").strip()
     post = requests.post("https://api.x.com/2/tweets", headers=H, timeout=60,
-                         json={"text": f"{t}\n\nEvery pin explained free 👇\nhttps://jsa-masterchief.github.io/iot-visualized/ {' '.join(s.get('hashtags', [])[:3])}"[:280],
+                         json={"text": f"{t}\n\n{(s.get('description') or '').splitlines()[0] if s.get('description') else ''}\n\n{' '.join(('#' + h.lstrip('#')) for h in s.get('hashtags', [])[:3])}"[:280],
                                "media": {"media_ids": [mid]}}).json()
     if "data" not in post: raise RuntimeError(f"x post: {post}")
     return f"https://x.com/wiredmindlabs/status/{post['data']['id']}"

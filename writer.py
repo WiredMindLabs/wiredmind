@@ -55,6 +55,9 @@ HARD RULES
 - Every line must make sense heard once, on its own. Short sentences. Never quote a source's awkward wording; say it plainly.
 - 6 to 8 beats. Total spoken words (all "say" fields) between 60 and 90.
 - Beat 1 is the hook: at most 12 words, a problem the viewer has had or a surprising claim from the facts. Never start with "Did you know".
+- The viewer knows nothing about this board. Before naming a second chip, a header or a signal, say in a few plain words what it is
+  or what it does, using only the facts (e.g. "this board has a second chip just for Wi-Fi" only if the facts say so). One idea per beat.
+- The camera must show what the beat talks about: a pin beat shows that pin, a chip beat shows that chip. Never point the camera at one thing while talking about another.
 - "say" is for a text-to-speech voice: write numbers as digits with units as words ("3.3 volts", "40 milliamps"), pins as "GPIO 12", "pin D8".
 - "show" is the same sentence for on-screen captions, same words in the same order, but units as symbols ("3.3 V", "40 mA") and pins joined ("GPIO12").
 - "head": optional headline when the topic shifts, max 4 words, wrap the key word in <em></em>. Use it on beat 1 and 2-3 other beats.
@@ -62,7 +65,7 @@ HARD RULES
 - "cam": pick one object from CAMERAS (copy it exactly, without the label). Change the camera at least 3 times. If a focus pin is given, use it on the beats about that pin.
 - The last beat has "end": true and is the call to action, max 16 words: first a short question that makes viewers comment
   (about their own experience with this trap/part, e.g. "Has GPIO 12 ever bitten you? Tell me below."), then ask them to follow for one every day.
-  Vary the wording every time. Don't say "smash", "like and subscribe" or "link in bio" (the link is on screen).
+  Vary the wording every time. Don't say "smash", "like and subscribe", "link in bio" or name any website.
 - Also return "title" (max 60 chars, no clickbait lies, end with " #shorts"), "description" (2 short lines, no hashtags) and "hashtags" (5 to 7, no #shorts).
 
 Return JSON: {"title":..., "description":..., "hashtags":[...], "beats":[{"say":..., "show":..., "head":..., "cards":[...], "cam":{...}, "end":false}, ...]}"""
