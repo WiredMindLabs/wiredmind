@@ -585,7 +585,7 @@
   },
   "2701021429-1-adafruit-sths34pf80": {
    "id": "2701021429-1-adafruit-sths34pf80",
-   "status": "approved",
+   "status": "held",
    "title": "STHS34PF80 IR Sensor Explained #shorts",
    "description": "How thermal presence sensing works on the STHS34PF80.\nLearn how it detects moving and still targets over I2C.",
    "hashtags": [
@@ -626,7 +626,7 @@
    "posted": {},
    "msg_id": 36,
    "file_id": "BAACAgUAAxkDAAMkazjAB6pF0eTRFgABLlo_qirvTaKxAAK1LQAC1xnJVUTOuZ2SzWGmPQQ",
-   "decided": "2027-01-02T09:37:51.331118+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021429-2-ingenuity": {
    "id": "2701021429-2-ingenuity",
@@ -674,7 +674,7 @@
   },
   "2701021429-3-adafruit-fan-5v-3368": {
    "id": "2701021429-3-adafruit-fan-5v-3368",
-   "status": "approved",
+   "status": "held",
    "title": "How Miniature Cooling Fans Work #shorts",
    "description": "Learn how miniature brushless fans work and how to power them safely.\nHere is what you need to know about wiring a 5V fan.",
    "hashtags": [
@@ -715,7 +715,7 @@
    "posted": {},
    "msg_id": 33,
    "file_id": "BAACAgUAAxkDAAMhazi_ikHsl-cy2svfbZIDVplVOp4AArItAALXGclVpBGIqlxXmao9BA",
-   "decided": "2027-01-02T09:50:56.064271+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021429-5-adafruit-pc-joystick-seesaw": {
    "id": "2701021429-5-adafruit-pc-joystick-seesaw",
@@ -808,7 +808,7 @@
   },
   "2701021429-7-cmi-1295-0585t": {
    "id": "2701021429-7-cmi-1295-0585t",
-   "status": "approved",
+   "status": "held",
    "title": "How 5V Magnetic Buzzers Work #shorts",
    "description": "Discover how magnetic buzzer indicators create steady warning tones in household appliances.\nLearn their operating voltage range and current draw.",
    "hashtags": [
@@ -849,11 +849,11 @@
    "posted": {},
    "msg_id": 35,
    "file_id": "BAACAgUAAxkDAAMjazi_v_1OXS9cl2wrt89vWEBa_vsAArQtAALXGclVEhlw9CYVvzQ9BA",
-   "decided": "2027-01-02T09:37:19.480895+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021429-4-hc-sr04": {
    "id": "2701021429-4-hc-sr04",
-   "status": "approved",
+   "status": "held",
    "title": "Fix your HC SR04 code timeout #shorts",
    "description": "Stop your distance sensor from locking up your loop.\nPass a proper timeout to pulseIn.",
    "hashtags": [
@@ -883,11 +883,11 @@
    "posted": {},
    "msg_id": 43,
    "file_id": "BAACAgUAAxkDAAMrazjDjNVAAd5mXu88qrSVR97C_40AArgtAALXGclVb6rre7OSbGk9BA",
-   "decided": "2027-01-02T09:38:57.308099+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021429-8-jwst": {
    "id": "2701021429-8-jwst",
-   "status": "approved",
+   "status": "held",
    "title": "Webb Telescope Micrometeoroid Strike #shorts",
    "description": "Micrometeoroids hit the James Webb Space Telescope in space.\nEngineers compensated for mirror damage using an actuator.",
    "hashtags": [
@@ -926,11 +926,11 @@
    "posted": {},
    "msg_id": 42,
    "file_id": "BAACAgUAAxkDAAMqazjDZOAR6yN5686IEvB_qAFIiBIAArctAALXGclV8i3avwexfXc9BA",
-   "decided": "2027-01-02T09:38:27.502939+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021527-3-hc-sr04": {
    "id": "2701021527-3-hc-sr04",
-   "status": "approved",
+   "status": "held",
    "title": "HC-SR04 Close Range Traps #shorts",
    "description": "Why your ultrasonic sensor gives bad readings at short distances.\nLearn the minimum reliable range for the HC-SR04.",
    "hashtags": [
@@ -961,11 +961,11 @@
    "posted": {},
    "msg_id": 48,
    "file_id": "BAACAgUAAxkDAAMwazjM9LLcnyOjFuIJ5nioiS5RYJ0AAtYtAALXGclVSwZ42x5LHFo9BA",
-   "decided": "2027-01-02T10:16:06.537020+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021527-4-sparkfun-energy-harvester-ltc3588": {
    "id": "2701021527-4-sparkfun-energy-harvester-ltc3588",
-   "status": "approved",
+   "status": "held",
    "title": "How Can Walking Motion Power a Watch? #shorts",
    "description": "Learn how energy harvesting turns motion into steady usable voltage.\nHere is how tiny power supply circuits manage kinetic energy.",
    "hashtags": [
@@ -1005,11 +1005,11 @@
    "posted": {},
    "msg_id": 49,
    "file_id": "BAACAgUAAxkDAAMxazjNkyFA1trO1OREegABcqOHfvEfAALaLQAC1xnJVXybslJOA5RkPQQ",
-   "decided": "2027-01-02T10:16:47.135341+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021527-5-hubble": {
    "id": "2701021527-5-hubble",
-   "status": "approved",
+   "status": "held",
    "title": "The Tiny Error That Blunted Hubble #shorts",
    "description": "A 1.3 millimeter mistake caused a massive optics problem.\nHow a testing device led to the wrong mirror shape.",
    "hashtags": [
@@ -1054,11 +1054,11 @@
    "posted": {},
    "msg_id": 50,
    "file_id": "BAACAgUAAxkDAAMyazjOAzIk2T588HoWkHLWM6guhdkAAt0tAALXGclVYWyxSDyLAAEWPQQ",
-   "decided": "2027-01-02T10:17:28.699924+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021527-2-adafruit-7seg-backpack-0-56-qt": {
    "id": "2701021527-2-adafruit-7seg-backpack-0-56-qt",
-   "status": "approved",
+   "status": "held",
    "title": "How Do Digital Watches Show Numbers? #shorts",
    "description": "Learn how segment display modules present digital numbers.\nSee how the HT16K33 driver and address jumpers work.",
    "hashtags": [
@@ -1099,11 +1099,11 @@
    "posted": {},
    "msg_id": 51,
    "file_id": "BAACAgUAAxkDAAMzazjOp2amQD9eGabP9uV1rJ_OoBkAAt4tAALXGclV1UD1S0TUVjs9BA",
-   "decided": "2027-01-02T10:18:04.707872+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021527-1-ingenuity": {
    "id": "2701021527-1-ingenuity",
-   "status": "approved",
+   "status": "held",
    "title": "Ginny's 4-Gram Mars Antenna #shorts",
    "description": "NASA's Ingenuity helicopter uses a 4-gram antenna on Mars.\nHere is how its telecommunication system handles data.",
    "hashtags": [
@@ -1142,11 +1142,11 @@
    "msg_id": 52,
    "file_id": "BAACAgUAAxkDAAM0azjOyaVfxVV3ah_Z0xYJzq_uWxgAAuAtAALXGclVGXD9CdZJdqo9BA",
    "replaces": "2701021429-2-ingenuity",
-   "decided": "2027-01-02T10:18:40.424262+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021549-voyager-long": {
    "id": "2701021549-voyager-long",
-   "status": "approved",
+   "status": "held",
    "title": "How Engineers Keep Voyager Working",
    "description": "A computer fault fixed with a 45-hour round trip, nuclear batteries, a 3.7 m dish and a golden record.\nThe engineering that keeps the Voyager probes going.",
    "hashtags": [
@@ -1193,11 +1193,11 @@
    "yt_id": "Vvxa_A_OCek",
    "msg_id": 53,
    "file_id": "BAACAgUAAxkDAAM1azjYzD0ceqrwFFwpzjCdhBb1-TMAAustAALXGclVYUugQocJL389BA",
-   "decided": "2027-01-02T11:12:32.391118+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021630-3-m5-atomic-poe-base": {
    "id": "2701021630-3-m5-atomic-poe-base",
-   "status": "approved",
+   "status": "held",
    "title": "Can a Network Cable Charge a Laptop? #shorts",
    "description": "Power over Ethernet sends power through the network port.\nHigher power versions can even charge laptops.",
    "hashtags": [
@@ -1238,11 +1238,11 @@
    "posted": {},
    "msg_id": 55,
    "file_id": "BAACAgUAAxkDAAM3azja9DxQ_tK0IggB3Yp1XMkxfCoAAvAtAALXGclVQmt5sGjVamY9BA",
-   "decided": "2027-01-02T11:13:12.618908+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021630-1-ingenuity": {
    "id": "2701021630-1-ingenuity",
-   "status": "approved",
+   "status": "held",
    "title": "Can a Cellphone Chip Survive on Mars? #shorts",
    "description": "Ingenuity, nicknamed Ginny, flew on Mars from 2021 to 2024.\nIts motion sensor is a cellphone-grade chip, the Bosch BMI-160.",
    "hashtags": [
@@ -1281,11 +1281,11 @@
    "posted": {},
    "msg_id": 56,
    "file_id": "BAACAgUAAxkDAAM4azjbTwL6F84kgVbl_LXlk2HAVoAAAvEtAALXGclVcecN4QoxaW89BA",
-   "decided": "2027-01-02T11:13:46.748594+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021630-2-adafruit-max31856": {
    "id": "2701021630-2-adafruit-max31856",
-   "status": "approved",
+   "status": "held",
    "title": "How Does a Thermostat Know How Hot It Is? #shorts",
    "description": "Some thermostats sense temperature with a thermocouple.\nHere is the board that reads one.",
    "hashtags": [
@@ -1326,7 +1326,7 @@
    "posted": {},
    "msg_id": 57,
    "file_id": "BAACAgUAAxkDAAM5azjc8_24BrpVip5kFBDkoSvqJUMAAvItAALXGclV-KHO6Zo7lwY9BA",
-   "decided": "2027-01-02T11:21:14.235097+00:00"
+   "decided": "2027-01-02T18:18:06.367059+00:00"
   },
   "2701021802-1-hc-sr04": {
    "id": "2701021802-1-hc-sr04",
