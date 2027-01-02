@@ -117,11 +117,17 @@ async def frames(spec, tl, total, comp, mp4, wav, only=None, rng=None):
                    "modelUrl": f"{SITE}components/{spec['part']}/model.glb"}, "stage.html"
     async with CDP(HERE / "stage", *((1920, 1080) if wide else (1080, 1920))) as c:
         await c.cmd("Page.navigate", url=f"http://127.0.0.1:{c.srv.server_address[1]}/{page}")
-        for _ in range(240):
-            await asyncio.sleep(.25)
-            try:
-                if await c.ev("document.title") == "stage-ready" and await c.ev("typeof window.boot") == "function": break
-            except Exception: pass
+        url = f"http://127.0.0.1:{c.srv.server_address[1]}/{page}"
+        for attempt in range(3):            # the page pulls three.js and fonts from a CDN; a slow network once left a render machine without it
+            ok = False
+            for _ in range(360):
+                await asyncio.sleep(.25)
+                try:
+                    if await c.ev("document.title") == "stage-ready" and await c.ev("typeof window.boot") == "function": ok = True; break
+                except Exception: pass
+            if ok: break
+            print(f"  stage not ready after 90 s, reloading (attempt {attempt + 2})", flush=True)
+            await c.cmd("Page.navigate", url=url)
         print("stage:", await c.ev(f"boot({json.dumps(S)})"))
         if only is not None:        # stills for checking the layout
             for t in only:
