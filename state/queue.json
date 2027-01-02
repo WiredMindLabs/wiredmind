@@ -1209,7 +1209,7 @@
   },
   "2701021630-1-ingenuity": {
    "id": "2701021630-1-ingenuity",
-   "status": "pending",
+   "status": "approved",
    "title": "Can a Cellphone Chip Survive on Mars? #shorts",
    "description": "Ingenuity, nicknamed Ginny, flew on Mars from 2021 to 2024.\nIts motion sensor is a cellphone-grade chip, the Bosch BMI-160.",
    "hashtags": [
@@ -1248,7 +1248,7 @@
    "posted": {},
    "msg_id": 56,
    "file_id": "BAACAgUAAxkDAAM4azjbTwL6F84kgVbl_LXlk2HAVoAAAvEtAALXGclVcecN4QoxaW89BA",
-   "decided": null
+   "decided": "2027-01-02T11:13:46.748594+00:00"
   }
  },
  "slots_done": [
@@ -1286,7 +1286,8 @@
   413605644,
   413605645,
   413605646,
-  413605647
+  413605647,
+  413605648
  ],
  "report_sent": "2027-01-02"
 }
