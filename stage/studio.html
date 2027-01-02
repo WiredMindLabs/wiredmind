@@ -111,7 +111,7 @@ window.boot = async S => {
   const box = new THREE.Box3().setFromObject(m), mid = box.getCenter(new THREE.Vector3());
   part.mid = mid; { const fl = grid(600, 60, '#2a2f44', '#151825', .45); fl.position.y = box.min.y - .45; part.sc.add(fl);
     const catcher = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({ opacity: .45 })); catcher.rotation.x = -Math.PI / 2; catcher.position.y = box.min.y - .5; catcher.receiveShadow = true; part.sc.add(catcher); }
-  part.find = n => { if (n === 'mems') return mems.position.clone(); const o = m.getObjectByName(n) || m.getObjectByName('C__' + n) || m.getObjectByName('P__' + n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
+  part.find = n => { if (n === 'mems') return mems.position.clone(); if (n === 'reedcap') return reedG.position.clone(); const o = m.getObjectByName(n) || m.getObjectByName('C__' + n) || m.getObjectByName('P__' + n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
   // the surface the chirp hits in the close-up: a framed grid panel, moved by "wall": {"y": ...}
   part.wall = new THREE.Group(); part.sc.add(part.wall);
   { const slab = new THREE.Mesh(new THREE.BoxGeometry(90, 7, 46), matte('#2a2e3a', .95)); slab.position.y = 3.5; part.wall.add(slab);
@@ -267,6 +267,23 @@ window.boot = async S => {
   part.memsSet = (g, show) => { mems.visible = show; mass.position.x = g * 2.2;
     springs.forEach((l, k) => { const x0 = k ? 13 : -13, x1 = k ? 7 + g * 2.2 : -7 + g * 2.2, pts = [];
       for (let i = 0; i <= 12; i++) { const x = x0 + (x1 - x0) * i / 12; pts.push(x, 0, i % 2 ? 1.2 : -1.2); } pts[2] = 0; pts[pts.length - 1] = 0; setPts(l, pts); }); };
+
+  // ---- REED SWITCH close-up (part scene, away from the board): glass capsule, two flexible reeds, a bar magnet with field lines
+  const reedG = new THREE.Group(); part.sc.add(reedG); reedG.position.set(0, -140, 0); reedG.visible = false;
+  const glass = new THREE.Mesh(new THREE.CapsuleGeometry(3.2, 26, 8, 32), new THREE.MeshPhysicalMaterial({ color: '#dfe6ff', roughness: .05, transmission: .9, thickness: .6, transparent: true, opacity: .35 }));
+  glass.rotation.z = Math.PI / 2; reedG.add(glass);
+  const reedMat = matte('#c7cad2', .3, .85);
+  const reedA = new THREE.Group(), reedB = new THREE.Group(); reedG.add(reedA, reedB);
+  const mkReed = (grp, sgn) => { const lead = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 14, 12), reedMat); lead.rotation.z = Math.PI / 2; lead.position.x = sgn * 22; reedG.add(lead);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(12, .5, 1.6), reedMat); blade.position.x = -sgn * 6; grp.add(blade); grp.position.set(sgn * 14, sgn * .9, 0); };
+  mkReed(reedA, -1); mkReed(reedB, 1);
+  const magnet = new THREE.Group(); reedG.add(magnet);
+  const mN = new THREE.Mesh(new THREE.BoxGeometry(8, 3, 3), new THREE.MeshStandardMaterial({ color: '#8d7dff', roughness: .5 })), mS = new THREE.Mesh(new THREE.BoxGeometry(8, 3, 3), matte('#d4d7de', .5, .2));
+  mN.position.x = -4; mS.position.x = 4; magnet.add(mN, mS);
+  const fieldLines = [0, 1, 2].map(() => { const l = mkLine(part.sc, [new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], AC, 2, true); part.sc.remove(l); reedG.add(l); return l; });
+  part.reedSet = (m, show) => { reedG.visible = show; const k = clamp((m - .55) / .3);        // the reeds snap together once the field is strong enough
+    magnet.position.set(0, 34 - 24 * m, 0); reedA.rotation.z = -.066 * k; reedB.rotation.z = -.066 * k;
+    fieldLines.forEach((l, i) => { const r = 6 + i * 3.5, pts = []; for (let j = 0; j <= 24; j++) { const a = Math.PI * j / 24; pts.push(-Math.cos(a) * (r + 2), magnet.position.y - Math.sin(a) * r * .8, 0); } setPts(l, pts); l.material.opacity = m * .9; }); };
   // photons and electrons on the light sensor (close-up)
   const eGeo = new THREE.BufferGeometry(), eMax = 60; eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(eMax * 3), 3));
   const electrons = new THREE.Points(eGeo, new THREE.PointsMaterial({ color: '#8d7dff', size: 7, sizeAttenuation: false, transparent: true, depthWrite: false })); part.sc.add(electrons);
@@ -334,7 +351,7 @@ window.boot = async S => {
     const desk = await prop('metal_office_desk', 20, 'x', [0, 0, -8], 0);
     const lampP = await prop('desk_lamp_arm_01', 6.2, 'x', [-6.5, desk.box.max.y, -11], .5);
     lampP.o.traverse(m => { if (m.isMesh && /light/i.test(m.material.name)) { m.material = m.material.clone(); m.material.emissive = new THREE.Color('#ffe6c0'); m.material.emissiveIntensity = 3; } });
-    const lampLight = new THREE.PointLight('#ffd9a8', 120, 40, 1.8); lampLight.position.set(-4.5, desk.box.max.y + 5.5, -8); lampLight.castShadow = true; world.sc.add(lampLight);
+    const lampLight = new THREE.PointLight('#ffd9a8', spec.world.laptop ? 35 : 120, 40, 1.8); lampLight.position.set(-4.5, desk.box.max.y + 5.5, -8); lampLight.castShadow = true; world.sc.add(lampLight);
     const top = desk.box.max.y;
     // the phone: 0.75 x 1.6 dm slab (units are 10 cm), rounded, glass front, a picture that keeps itself upright
     const phone = new THREE.Group(); world.sc.add(phone);
@@ -352,6 +369,33 @@ window.boot = async S => {
       c.fillStyle = '#ffe6b0'; c.beginPath(); c.arc(w / 5, -h / 4, h / 10, 0, 7); c.fill(); c.restore(); tex.needsUpdate = true; };
     let shown = null;
     phone.position.set(2.5, top + 3.2, -3);
+    if (spec.world.laptop) {             // a modern laptop instead: aluminium base, hinged lid, screen that sleeps; magnet and reed switch shown in x-ray
+      phone.visible = false;
+      const alu = new THREE.MeshPhysicalMaterial({ color: '#aeb2bb', metalness: .8, roughness: .45, clearcoat: .2, envMapIntensity: .7 });
+      const lap = new THREE.Group(); world.sc.add(lap); lap.position.set(1.5, top + .05, -5); lap.rotation.y = -.35;
+      const base = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(3.1, 2.15, .12), { depth: .1, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 3 }), alu);
+      base.rotation.x = -Math.PI / 2; base.position.y = 0; base.castShadow = base.receiveShadow = true; lap.add(base);
+      const keys = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .95), new THREE.MeshStandardMaterial({ color: '#15161b', roughness: .8 })); keys.rotation.x = -Math.PI / 2; keys.position.set(0, .121, -.35); lap.add(keys);
+      const pad = new THREE.Mesh(new THREE.PlaneGeometry(1.05, .65), new THREE.MeshStandardMaterial({ color: '#a7abb4', roughness: .35, metalness: .6 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, .121, .55); lap.add(pad);
+      const hinge = new THREE.Group(); hinge.position.set(0, .12, -1.075); lap.add(hinge);
+      const lid = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(3.1, 2.1, .12), { depth: .06, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 3 }), alu);
+      lid.position.set(0, 1.05, -.075); lid.castShadow = true; hinge.add(lid);
+      const lcv = document.createElement('canvas'); lcv.width = 900; lcv.height = 600; const lt = new THREE.CanvasTexture(lcv); lt.colorSpace = THREE.SRGBColorSpace;
+      { const c = lcv.getContext('2d'), g = c.createLinearGradient(0, 0, 900, 600); g.addColorStop(0, '#3b2a78'); g.addColorStop(.6, '#c04a7a'); g.addColorStop(1, '#f6a94a'); c.fillStyle = g; c.fillRect(0, 0, 900, 600);
+        c.fillStyle = 'rgba(255,255,255,.85)'; c.font = '700 54px Inter, sans-serif'; c.fillText('9:41', 60, 110); lt.needsUpdate = true; }
+      const lscr = new THREE.Mesh(new THREE.PlaneGeometry(2.86, 1.86), new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff', emissiveMap: lt, emissiveIntensity: 1, roughness: .15 }));
+      lscr.position.set(0, 1.05, .006); hinge.add(lscr);
+      // x-ray markers: the magnet in the lid's front edge, the reed switch in the base under it
+      const magM = new THREE.Mesh(new THREE.BoxGeometry(.5, .06, .12), new THREE.MeshStandardMaterial({ color: '#8d7dff', emissive: '#8d7dff', emissiveIntensity: .8, transparent: true, opacity: 0 }));
+      magM.position.set(1.0, 1.95, -.03); hinge.add(magM);
+      const reedM = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .45, 12), new THREE.MeshStandardMaterial({ color: '#f2f3f7', emissive: '#f2f3f7', emissiveIntensity: .6, transparent: true, opacity: 0 }));
+      reedM.rotation.z = Math.PI / 2; reedM.position.set(1.0, .06, .9); lap.add(reedM);
+      street.laptop = (ang, xr) => { hinge.rotation.x = THREE.MathUtils.degToRad(90 - ang);      // 90° upright, above 90 tilts back, 0 lies closed on the keyboard
+        lscr.material.emissiveIntensity = ang > 12 ? 1 : 0; magM.material.opacity = reedM.material.opacity = xr; };
+      street.lapFind = n => { lap.updateMatrixWorld(true);
+        return ({ laptop: new THREE.Vector3(0, .6, 0).applyMatrix4(lap.matrixWorld), hinge: new THREE.Vector3(0, .2, -1.075).applyMatrix4(lap.matrixWorld),
+          magnet: magM.getWorldPosition(new THREE.Vector3()), reed: reedM.getWorldPosition(new THREE.Vector3()), keyboard: new THREE.Vector3(0, .15, -.2).applyMatrix4(lap.matrixWorld) })[n]; };
+    }
     // the gravity arrow: always straight down from the phone
     const arrow = new THREE.Group(); world.sc.add(arrow);
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.5, 12), new THREE.MeshBasicMaterial({ color: '#8d7dff' })); shaft.position.y = -.75; arrow.add(shaft);
@@ -361,7 +405,7 @@ window.boot = async S => {
       arrow.visible = gShow > .01; arrow.position.copy(phone.position); arrow.scale.setScalar(Math.max(.001, gShow)); };
     street.set = () => {};
     street.mid = new THREE.Vector3(0, top + 2, -4);
-    street.find = n => ({ phone: phone.position.clone(), desk: new THREE.Vector3(0, top, -8), lamp: new THREE.Vector3(-5, top + 4, -10), arrow: phone.position.clone().add(new THREE.Vector3(0, -1.6, 0)) })[n] || null;
+    street.find = n => (street.lapFind && street.lapFind(n)) || ({ phone: phone.position.clone(), desk: new THREE.Vector3(0, top, -8), lamp: new THREE.Vector3(-5, top + 4, -10), arrow: phone.position.clone().add(new THREE.Vector3(0, -1.6, 0)) })[n] || null;
     drawScreen(0);
   }
   const scenes = { part, world };
@@ -417,7 +461,9 @@ window.boot = async S => {
       const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationAxis(w.axle, ang)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
       new THREE.Matrix4().copy(par.matrixWorld).invert().multiply(R).multiply(restW).decompose(w.o.position, w.o.quaternion, w.o.scale); });
     if (street.set) street.set(tween(t, 'lamp', 'world', v => v.on, 0), tween(t, 'sky', 'world', v => v.night, 0));
+    if (part.reedSet) part.reedSet(tween(t, 'reed', 'part', v => v.mag, 0), !!(last(t, 'reed', 'part') && last(t, 'reed', 'part').v.show !== false));
     if (part.memsSet) part.memsSet(tween(t, 'mems', 'part', v => v.g, 0), !!(last(t, 'mems', 'part') && last(t, 'mems', 'part').v.show !== false));
+    if (street.laptop) street.laptop(tween(t, 'lid', 'world', v => v.angle, 105), tween(t, 'xray', 'world', v => v.show ? 1 : 0, 0));
     if (street.phone) street.phone(tween(t, 'phone', 'world', v => v.tilt, 0), tween(t, 'gravity', 'world', v => v.show ? 1 : 0, 0));
     if (street.tv) { const tc = last(t, 'tv', 'world'), pr = last(t, 'press', 'world'), pk2 = pr ? clamp(1 - Math.abs(t - pr.t0 - .25) / .35) : 0;
       street.tv(tween(t, 'tv', 'world', v => v.on ?? 1, 0), tc ? String(tc.v.ch || '1') : '1', pk2); }

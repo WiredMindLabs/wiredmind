@@ -1,0 +1,361 @@
+{
+ "kind": "studio",
+ "part": "adafruit-reed-door-sensor",
+ "aspect": "9:16",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "world": {
+  "preset": "desk",
+  "laptop": true
+ },
+ "format": "how it works",
+ "topic": "studio:reed:laptop",
+ "title": "How Does Your Laptop Know You Closed the Lid? #shorts",
+ "description": "From the laptop lid down to two metal reeds in glass: how a reed switch works.\nQuick test at the end: what would you answer?\nDesk and lamp models: Poly Haven (CC0).",
+ "hashtags": [
+  "engineering",
+  "electronics",
+  "howitworks",
+  "laptop",
+  "magnets",
+  "physics"
+ ],
+ "source": "Wikipedia: Reed switch · Adafruit reed sensor product page",
+ "beats": [
+  {
+   "say": "How does your laptop know you closed the lid?",
+   "show": "How does your laptop know you closed the lid?",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "laptop",
+      "dist": 11,
+      "az": 30,
+      "el": 16
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": "laptop",
+      "dist": 9,
+      "az": 20,
+      "el": 14
+     },
+     "dur": 3
+    },
+    {
+     "lid": {
+      "angle": 105
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 1.0,
+     "lid": {
+      "angle": 0
+     },
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "say": "Laptops have used reed switches to go to sleep when the lid is closed.",
+   "show": "Laptops have used reed switches to go to sleep when the lid is closed.",
+   "scene": "world",
+   "do": [
+    {
+     "lid": {
+      "angle": 105
+     },
+     "dur": 1.2
+    },
+    {
+     "cam": {
+      "target": [
+       0,
+       14,
+       -5
+      ],
+      "dist": 26,
+      "az": 35,
+      "el": 18
+     },
+     "dur": 2.5
+    }
+   ]
+  },
+  {
+   "say": "Close the lid, and a magnet comes down over the switch.",
+   "show": "Close the lid, and a magnet comes down over the switch.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "laptop",
+      "dist": 8,
+      "az": 70,
+      "el": 20
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.2,
+     "xray": {
+      "show": true
+     },
+     "dur": 0.5
+    },
+    {
+     "at": 0.6,
+     "lid": {
+      "angle": 0
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.9,
+     "tag": {
+      "on": "magnet",
+      "text": "magnet",
+      "accent": true,
+      "side": -1,
+      "until": 1.9
+     }
+    },
+    {
+     "at": 2.1,
+     "tag": {
+      "on": "reed",
+      "text": "reed switch",
+      "side": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "A reed switch is two flexible metal contacts, sealed in a glass envelope.",
+   "show": "A reed switch is two flexible metal contacts, sealed in a glass envelope.",
+   "scene": "part",
+   "do": [
+    {
+     "reed": {
+      "mag": 0,
+      "show": true
+     },
+     "dur": 0.01
+    },
+    {
+     "cam": {
+      "target": "reedcap",
+      "dist": 150,
+      "az": 8,
+      "el": 14
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": "reedcap",
+      "dist": 125,
+      "az": 14,
+      "el": 12
+     },
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "With no magnet, a small gap keeps them apart, and the circuit is open.",
+   "show": "With no magnet, a small gap keeps them apart, and the circuit is open.",
+   "scene": "part",
+   "do": [
+    {
+     "cam": {
+      "target": "reedcap",
+      "dist": 70,
+      "az": 0,
+      "el": 6
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.8,
+     "code": {
+      "line": "no magnet   -> gap -> OPEN"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Bring a magnet near, and the reeds attract each other and touch.",
+   "show": "Bring a magnet near, and the reeds attract each other and touch.",
+   "scene": "part",
+   "do": [
+    {
+     "cam": {
+      "target": [
+       0,
+       -128,
+       0
+      ],
+      "dist": 120,
+      "az": 6,
+      "el": 8
+     },
+     "dur": 1.6
+    },
+    {
+     "at": 0.3,
+     "reed": {
+      "mag": 1,
+      "show": true
+     },
+     "dur": 2.2
+    },
+    {
+     "at": 2.2,
+     "code": {
+      "line": "magnet near -> touch -> CLOSED"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Take it away, and their spring force pulls them apart again.",
+   "show": "Take it away, and their spring force pulls them apart again.",
+   "scene": "part",
+   "do": [
+    {
+     "at": 0.3,
+     "reed": {
+      "mag": 0,
+      "show": true
+     },
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "say": "Door alarms use the same trick. This sensor closes when its magnet is within about 13 millimetres.",
+   "show": "Door alarms use the same trick. This sensor closes when its magnet is within about 13 mm.",
+   "scene": "part",
+   "do": [
+    {
+     "reed": {
+      "show": false
+     }
+    },
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "cam": {
+      "dist": 170,
+      "az": 30,
+      "el": 40
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "dist": 140,
+      "az": 20,
+      "el": 35
+     },
+     "dur": 3
+    },
+    {
+     "at": 1.6,
+     "code": {
+      "line": "closes within ~13 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "So when the lid closes, the switch closes too, and the laptop goes to sleep.",
+   "show": "So when the lid closes, the switch closes too, and the laptop goes to sleep.",
+   "scene": "world",
+   "do": [
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "cam": {
+      "target": "laptop",
+      "dist": 10,
+      "az": -25,
+      "el": 15
+     },
+     "dur": 0.01
+    },
+    {
+     "lid": {
+      "angle": 105
+     },
+     "dur": 0.01
+    },
+    {
+     "xray": {
+      "show": true
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.8,
+     "lid": {
+      "angle": 0
+     },
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "say": "Quick test. This reed switch is normally open. With the magnet far away, is its circuit open or closed? Drop your answer in the comments, and follow for more.",
+   "show": "Quick test. This reed switch is normally open. With the magnet far away, is its circuit open or closed? Drop your answer in the comments, and follow for more.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": [
+       0,
+       13,
+       -5
+      ],
+      "dist": 24,
+      "az": 30,
+      "el": 18
+     },
+     "dur": 4
+    },
+    {
+     "xray": {
+      "show": false
+     },
+     "dur": 0.3
+    },
+    {
+     "at": 0.3,
+     "quiz": {
+      "q": "A normally open reed switch, magnet far away: is the circuit open or closed?",
+      "options": [
+       "Open",
+       "Closed",
+       "It flickers",
+       "It shorts out"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
