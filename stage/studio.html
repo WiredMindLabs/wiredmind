@@ -167,7 +167,13 @@ window.boot = async S => {
     ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'].forEach(n => { const w = cm.getObjectByName(n); if (!w) return;
       const rim = w.children.find(c => /Rim/.test(c.name)) || w, rb = new THREE.Box3().setFromObject(rim);
       const ctr = rb.getCenter(new THREE.Vector3()).sub(car.position), rad = new THREE.Box3().setFromObject(w).getSize(new THREE.Vector3()).y / 2;
-      const axle = axleOf(rim);       // the real axle direction (front wheels are steered, so it is not simply across the car)
+      // the model's front wheels are posed steered; straighten every wheel so its axle points straight across the car (world z)
+      const measured = axleOf(rim), fix = new THREE.Quaternion().setFromUnitVectors(measured, new THREE.Vector3(0, 0, 1));
+      const cw = ctr.clone().add(car.position), straighten = new THREE.Matrix4().makeTranslation(cw.x, cw.y, cw.z)
+        .multiply(new THREE.Matrix4().makeRotationFromQuaternion(fix)).multiply(new THREE.Matrix4().makeTranslation(-cw.x, -cw.y, -cw.z));
+      w.children.forEach(c => { c.updateMatrixWorld(true);
+        new THREE.Matrix4().copy(c.parent.matrixWorld).invert().multiply(straighten).multiply(c.matrixWorld).decompose(c.position, c.quaternion, c.scale); c.updateMatrix(); });
+      const axle = new THREE.Vector3(0, 0, 1);
       w.children.filter(c => !/BrakePad/.test(c.name)).forEach(c => wheels.push({ o: c, ctrLocal: ctr, rad, axle, rest: c.matrix.clone() })); }); }
   world.wall = new THREE.Group(); world.sc.add(world.wall);
   { const w = new THREE.Mesh(new THREE.BoxGeometry(2, 40, 90), matte('#454b5e', .9)); w.position.y = 20; world.wall.add(w);
