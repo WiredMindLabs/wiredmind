@@ -1350,7 +1350,8 @@
    "posted": {},
    "msg_id": 60,
    "file_id": "BAACAgUAAxkDAAM8azkVUy9m-OEVdMbFYsJMsAfNMGMAAnsuAALXGclV5_1w6s14qMc9BA",
-   "decided": "2027-01-02T15:27:25.562809+00:00"
+   "decided": "2027-01-02T15:27:25.562809+00:00",
+   "notes": "Car should be going backwards towards the wall as this is a parking example, also the front tires of the car are not having normal rolling motion make sure to correct that rest all looks amazing good job"
   }
  },
  "slots_done": [
@@ -1393,7 +1394,8 @@
   413605648,
   413605649,
   413605650,
-  413605651
+  413605651,
+  413605652
  ],
  "report_sent": "2027-01-02"
 }
