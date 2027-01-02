@@ -219,6 +219,7 @@ window.boot = async S => {
     if (!B) return def; const a = A ? get(A.v) : def, b = get(B.v), kk = ease((t - B.t0) / (B.dur || 1));
     return typeof a === 'number' ? lerp(a, b, kk) : kk < 1 ? a : b; };
 
+  const setPts = (l, flat) => { l.geometry.dispose(); const g = new LineGeometry(); g.setPositions(flat); l.geometry = g; l.computeLineDistances(); };
   const arc = (c, dir, side, rad, half, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const a = lerp(-half, half, i / n);
     return c.clone().addScaledVector(dir, Math.cos(a) * rad).addScaledVector(side, Math.sin(a) * rad); });
   for (const sc of Object.values(scenes)) { sc.pool = []; sc.cone = [mkLine(sc.sc, [new THREE.Vector3(), new THREE.Vector3(0,1,0)], AC, 2, true), mkLine(sc.sc, [new THREE.Vector3(), new THREE.Vector3(0,1,0)], AC, 2, true)]; }
@@ -273,14 +274,18 @@ window.boot = async S => {
         speed = reach / Math.max(.3, ta - c.t0); }
       const gap = v.gap ?? (v.spacing ?? 3.2) / speed;              // fronts stay evenly spaced in space, however slow they travel
       const below = q => q.clone().sub(plane.p).dot(dir) <= 0;
+      // clip an arc at the surface into separate contiguous pieces (never join the two ends of a clipped arc with a straight line)
+      const runs = pts => { const out = []; let cur = []; pts.forEach(q => { if (below(q)) cur.push(q); else { if (cur.length > 1) out.push(cur); cur = []; } }); if (cur.length > 1) out.push(cur); return out; };
       for (let i = 0; i < n; i++) {
         const age = t - c.t0 - i * gap; if (age < 0) continue;
         const sDist = age * speed; if (sDist > (dst ? reach + 2 : go)) continue;
         const fade = dst && sDist > go ? .85 - .45 * (sDist - go) / Math.max(reach - go, 1) : 1 - .25 * sDist / Math.max(go, 1);
-        const parts = [arc(src, dir, side, Math.max(.4, sDist), half).filter(below)];                              // outgoing front, clipped at the surface
-        if (dst && sDist > go) parts.push(arc(img, dir.clone().negate(), side, sDist, half).filter(below));        // reflected front, growing back from the surface
-        for (const pts of parts) { if (pts.length < 2) continue;
-          const l = getArc(SC, used++); l.geometry.setPositions(pts.flatMap(q => [q.x, q.y, q.z])); l.material.color.copy(color); l.material.opacity = clamp(fade); l.visible = true; }
+        // outgoing front (clipped at the surface); once its middle has bounced, its leftover edges fade out within a few units
+        const outK = sDist <= go ? 1 : clamp(1 - (sDist - go) / 3);
+        const parts = outK > 0 ? runs(arc(src, dir, side, Math.max(.4, sDist), half, 60)).map(p => [p, outK]) : [];
+        if (dst && sDist > go) parts.push(...runs(arc(img, dir.clone().negate(), side, sDist, half, 60)).map(p => [p, 1]));   // the echo, growing back from the surface
+        for (const [pts, k] of parts) { if (pts.length < 2) continue;
+          const l = getArc(SC, used++); setPts(l, pts.flatMap(q => [q.x, q.y, q.z])); l.material.color.copy(color); l.material.opacity = clamp(fade * k); l.visible = true; }
       }
     }
     for (const sc of Object.values(scenes)) sc.pool.forEach((l, i) => l.visible = sc === SC && i < used);
@@ -290,7 +295,7 @@ window.boot = async S => {
     SC.cone.forEach(l => l.visible = false);
     if (cc && cc.v.show !== false) { const src = P(cc.v.from), L = cc.v.len ?? 90, a = D2R((cc.v.angle ?? 15) / 2), u = easeOut((t - cc.t0) / .8);
       [-1, 1].forEach((sg, i) => { const e = new THREE.Vector3(src.x + Math.sin(a * sg) * L * u, src.y + Math.cos(a) * L * u, src.z);
-        SC.cone[i].geometry.setPositions([src.x, src.y, src.z, e.x, e.y, e.z]); SC.cone[i].computeLineDistances(); SC.cone[i].visible = true; }); }
+        setPts(SC.cone[i], [src.x, src.y, src.z, e.x, e.y, e.z]); SC.cone[i].visible = true; }); }
 
     rpass.scene = SC.sc; bokeh.scene = SC.sc; bokeh.uniforms.focus.value = cam.position.distanceTo(tg);
     grade.uniforms.seed.value = (t * 60) % 97; composer.render();
