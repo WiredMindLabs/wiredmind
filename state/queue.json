@@ -923,7 +923,7 @@
   },
   "2701021527-4-sparkfun-energy-harvester-ltc3588": {
    "id": "2701021527-4-sparkfun-energy-harvester-ltc3588",
-   "status": "pending",
+   "status": "approved",
    "title": "How Can Walking Motion Power a Watch? #shorts",
    "description": "Learn how energy harvesting turns motion into steady usable voltage.\nHere is how tiny power supply circuits manage kinetic energy.",
    "hashtags": [
@@ -963,7 +963,7 @@
    "posted": {},
    "msg_id": 49,
    "file_id": "BAACAgUAAxkDAAMxazjNkyFA1trO1OREegABcqOHfvEfAALaLQAC1xnJVXybslJOA5RkPQQ",
-   "decided": null
+   "decided": "2027-01-02T10:16:47.135341+00:00"
   },
   "2701021527-5-hubble": {
    "id": "2701021527-5-hubble",
@@ -1043,7 +1043,8 @@
   413605638,
   413605639,
   413605640,
-  413605641
+  413605641,
+  413605642
  ],
  "report_sent": "2027-01-02"
 }
