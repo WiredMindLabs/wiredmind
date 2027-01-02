@@ -441,6 +441,12 @@
    "decided": "2027-01-02T07:12:52.449131+00:00",
    "errors": {
     "instagram": "ig upload: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+   },
+   "retries": {
+    "instagram": {
+     "n": 1,
+     "at": "2027-01-02T16:00:52.421577+00:00"
+    }
    }
   },
   "2701011940-3-jwst": {
