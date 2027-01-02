@@ -204,8 +204,10 @@ window.boot = async S => {
   async function buildStreet() {
     const lg = await new Promise((ok, no) => new GLTFLoader().load('models/ph/street_lamp_01/street_lamp_01.gltf', ok, undefined, no));
     const lamp = lg.scene; let bulbMat = null;
+    let glassMat = null;
     lamp.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true;
-      if (/bulb/i.test(o.material.name)) { o.material = o.material.clone(); o.material.emissive = new THREE.Color('#ffd9a0'); o.material.emissiveIntensity = 0; bulbMat = o.material; } });
+      if (/bulb/i.test(o.material.name)) { o.material = o.material.clone(); o.material.emissive = new THREE.Color('#ffd9a0'); o.material.emissiveIntensity = 0; bulbMat = o.material; o.castShadow = false; }
+      if (/glass/i.test(o.material.name)) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .55; o.material.emissive = new THREE.Color('#ffcf8a'); o.material.emissiveIntensity = 0; glassMat = o.material; o.castShadow = false; } });
     let bb = new THREE.Box3().setFromObject(lamp), sz = bb.getSize(new THREE.Vector3());
     if (sz.z > sz.y * 1.5) lamp.rotation.x = -Math.PI / 2;          // some exports are z-up
     lamp.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(lamp); sz = bb.getSize(new THREE.Vector3());
@@ -213,7 +215,9 @@ window.boot = async S => {
     bb = new THREE.Box3().setFromObject(lamp); lamp.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); lamp.updateMatrixWorld(true);
     world.sc.add(lamp);
     // where the bulb is: centre of the bulb mesh (fallback: top of the lamp)
-    let bulbPos = null; lamp.traverse(o => { if (o.isMesh && o.material === bulbMat) bulbPos = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); });
+    let bulbPos = null, glassBox = new THREE.Box3();
+    lamp.traverse(o => { if (o.isMesh && o.material === bulbMat) bulbPos = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); if (o.isMesh && o.material === glassMat) glassBox.expandByObject(o); });
+    if (!glassBox.isEmpty()) bulbPos = glassBox.getCenter(new THREE.Vector3());          // light comes from inside the glass cage
     bb = new THREE.Box3().setFromObject(lamp); if (!bulbPos) bulbPos = new THREE.Vector3(0, bb.max.y - 2, 0);
     // pavement, kerb and road
     const pave = new THREE.Mesh(new THREE.BoxGeometry(400, .8, 40), new THREE.MeshStandardMaterial({ color: '#23262f', roughness: .85 })); pave.position.set(0, -.4 + .8, 0); pave.receiveShadow = true; world.sc.add(pave);
@@ -224,9 +228,10 @@ window.boot = async S => {
       const o = g2.scene; if (drop) o.children.filter(c => drop.test(c.name)).forEach(c => c.removeFromParent()); o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); o.rotation.y = rotY || 0; o.updateMatrixWorld(true);
       let b2 = new THREE.Box3().setFromObject(o); o.scale.setScalar(size / b2.getSize(new THREE.Vector3())[axis]); o.updateMatrixWorld(true);
       b2 = new THREE.Box3().setFromObject(o); o.position.set(pos[0] - (b2.min.x + b2.max.x) / 2, pos[1] - b2.min.y, pos[2] - (b2.min.z + b2.max.z) / 2); world.sc.add(o); };
-    await prop('modular_street_seating', 18, 'x', [-26, .8, -6], 0);          // a 1.8 m bench
+    await prop('modular_street_seating', 14, 'x', [-22, .8, -8], 0, /connector|seat_bench|suspended_support_02|crossbar/);   // one assembled park bench from the kit, ~2.3 m
     await prop('fire_hydrant', 8, 'y', [22, .8, 12], .6, /aged/);             // a 0.8 m hydrant (the file also holds an aged variant)
     // the light it makes: a warm spotlight with soft shadows, a faint beam and a pool on the pavement
+    const inner = new THREE.PointLight('#ffcf8a', 0, 14, 2); inner.position.copy(bulbPos); world.sc.add(inner);
     const spot = new THREE.SpotLight('#ffd9a0', 0, 120, .62, .7, 1.2); spot.position.copy(bulbPos); spot.target.position.set(bulbPos.x, 0, bulbPos.z);
     spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); world.sc.add(spot, spot.target);
     const beamH = bulbPos.y - .8, beam = new THREE.Mesh(new THREE.ConeGeometry(beamH * .62, beamH, 48, 1, true),
@@ -243,7 +248,7 @@ window.boot = async S => {
     const sensorPos = new THREE.Vector3(bulbPos.x, bb.max.y + .6, bulbPos.z);
     const cell = new THREE.Mesh(new THREE.SphereGeometry(1.1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#cfd3dc', roughness: .15, transmission: .4, thickness: .5 }));
     cell.position.copy(sensorPos).y -= .6; world.sc.add(cell);
-    street.set = (on, night) => { bulbMat && (bulbMat.emissiveIntensity = 6 * on); spot.intensity = 900 * on; beam.material.uniforms.k.value = on; pool.material.opacity = .85 * on;
+    street.set = (on, night) => { bulbMat && (bulbMat.emissiveIntensity = 8 * on); glassMat && (glassMat.emissiveIntensity = .9 * on); inner.intensity = 60 * on; spot.intensity = 900 * on; beam.material.uniforms.k.value = on; pool.material.opacity = .85 * on;
       const sky = new THREE.Color('#2d3150').lerp(new THREE.Color('#05060a'), night); world.sc.background = sky; world.sc.fog.color.copy(sky);
       world.sc.userData.hemi.intensity = lerp(.55, .12, night); world.sc.userData.key.intensity = lerp(1.2, .12, night); world.sc.userData.key.color.set(night > .5 ? '#9fb0ff' : '#ffffff'); };
     street.mid = new THREE.Vector3(bulbPos.x, bulbPos.y * .55, bulbPos.z);

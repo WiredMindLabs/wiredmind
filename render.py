@@ -24,13 +24,24 @@ def repo_json(rel):
     return json.load(urllib.request.urlopen(IOTV_RAW + rel))
 
 
+# words the voice mispronounces, spelled the way they should sound (the captions keep the real spelling)
+SAY_AS = [(r"\bkilohms?\b", lambda m: "kilo ohms" if m.group(0).endswith("s") else "kilo ohm"),
+          (r"\bmegohms?\b", lambda m: "mega ohms" if m.group(0).endswith("s") else "mega ohm"),
+          (r"\bkilohertz\b", lambda m: "kilo hertz")]
+
+
+def say_as(text):
+    for pat, rep in SAY_AS: text = re.sub(pat, rep, text, flags=re.I)
+    return text
+
+
 def voice(spec, out):
     from kokoro import KPipeline
     pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
     audio, tl, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
     for b in spec["beats"]:
         clips, spoken = [], []
-        for res in pipe(b["say"], voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.08)):
+        for res in pipe(say_as(b["say"]), voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.08)):
             off = sum(len(c) for c in clips) / SR
             clips.append(res.audio.numpy())
             for tok in res.tokens or []:
