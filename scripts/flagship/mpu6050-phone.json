@@ -1,0 +1,398 @@
+{
+ "kind": "studio",
+ "part": "mpu6050",
+ "aspect": "9:16",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "world": {
+  "preset": "desk"
+ },
+ "format": "how it works",
+ "topic": "studio:mpu6050:phone",
+ "title": "How Does Your Phone Know Which Way Is Up? #shorts",
+ "description": "From the phone in your hand down to a proof mass on springs: how an accelerometer feels gravity.\nQuick test at the end: what would you answer?\nDesk and lamp models: Poly Haven (CC0).",
+ "hashtags": [
+  "engineering",
+  "electronics",
+  "howitworks",
+  "smartphone",
+  "physics",
+  "sensors"
+ ],
+ "source": "Wikipedia: Accelerometer · MPU6050 board data",
+ "beats": [
+  {
+   "say": "How does your phone know which way is up?",
+   "show": "How does your phone know which way is up?",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "phone",
+      "dist": 9,
+      "az": -15,
+      "el": 6
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": "phone",
+      "dist": 7.5,
+      "az": -5,
+      "el": 4
+     },
+     "dur": 3
+    },
+    {
+     "phone": {
+      "tilt": 0
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 1.2,
+     "phone": {
+      "tilt": 90
+     },
+     "dur": 1.1
+    }
+   ]
+  },
+  {
+   "say": "Phones use a tiny MEMS accelerometer to detect movement and orientation.",
+   "show": "Phones use a tiny MEMS accelerometer to detect movement and orientation.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": [
+       0,
+       14,
+       -5
+      ],
+      "dist": 30,
+      "az": 25,
+      "el": 14
+     },
+     "dur": 2.5
+    },
+    {
+     "phone": {
+      "tilt": 0
+     },
+     "dur": 1.2
+    },
+    {
+     "at": 1.0,
+     "tag": {
+      "on": "phone",
+      "text": "accelerometer inside",
+      "accent": true,
+      "side": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "Held still, it measures gravity: about 9.81 metres per second squared.",
+   "show": "Held still, it measures gravity: about 9.81 m/s².",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "phone",
+      "dist": 10,
+      "az": 10,
+      "el": 8
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.4,
+     "gravity": {
+      "show": true
+     },
+     "dur": 0.6
+    },
+    {
+     "at": 0.6,
+     "tag": {
+      "on": "arrow",
+      "text": "gravity",
+      "accent": true,
+      "side": 1
+     }
+    },
+    {
+     "at": 1.0,
+     "code": {
+      "line": "at rest: a = 9.81 m/s² (1 g)"
+     }
+    }
+   ]
+  },
+  {
+   "say": "This board has one inside its MPU6050, next to a 3-axis gyroscope.",
+   "show": "This board has one inside its MPU6050, next to a 3-axis gyroscope.",
+   "scene": "part",
+   "do": [
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "cam": {
+      "target": "chip",
+      "dist": 60,
+      "az": 25,
+      "el": 40
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": "chip",
+      "dist": 45,
+      "az": 35,
+      "el": 45
+     },
+     "dur": 3
+    },
+    {
+     "at": 0.6,
+     "hl": "chip"
+    },
+    {
+     "at": 0.8,
+     "tag": {
+      "on": "chip",
+      "text": "MPU6050",
+      "accent": true,
+      "side": 1
+     }
+    },
+    {
+     "at": 1.4,
+     "code": {
+      "line": "3-axis accelerometer + 3-axis gyroscope"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Inside, a tiny proof mass hangs on thin beams.",
+   "show": "Inside, a tiny proof mass hangs on thin beams.",
+   "scene": "part",
+   "do": [
+    {
+     "hl": ""
+    },
+    {
+     "mems": {
+      "g": 0,
+      "show": true
+     },
+     "dur": 0.01
+    },
+    {
+     "cam": {
+      "target": "mems",
+      "dist": 120,
+      "az": 15,
+      "el": 58
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": "mems",
+      "dist": 96,
+      "az": 25,
+      "el": 52
+     },
+     "dur": 3
+    },
+    {
+     "at": 0.8,
+     "tag": {
+      "on": "mems",
+      "text": "proof mass",
+      "accent": true,
+      "side": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "Tilt it, and the mass deflects from its neutral position.",
+   "show": "Tilt it, and the mass deflects from its neutral position.",
+   "scene": "part",
+   "do": [
+    {
+     "at": 0.3,
+     "mems": {
+      "g": 1,
+      "show": true
+     },
+     "dur": 1.4
+    },
+    {
+     "at": 2.0,
+     "mems": {
+      "g": -0.6,
+      "show": true
+     },
+     "dur": 1
+    }
+   ]
+  },
+  {
+   "say": "The chip measures the capacitance between fixed beams and beams on the mass.",
+   "show": "The chip measures the capacitance between fixed beams and beams on the mass.",
+   "scene": "part",
+   "do": [
+    {
+     "mems": {
+      "g": 0.8,
+      "show": true
+     },
+     "dur": 1.2
+    },
+    {
+     "cam": {
+      "target": "mems",
+      "dist": 70,
+      "az": 10,
+      "el": 60
+     },
+     "dur": 2.4
+    },
+    {
+     "at": 0.6,
+     "code": {
+      "line": "gap changes -> capacitance changes"
+     }
+    }
+   ]
+  },
+  {
+   "say": "When gravity pulls along the phone's side instead of its length, it switches to landscape.",
+   "show": "When gravity pulls along the phone's side instead of its length, it switches to landscape.",
+   "scene": "world",
+   "do": [
+    {
+     "mems": {
+      "show": false
+     }
+    },
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "cam": {
+      "target": "phone",
+      "dist": 11,
+      "az": -10,
+      "el": 6
+     },
+     "dur": 0.01
+    },
+    {
+     "gravity": {
+      "show": true
+     },
+     "dur": 0.01
+    },
+    {
+     "phone": {
+      "tilt": 0
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 1.0,
+     "phone": {
+      "tilt": 90
+     },
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "say": "Its gyroscope drifts over time, so it is combined with the accelerometer.",
+   "show": "Its gyroscope drifts over time, so it is combined with the accelerometer.",
+   "scene": "part",
+   "do": [
+    {
+     "cam": {
+      "target": "chip",
+      "dist": 50,
+      "az": -30,
+      "el": 35
+     },
+     "dur": 2.5
+    },
+    {
+     "at": 0.3,
+     "hl": "chip"
+    },
+    {
+     "at": 0.8,
+     "code": {
+      "line": "gyro drifts -> fuse with accelerometer"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Quick test. You drop your phone. What does the accelerometer read while it falls? Drop your answer in the comments, and follow for more.",
+   "show": "Quick test. You drop your phone. What does the accelerometer read while it falls? Drop your answer in the comments, and follow for more.",
+   "scene": "world",
+   "do": [
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "cam": {
+      "target": [
+       0,
+       13,
+       -5
+      ],
+      "dist": 26,
+      "az": 30,
+      "el": 16
+     },
+     "dur": 4
+    },
+    {
+     "gravity": {
+      "show": false
+     },
+     "dur": 0.3
+    },
+    {
+     "at": 0.3,
+     "quiz": {
+      "q": "You drop your phone. What does the accelerometer read while it falls?",
+      "options": [
+       "9.81 m/s²",
+       "Zero",
+       "Double, 19.6 m/s²",
+       "It switches off"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

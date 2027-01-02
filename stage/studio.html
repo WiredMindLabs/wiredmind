@@ -111,7 +111,7 @@ window.boot = async S => {
   const box = new THREE.Box3().setFromObject(m), mid = box.getCenter(new THREE.Vector3());
   part.mid = mid; { const fl = grid(600, 60, '#2a2f44', '#151825', .45); fl.position.y = box.min.y - .45; part.sc.add(fl);
     const catcher = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({ opacity: .45 })); catcher.rotation.x = -Math.PI / 2; catcher.position.y = box.min.y - .5; catcher.receiveShadow = true; part.sc.add(catcher); }
-  part.find = n => { const o = m.getObjectByName(n) || m.getObjectByName('C__' + n) || m.getObjectByName('P__' + n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
+  part.find = n => { if (n === 'mems') return mems.position.clone(); const o = m.getObjectByName(n) || m.getObjectByName('C__' + n) || m.getObjectByName('P__' + n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
   // the surface the chirp hits in the close-up: a framed grid panel, moved by "wall": {"y": ...}
   part.wall = new THREE.Group(); part.sc.add(part.wall);
   { const slab = new THREE.Mesh(new THREE.BoxGeometry(90, 7, 46), matte('#2a2e3a', .95)); slab.position.y = 3.5; part.wall.add(slab);
@@ -193,8 +193,9 @@ window.boot = async S => {
   }
   if (preset === 'street') await buildStreet();
   if (preset === 'livingroom') await buildLivingRoom();
-  world.mid = preset === 'street' ? street.mid : preset === 'livingroom' ? street.mid : new THREE.Vector3(-30, 6, 0);
-  world.find = n => { if (preset === 'street' || preset === 'livingroom') return street.find(n); if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
+  if (preset === 'desk') await buildDesk();
+  world.mid = preset === 'parking' ? new THREE.Vector3(-30, 6, 0) : street.mid;
+  world.find = n => { if (preset !== 'parking') return street.find(n); if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
     if (n === 'bumper') return new THREE.Vector3(world.carBox.min.x - .3, 5, 0).add(car.position);
     if (n === 'wall') return new THREE.Vector3(world.wall.position.x + 1, 4, 0); return null; };
 
@@ -249,6 +250,23 @@ window.boot = async S => {
     street.find = n => ({ lamp: new THREE.Vector3(bulbPos.x, bulbPos.y + 1, bulbPos.z), bulb: bulbPos.clone(), sensor: sensorPos.clone(),
       ground: new THREE.Vector3(bulbPos.x, 1, bulbPos.z), base: new THREE.Vector3(0, 6, 0) })[n] || null;
   }
+
+  // ---- MEMS close-up (part scene, away from the board): a proof mass on springs between fixed comb fingers
+  const mems = new THREE.Group(); part.sc.add(mems); mems.position.set(0, -60, 0); mems.visible = false;
+  const memsMat = matte('#c9ccd4', .4, .6), fixMat = matte('#6f7587', .6, .4), acMat = new THREE.MeshStandardMaterial({ color: '#8d7dff', emissive: '#8d7dff', emissiveIntensity: .5, roughness: .4 });
+  const mass = new THREE.Group(); mems.add(mass);
+  mass.add(new THREE.Mesh(new THREE.BoxGeometry(14, 1.2, 8), acMat));
+  const fingers = [];
+  for (let i = -3; i <= 3; i++) { const mf = new THREE.Mesh(new THREE.BoxGeometry(.5, 1, 5), memsMat); mf.position.set(i * 2, 0, 6.5); mass.add(mf);
+    const ff = new THREE.Mesh(new THREE.BoxGeometry(.5, 1, 5), fixMat); ff.position.set(i * 2 + .9, 0, 7.5); mems.add(ff); fingers.push(ff);
+    const mf2 = mf.clone(); mf2.position.z = -6.5; mass.add(mf2); const ff2 = ff.clone(); ff2.position.z = -7.5; mems.add(ff2); }
+  const anchorL = new THREE.Mesh(new THREE.BoxGeometry(2, 1.6, 4), fixMat); anchorL.position.set(-14, 0, 0); mems.add(anchorL); const anchorR = anchorL.clone(); anchorR.position.x = 14; mems.add(anchorR);
+  const springs = [mkLine(part.sc, [new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], INK, 3), mkLine(part.sc, [new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], INK, 3)];
+  springs.forEach(l => { part.sc.remove(l); mems.add(l); });
+  const sub = new THREE.Mesh(new THREE.BoxGeometry(34, .4, 22), matte('#1b1e27', .9)); sub.position.y = -1; sub.receiveShadow = true; mems.add(sub);
+  part.memsSet = (g, show) => { mems.visible = show; mass.position.x = g * 2.2;
+    springs.forEach((l, k) => { const x0 = k ? 13 : -13, x1 = k ? 7 + g * 2.2 : -7 + g * 2.2, pts = [];
+      for (let i = 0; i <= 12; i++) { const x = x0 + (x1 - x0) * i / 12; pts.push(x, 0, i % 2 ? 1.2 : -1.2); } pts[2] = 0; pts[pts.length - 1] = 0; setPts(l, pts); }); };
   // photons and electrons on the light sensor (close-up)
   const eGeo = new THREE.BufferGeometry(), eMax = 60; eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(eMax * 3), 3));
   const electrons = new THREE.Points(eGeo, new THREE.PointsMaterial({ color: '#8d7dff', size: 7, sizeAttenuation: false, transparent: true, depthWrite: false })); part.sc.add(electrons);
@@ -303,6 +321,49 @@ window.boot = async S => {
     street.isRoom = true;
     drawScreen('1');
   }
+
+  // ---- DESK preset: Poly Haven CC0 desk and desk lamp; the phone is built here (rounded slab, glass screen, camera bump)
+  async function buildDesk() {
+    const prop = async (name, size, axis, pos, rotY) => { const g2 = await new Promise((ok, no) => new GLTFLoader().load(`models/ph/${name}/${name}.gltf`, ok, undefined, no));
+      const o = g2.scene; o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); o.rotation.y = rotY || 0; o.updateMatrixWorld(true);
+      let b2 = new THREE.Box3().setFromObject(o); o.scale.setScalar(size / b2.getSize(new THREE.Vector3())[axis]); o.updateMatrixWorld(true);
+      b2 = new THREE.Box3().setFromObject(o); o.position.set(pos[0] - (b2.min.x + b2.max.x) / 2, pos[1] - b2.min.y, pos[2] - (b2.min.z + b2.max.z) / 2); world.sc.add(o); o.updateMatrixWorld(true);
+      return { o, box: new THREE.Box3().setFromObject(o) }; };
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#15161b', roughness: .7 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.sc.add(floor);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(400, 80), new THREE.MeshStandardMaterial({ color: '#252834', roughness: .95 })); back.position.set(0, 40, -20); back.receiveShadow = true; world.sc.add(back);
+    const desk = await prop('metal_office_desk', 20, 'x', [0, 0, -8], 0);
+    const lampP = await prop('desk_lamp_arm_01', 6.2, 'x', [-6.5, desk.box.max.y, -11], .5);
+    lampP.o.traverse(m => { if (m.isMesh && /light/i.test(m.material.name)) { m.material = m.material.clone(); m.material.emissive = new THREE.Color('#ffe6c0'); m.material.emissiveIntensity = 3; } });
+    const lampLight = new THREE.PointLight('#ffd9a8', 120, 40, 1.8); lampLight.position.set(-4.5, desk.box.max.y + 5.5, -8); lampLight.castShadow = true; world.sc.add(lampLight);
+    const top = desk.box.max.y;
+    // the phone: 0.75 x 1.6 dm slab (units are 10 cm), rounded, glass front, a picture that keeps itself upright
+    const phone = new THREE.Group(); world.sc.add(phone);
+    const rr = (w, h, r) => { const sh = new THREE.Shape(); sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - r, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); sh.lineTo(w / 2, h / 2 - r);
+      sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return sh; };
+    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(.75, 1.6, .12), { depth: .06, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, bevelSegments: 4, curveSegments: 16 }),
+      new THREE.MeshPhysicalMaterial({ color: '#2c2f38', metalness: .7, roughness: .3, clearcoat: 1 })); body.position.z = -.05; body.castShadow = true; phone.add(body);
+    const cv = document.createElement('canvas'); cv.width = 540; cv.height = 1150; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const screen = new THREE.Mesh(new THREE.ShapeGeometry(rr(.7, 1.55, .1)), new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff', emissiveMap: tex, emissiveIntensity: 1.1, roughness: .15 }));
+    { const uv = screen.geometry.attributes.uv, pos = screen.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / .7 + .5, pos.getY(i) / 1.55 + .5); }
+    screen.position.z = .04; phone.add(screen);
+    const drawScreen = ang => { const c = cv.getContext('2d'); c.fillStyle = '#0b0c12'; c.fillRect(0, 0, 540, 1150); c.save(); c.translate(270, 575); c.rotate(ang);
+      const w = ang ? 1000 : 480, h = ang ? 470 : 640; const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, '#f6a94a'); g.addColorStop(.5, '#c04a7a'); g.addColorStop(1, '#3b2a78');
+      c.fillStyle = g; c.fillRect(-w / 2, -h / 2, w, h); c.fillStyle = '#1b1430'; c.beginPath(); c.moveTo(-w / 2, h / 2); c.lineTo(-w / 6, -h / 10); c.lineTo(w / 10, h / 5); c.lineTo(w / 3, -h / 6); c.lineTo(w / 2, h / 2); c.fill();
+      c.fillStyle = '#ffe6b0'; c.beginPath(); c.arc(w / 5, -h / 4, h / 10, 0, 7); c.fill(); c.restore(); tex.needsUpdate = true; };
+    let shown = null;
+    phone.position.set(2.5, top + 3.2, -3);
+    // the gravity arrow: always straight down from the phone
+    const arrow = new THREE.Group(); world.sc.add(arrow);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.5, 12), new THREE.MeshBasicMaterial({ color: '#8d7dff' })); shaft.position.y = -.75; arrow.add(shaft);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(.1, .28, 16), new THREE.MeshBasicMaterial({ color: '#8d7dff' })); head.rotation.x = Math.PI; head.position.y = -1.6; arrow.add(head);
+    street.phone = (tilt, gShow) => { phone.rotation.set(0, -.35, -THREE.MathUtils.degToRad(tilt)); phone.updateMatrixWorld(true);
+      const want = tilt > 45 ? Math.PI / 2 : 0; if (want !== shown) { drawScreen(want); shown = want; }
+      arrow.visible = gShow > .01; arrow.position.copy(phone.position); arrow.scale.setScalar(Math.max(.001, gShow)); };
+    street.set = () => {};
+    street.mid = new THREE.Vector3(0, top + 2, -4);
+    street.find = n => ({ phone: phone.position.clone(), desk: new THREE.Vector3(0, top, -8), lamp: new THREE.Vector3(-5, top + 4, -10), arrow: phone.position.clone().add(new THREE.Vector3(0, -1.6, 0)) })[n] || null;
+    drawScreen(0);
+  }
   const scenes = { part, world };
   // ---- cinematic post: depth of field on the camera's target, bloom on lights, vignette + film grain + slight lens fringe
   const PR = S.fast ? 1 : 1.5, composer = new EffectComposer(r); composer.setPixelRatio(PR); composer.setSize(W, H);
@@ -356,6 +417,8 @@ window.boot = async S => {
       const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationAxis(w.axle, ang)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
       new THREE.Matrix4().copy(par.matrixWorld).invert().multiply(R).multiply(restW).decompose(w.o.position, w.o.quaternion, w.o.scale); });
     if (street.set) street.set(tween(t, 'lamp', 'world', v => v.on, 0), tween(t, 'sky', 'world', v => v.night, 0));
+    if (part.memsSet) part.memsSet(tween(t, 'mems', 'part', v => v.g, 0), !!(last(t, 'mems', 'part') && last(t, 'mems', 'part').v.show !== false));
+    if (street.phone) street.phone(tween(t, 'phone', 'world', v => v.tilt, 0), tween(t, 'gravity', 'world', v => v.show ? 1 : 0, 0));
     if (street.tv) { const tc = last(t, 'tv', 'world'), pr = last(t, 'press', 'world'), pk2 = pr ? clamp(1 - Math.abs(t - pr.t0 - .25) / .35) : 0;
       street.tv(tween(t, 'tv', 'world', v => v.on ?? 1, 0), tc ? String(tc.v.ch || '1') : '1', pk2); }
     const wallY = tween(t, 'wall', 'part', v => v.y, 70); part.wall.position.set(mid.x, wallY, mid.z);
