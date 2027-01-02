@@ -844,7 +844,7 @@
   },
   "2701021429-8-jwst": {
    "id": "2701021429-8-jwst",
-   "status": "pending",
+   "status": "approved",
    "title": "Webb Telescope Micrometeoroid Strike #shorts",
    "description": "Micrometeoroids hit the James Webb Space Telescope in space.\nEngineers compensated for mirror damage using an actuator.",
    "hashtags": [
@@ -883,7 +883,7 @@
    "posted": {},
    "msg_id": 42,
    "file_id": "BAACAgUAAxkDAAMqazjDZOAR6yN5686IEvB_qAFIiBIAArctAALXGclV8i3avwexfXc9BA",
-   "decided": null
+   "decided": "2027-01-02T09:38:27.502939+00:00"
   }
  },
  "slots_done": [
@@ -907,7 +907,8 @@
   413605631,
   413605632,
   413605633,
-  413605634
+  413605634,
+  413605635
  ],
  "report_sent": "2027-01-02"
 }
