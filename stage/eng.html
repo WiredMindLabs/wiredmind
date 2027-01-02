@@ -248,7 +248,7 @@ window.boot = async S => {
   const heads = []; let h = ''; spec.beats.forEach(b => { if (b.head) h = b.head; heads.push(h); });
 
   const v3 = new THREE.Vector3(), proj = p => { v3.copy(p).project(cam); return [(v3.x * .5 + .5) * W, (-v3.y * .5 + .5) * H, v3.z]; };
-  let lastHead = null, lastCards = -1, lastPhrase = null, lastCall = -1;
+  let lastHead = null, lastCards = -1, lastPhrase = null, lastCall = -1, callSide = {};
 
   window.seek = t => {
     let b = 0; while (b + 1 < tl.length && tl[b + 1].start <= t) b++;
@@ -340,11 +340,25 @@ window.boot = async S => {
 
     // callouts on groups
     if (lastCall !== b) { $('#labels').innerHTML = (C.callouts || []).map(c => `<div class="call"><div class="ln"></div><div class="dot"></div><div class="tx">${c.text}${c.note ? `<small>${c.note}</small>` : ''}</div></div>`).join(''); lastCall = b; }
+    // labels: appear only after the camera settles, keep one side for the whole beat (no flipping as the view orbits),
+    // stay fully inside the picture band (portrait: below the cards, above the captions; wide: below the headline, above the captions),
+    // and never overlap each other
+    const band = wide ? { x0: 40, x1: W - 40, y0: 320, y1: H - 200 } : { x0: 40, x1: W - 40, y0: 700, y1: 1380 };
+    const placed = [];
     [...$('#labels').children].forEach((e, i) => { const c = C.callouts[i], bx = gBox(c.group), p = bx.getCenter(new THREE.Vector3());
-      const [x, y] = proj(p), side = c.side || (x > W / 2 ? -1 : 1), u = easeOut((t - T.start - .4 - i * .25) / .45);
-      e.style.opacity = u; e.style.transform = `translate(${x}px,${y}px)`; const tx = e.querySelector('.tx'), L = 140 * u;
-      tx.style.left = (side > 0 ? L + 20 : -L - 20 - tx.offsetWidth) + 'px'; tx.style.top = (-100 - tx.offsetHeight / 2) + 'px';
-      const ln = e.querySelector('.ln'), dx = side * (L + 20), dy = -100; ln.style.width = Math.hypot(dx, dy) + 'px'; ln.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`; });
+      const [x, y] = proj(p), key = b + ':' + i;
+      callSide[key] = callSide[key] || c.side || (x > W / 2 ? -1 : 1);
+      const side = callSide[key], settle = b ? 1.15 : .5, u = easeOut((t - T.start - settle - i * .25) / .45);
+      const inBand = x > band.x0 && x < band.x1 && y > band.y0 - 40 && y < band.y1 + 40;
+      e.style.opacity = inBand ? u : 0; e.style.transform = `translate(${x}px,${y}px)`;
+      const tx = e.querySelector('.tx'), tw = tx.offsetWidth, th = tx.offsetHeight;
+      let ax = side > 0 ? x + 160 : x - 160 - tw, ay = y - 100 - th / 2;
+      ax = Math.min(Math.max(ax, band.x0), band.x1 - tw); ay = Math.min(Math.max(ay, band.y0), band.y1 - th);
+      for (const r of placed) if (ax < r.x + r.w + 16 && ax + tw + 16 > r.x && ay < r.y + r.h + 16 && ay + th + 16 > r.y) ay = Math.min(r.y + r.h + 20, band.y1 - th);
+      placed.push({ x: ax, y: ay, w: tw, h: th });
+      tx.style.left = (ax - x) + 'px'; tx.style.top = (ay - y) + 'px';
+      const ex = Math.min(Math.max(x, ax), ax + tw) - x, ey = Math.min(Math.max(y, ay), ay + th) - y;
+      const ln = e.querySelector('.ln'); ln.style.width = Math.hypot(ex, ey) + 'px'; ln.style.transform = `rotate(${Math.atan2(ey, ex)}rad)`; });
 
     // headline, source, cards (numbers count up), captions, chapter card, end card, progress
     if (heads[b] !== lastHead) { $('#head').innerHTML = heads[b]; lastHead = heads[b]; let fs = wide ? 84 : 104; $('#head').style.fontSize = fs + 'px';
