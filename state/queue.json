@@ -429,11 +429,19 @@
    "music": "Electronic A Groove Out.mp3",
    "duration": 33.95,
    "created": "2027-01-01T14:18:59.091107+00:00",
-   "posted": {},
+   "posted": {
+    "youtube": {
+     "url": "https://youtube.com/shorts/cMEcUfj0HI8",
+     "at": "2027-01-02T16:00:16.765592+00:00"
+    }
+   },
    "msg_id": 16,
    "file_id": "BAACAgUAAxkDAAMQaze11hYaIe4fojlB69aSD8eo6hAAAhwkAALMQLlVlVjku2GZSZE9BA",
    "replaces": "0006-tsop38238",
-   "decided": "2027-01-02T07:12:52.449131+00:00"
+   "decided": "2027-01-02T07:12:52.449131+00:00",
+   "errors": {
+    "instagram": "ig upload: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+   }
   },
   "2701011940-3-jwst": {
    "id": "2701011940-3-jwst",
