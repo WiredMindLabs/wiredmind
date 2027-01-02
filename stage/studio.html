@@ -406,7 +406,8 @@ window.boot = async S => {
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.5, 12), new THREE.MeshBasicMaterial({ color: '#8d7dff' })); shaft.position.y = -.75; arrow.add(shaft);
     const head = new THREE.Mesh(new THREE.ConeGeometry(.1, .28, 16), new THREE.MeshBasicMaterial({ color: '#8d7dff' })); head.rotation.x = Math.PI; head.position.y = -1.6; arrow.add(head);
     street.phone = (tilt, gShow) => { phone.rotation.set(0, -.35, -THREE.MathUtils.degToRad(tilt)); phone.updateMatrixWorld(true);
-      const want = tilt > 45 ? Math.PI / 2 : 0; if (want !== shown) { drawScreen(want); shown = want; }
+      // the phone turns clockwise, so the picture is drawn turned the other way (-90°) to stay level
+      const want = tilt > 45 ? -Math.PI / 2 : 0; if (want !== shown) { drawScreen(want); shown = want; }
       arrow.visible = gShow > .01; arrow.position.copy(phone.position); arrow.scale.setScalar(Math.max(.001, gShow)); };
     street.set = () => {};
     street.mid = new THREE.Vector3(0, top + 2, -4);
