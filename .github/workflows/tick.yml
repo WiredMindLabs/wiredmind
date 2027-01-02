@@ -28,7 +28,7 @@ jobs:
           STATE_KEY: ${{ secrets.STATE_KEY }}
           SLOTS: ${{ vars.SLOTS || '18:30' }}
           EXTRA_SLOTS: ${{ vars.EXTRA_SLOTS || '' }}
-          PLATFORMS: ${{ vars.PLATFORMS || 'youtube,instagram,x' }}
+          PLATFORMS: ${{ vars.PLATFORMS || 'youtube,instagram' }}
           TICK_MINUTES: "55"
         run: |
           python - <<'PY'

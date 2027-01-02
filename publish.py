@@ -8,7 +8,7 @@ import review
 from review import env
 
 HERE = Path(__file__).parent
-PLATFORMS = [p for p in os.environ.get("PLATFORMS", "youtube,instagram,x").split(",") if p]
+PLATFORMS = [p for p in os.environ.get("PLATFORMS", "youtube,instagram").split(",") if p]
 
 
 def fetch_video(s, dest):

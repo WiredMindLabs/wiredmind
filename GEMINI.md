@@ -19,7 +19,7 @@ The channel runs itself on GitHub Actions. The owner only taps Approve / Reject 
 | every ~15-60 min | `tick.yml` | `run.py tick`: reads Telegram taps; at a posting slot (`SLOTS` variable) posts the oldest approved item (`publish.py`) |
 | Sat 09:00 | `longform.yml` | `run.py long`: a ~5 min 16:9 deep dive, uploaded to YouTube as private; approval makes it public |
 
-Repository variables (Settings > Secrets and variables > Actions > Variables): `DAILY_COUNT` (shorts per night), `SLOTS` (e.g. `08:00,13:00,18:30`), `PLATFORMS` (default `youtube,instagram,x`).
+Repository variables (Settings > Secrets and variables > Actions > Variables): `DAILY_COUNT` (shorts per night), `SLOTS` (e.g. `08:00,13:00,18:30`), `PLATFORMS` (default `youtube,instagram`).
 
 ### Files
 - `topics.py`: topic sources. Formats: `pin trap`, `never do this` (electronics), `how it works` (`data/uses.json`), `engineering` (`data/eng_models.json` + `data/eng_facts/`). `next_topics()` sets the rotation. Used topics are in `state/used.json`.
@@ -47,7 +47,7 @@ Repository variables (Settings > Secrets and variables > Actions > Variables): `
 **Tokens**
 - YouTube: `YT_TOKEN` secret = contents of `token_youtube.json` (made by `yt_auth.py`). If Google revokes it, rerun `python yt_auth.py` locally and update the secret.
 - Instagram: `IG_TOKEN` is a system-user token that does not expire. `IG_USER_ID` is the Instagram business account id.
-- X: `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REFRESH_TOKEN` (first run only; afterwards the rotated token in `state/x_token.enc` is used).
+- X: not posted to. X dropped its free API plan (pay per post); to turn it back on, buy credits in the X developer console and set `PLATFORMS` to `youtube,instagram,x`. Secrets `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REFRESH_TOKEN` are kept.
 - Set secrets from a bash shell: `gh secret set NAME -R WiredMindLabs/wiredmind --body "$VALUE"` (PowerShell piping corrupts values).
 
 ## The engineering animation engine (`stage/eng.html`)
