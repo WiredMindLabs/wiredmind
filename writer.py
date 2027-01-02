@@ -76,7 +76,9 @@ FORMATS = {
     "never do this": "a mistake that damages or breaks things, and how to avoid it",
     "how it works": ("for a general audience, not only makers. Hook with the everyday thing viewers already know (EVERYDAY THING below) as a question, "
                      "e.g. 'How does your car know the wall is there?'. Then reveal the part on screen is how that kind of thing works, then explain "
-                     "the mechanism simply, only from the facts. Never claim this exact part is inside a named product: say 'this kind of sensor'."),
+                     "the mechanism simply, only from the facts. Never claim this exact part is inside a named product: say 'this kind of sensor'. "
+                     "The TITLE is that everyday question or claim in plain words (e.g. 'How Does Your Car Know the Wall Is There?'): "
+                     "no part numbers, no jargon (I2C, GPIO, gameport, MEMS), no 'explained'."),
 }
 
 
@@ -107,6 +109,10 @@ def mechanical(spec, t):
     if not 55 <= words <= 95: errs.append(f"{words} spoken words")
     if beats and len(beats[0].get("say", "").split()) > 13: errs.append("hook too long")
     if beats and not beats[-1].get("end"): errs.append("last beat must be the end card")
+    if t.get("format") == "how it works":
+        title = spec.get("title", "").replace("#shorts", "")
+        if re.search(r"[A-Za-z]*\d[A-Za-z0-9-]{2,}|(I2C|SPI|GPIO|UART|MEMS|PWM|explained)", title, re.I):
+            errs.append("title must be the everyday question in plain words: no part numbers or jargon")
     if beats and beats[-1].get("end"):
         e = beats[-1].get("say", "").lower()
         if "follow" not in e or "?" not in e: errs.append("end beat needs a comment question and 'follow'")

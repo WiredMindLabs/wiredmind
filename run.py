@@ -73,7 +73,9 @@ def plan(n):
     ts = [t["key"] for t in topics.next_topics(2 * n)] if n else []
     stamp, jobs = datetime.now(IST).strftime("%y%m%d%H%M"), []     # ids like 2701011930-1-saturn-v: unique even across overlapping runs
     for r in redo: jobs.append({"keys": r["topic"], "redo": r["id"], "notes": r["notes"]})
-    for i in range(n): jobs.append({"keys": ",".join(k for k in (ts[i:i + 1] + ts[n + i:n + i + 1]))})
+    mains = ts[:n]; used_parts = {k.split(":")[1] for k in mains}
+    backups = [k for k in ts[n:] if k.split(":")[1] not in used_parts]      # a backup never repeats a part already in this run
+    for i in range(n): jobs.append({"keys": ",".join(mains[i:i + 1] + backups[i:i + 1])})
     for i, j in enumerate(jobs): j["num"] = f"{stamp}-{i + 1}"
     print(json.dumps(jobs))
 
