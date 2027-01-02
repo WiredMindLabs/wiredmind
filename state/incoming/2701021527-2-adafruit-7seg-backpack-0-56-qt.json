@@ -1,0 +1,44 @@
+{
+ "id": "2701021527-2-adafruit-7seg-backpack-0-56-qt",
+ "status": "pending",
+ "title": "How Do Digital Watches Show Numbers? #shorts",
+ "description": "Learn how segment display modules present digital numbers.\nSee how the HT16K33 driver and address jumpers work.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "adafruit",
+  "stemmaqts",
+  "leddisplay",
+  "maker"
+ ],
+ "format": "how it works",
+ "topic": "how:adafruit-7seg-backpack-0-56-qt",
+ "facts": [
+  {
+   "text": "Segment displays are often used in digital watches,  pocket calculators and public displays (e.g. cricket score boards).",
+   "ref": "",
+   "source": "Wikipedia: Segment display"
+  },
+  {
+   "text": "A 4-digit 0.56 inch 7-segment LED display on an HT16K33 I2C backpack with two STEMMA QT connectors.",
+   "ref": "",
+   "source": "IoT Visualized: 0.56 in 4-digit 7-segment LED backpack, STEMMA QT (Adafruit)"
+  },
+  {
+   "text": "The display is soldered on and must go the right way round: the decimal points line up with the silkscreen (guide, assembly).",
+   "ref": "",
+   "source": "IoT Visualized notes on the 0.56 in 4-digit 7-segment LED backpack, STEMMA QT (Adafruit)"
+  },
+  {
+   "text": "The address jumpers on the back set the I2C address from 0x70 to 0x77 (product page). Two backpacks on one bus need different addresses.",
+   "ref": "",
+   "source": "IoT Visualized notes on the 0.56 in 4-digit 7-segment LED backpack, STEMMA QT (Adafruit)"
+  }
+ ],
+ "music": "Electronic A Groove Out.mp3",
+ "duration": 33.91,
+ "created": "2027-01-02T10:12:33.940453+00:00",
+ "posted": {},
+ "msg_id": 51,
+ "file_id": "BAACAgUAAxkDAAMzazjOp2amQD9eGabP9uV1rJ_OoBkAAt4tAALXGclV1UD1S0TUVjs9BA"
+}

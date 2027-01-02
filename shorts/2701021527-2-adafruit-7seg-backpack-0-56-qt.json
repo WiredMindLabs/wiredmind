@@ -1,0 +1,125 @@
+{
+ "title": "How Do Digital Watches Show Numbers? #shorts",
+ "description": "Learn how segment display modules present digital numbers.\nSee how the HT16K33 driver and address jumpers work.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "adafruit",
+  "stemmaqts",
+  "leddisplay",
+  "maker"
+ ],
+ "beats": [
+  {
+   "say": "How do digital watches and pocket calculators show numbers?",
+   "show": "How do digital watches and pocket calculators show numbers?",
+   "head": "How <em>Displays</em> Work",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This board carries a 4-digit red 7-segment LED display.",
+   "show": "This board carries a 4-digit red 7-segment LED display.",
+   "cards": [
+    {
+     "k": "Display",
+     "v": "4 digits, 0.56 in",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "During assembly, decimal points must line up with the silkscreen.",
+   "show": "During assembly, decimal points must line up with the silkscreen.",
+   "head": "Getting <em>Assembly</em> Right",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "On the back, a driver chip called HT16K33 runs the LEDs.",
+   "show": "On the back, a driver chip called HT16K33 runs the LEDs.",
+   "head": "The <em>Driver</em> Chip",
+   "cards": [
+    {
+     "k": "Driver",
+     "v": "HT16K33",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "driver"
+   },
+   "end": false
+  },
+  {
+   "say": "Solder jumpers set the chip address from 0x70 to 0x77.",
+   "show": "Solder jumpers set the chip address from 0x70 to 0x77.",
+   "head": "Setting <em>Addresses</em>",
+   "cards": [
+    {
+     "k": "Addresses",
+     "v": "0x70 to 0x77",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "pin": "SCL"
+   },
+   "end": false
+  },
+  {
+   "say": "Two backpacks on one bus need different addresses.",
+   "show": "Two backpacks on one bus need different addresses.",
+   "cam": {
+    "pin": "SDA"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you built projects with segment displays? Comment below and follow for one every day.",
+   "show": "Have you built projects with segment displays? Comment below and follow for one every day.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "adafruit-7seg-backpack-0-56-qt",
+ "topic": "how:adafruit-7seg-backpack-0-56-qt",
+ "source": "Adafruit product 878: Adafruit 0.56 4-Di · Wikipedia",
+ "facts": [
+  {
+   "text": "Segment displays are often used in digital watches,  pocket calculators and public displays (e.g. cricket score boards).",
+   "ref": "",
+   "source": "Wikipedia: Segment display"
+  },
+  {
+   "text": "A 4-digit 0.56 inch 7-segment LED display on an HT16K33 I2C backpack with two STEMMA QT connectors.",
+   "ref": "",
+   "source": "IoT Visualized: 0.56 in 4-digit 7-segment LED backpack, STEMMA QT (Adafruit)"
+  },
+  {
+   "text": "The display is soldered on and must go the right way round: the decimal points line up with the silkscreen (guide, assembly).",
+   "ref": "",
+   "source": "IoT Visualized notes on the 0.56 in 4-digit 7-segment LED backpack, STEMMA QT (Adafruit)"
+  },
+  {
+   "text": "The address jumpers on the back set the I2C address from 0x70 to 0x77 (product page). Two backpacks on one bus need different addresses.",
+   "ref": "",
+   "source": "IoT Visualized notes on the 0.56 in 4-digit 7-segment LED backpack, STEMMA QT (Adafruit)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021527-2-adafruit-7seg-backpack-0-56-qt"
+}
