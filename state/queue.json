@@ -1648,7 +1648,8 @@
    "posted": {},
    "msg_id": 78,
    "file_id": "BAACAgUAAxkDAANOazlQE3MhAnVZUiaWVdu72QgoGR8AAtguAALXGclV6dWq005_N1g9BA",
-   "replaces": "2701022358-ldr-gl5528-flag"
+   "replaces": "2701022358-ldr-gl5528-flag",
+   "decided": null
   },
   "2701030045-mpu6050-flag": {
    "id": "2701030045-mpu6050-flag",
@@ -1671,7 +1672,8 @@
    "created": "2027-01-02T19:29:22.733264+00:00",
    "posted": {},
    "msg_id": 79,
-   "file_id": "BAACAgUAAxkDAANPazlQFUb-rOQZv5gz5TYoO0eRwo4AAtkuAALXGclV-EM3C3vq6NY9BA"
+   "file_id": "BAACAgUAAxkDAANPazlQFUb-rOQZv5gz5TYoO0eRwo4AAtkuAALXGclV-EM3C3vq6NY9BA",
+   "decided": null
   }
  },
  "slots_done": [
