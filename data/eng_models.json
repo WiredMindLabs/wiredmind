@@ -52,7 +52,7 @@
     "rotor_top": "rotors_01",
     "rotor_bottom": "rotors_02",
     "solar_panel": "solar_panel",
-    "body": "bus",
+    "body": "^Cube012(_[0-9]+)? / bus",
     "legs": "leg_"
    }
   }

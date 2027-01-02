@@ -156,7 +156,10 @@ window.boot = async S => {
   const groups = { all: meshes.map((_, i) => i) };
   slices.forEach((s, i) => groups['slice' + i] = s);
   Object.entries(rig.groups || {}).forEach(([k, re]) => { const rx = new RegExp(re, 'i'); groups[k] = meshes.map((x, i) => rx.test(x.names) ? i : -1).filter(i => i >= 0); });
+  const pivots = {};     // rest-pose centre of each group, in holder space (computed on first use)
+  const spinPivot = name => pivots[name] || (scene.updateMatrixWorld(true), pivots[name] = holder.worldToLocal(gBox(name).getCenter(new THREE.Vector3())));
   const gBox = name => { const b = new THREE.Box3(); (groups[name] || groups.all).forEach(i => b.expandByObject(meshes[i].o)); return b; };
+  Object.keys(rig.groups || {}).forEach(spinPivot);      // measure pivots in the rest pose, before any explode/spread
 
   // ---- built-in animation clips (Perseverance etc.)
   const mixer = g.animations.length ? new THREE.AnimationMixer(m) : null;
@@ -264,8 +267,16 @@ window.boot = async S => {
       if (wOff.lengthSq()) { const inv = new THREE.Matrix4().copy(x.o.parent.matrixWorld).invert(); const base = x.o.parent.matrixWorld.elements;
         const lo = wOff.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(inv)); x.o.position.add(lo); }
     });
-    for (const s of C.spin || []) (groups[s.group] || []).forEach(i => { const x = meshes[i], ax = new THREE.Vector3(...({ x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[s.axis || 'y']));
-      x.o.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(ax, (t - T.start) * (s.rpm / 60) * Math.PI * 2)); });
+    // spin: turn the whole group about a world axis through the group's own centre (a rotor turns about its mast,
+    // not each blade about its own origin, which made blades tumble)
+    if ((C.spin || []).length) { scene.updateMatrixWorld(true);
+      for (const s of C.spin) { const ids = groups[s.group] || []; if (!ids.length) continue;
+        const piv = holder.localToWorld(spinPivot(s.group).clone()), ax = new THREE.Vector3(...({ x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[s.axis || 'y']));
+        const R = new THREE.Matrix4().makeTranslation(piv.x, piv.y, piv.z)
+          .multiply(new THREE.Matrix4().makeRotationAxis(ax, (t - T.start) * (s.rpm / 60) * Math.PI * 2))
+          .multiply(new THREE.Matrix4().makeTranslation(-piv.x, -piv.y, -piv.z));
+        ids.forEach(i => { const o = meshes[i].o, W = new THREE.Matrix4().multiplyMatrices(R, o.matrixWorld);
+          new THREE.Matrix4().copy(o.parent.matrixWorld).invert().multiply(W).decompose(o.position, o.quaternion, o.scale); o.updateMatrixWorld(true); }); } }
     if (mixer) { clips.forEach(c => c.stop()); if (C.clip >= 0 && clips[C.clip]) { const c = clips[C.clip]; c.play(); mixer.setTime(Math.max(0, since('clip'))); } }
 
     // x-ray: everything but the highlighted group turns to faint glass
@@ -302,7 +313,7 @@ window.boot = async S => {
     sun.intensity = space ? 2.4 : E === 'sky' ? 2.2 : 2.0; r.toneMappingExposure = space ? 0.85 : E === 'sky' ? 0.8 : 0.95; rim.intensity = space ? 0.6 : 1.4; fill.intensity = space ? 0.05 : 0.35;
 
     // camera: eased between beat shots, slow drift, optional follow and shake
-    const shotOf = s => { const bx = gBox(s.cam.target); const c = bx.getCenter(new THREE.Vector3()); return { c, d: fitDist(bx) * (s.cam.dist || 1), az: deg(s.cam.az || 0), el: deg(s.cam.el ?? 12) }; };
+    const shotOf = s => { const bx = gBox(s.cam.target); const c = bx.getCenter(new THREE.Vector3()); return { c, d: fitDist(bx) * Math.max(s.cam.dist || 1, s.cam.target === "all" ? 0.9 : 1.6), az: deg(s.cam.az || 0), el: deg(s.cam.el ?? 12) }; };
     const sa = shotOf(A), sc = shotOf(C), kc = b ? ease((t - T.start) / (B.dur || 1.2)) : 1;
     const tgt = sa.c.clone().lerp(sc.c, kc); if (!C.cam.follow) tgt.y -= liftY;     // shot boxes include lift; a fixed camera watches it rise
     const d = lerp(sa.d, sc.d, kc), az = lerp(sa.az, sc.az, kc) + deg(3) * t, el = lerp(sa.el, sc.el, kc);
@@ -344,7 +355,7 @@ window.boot = async S => {
     if (lastCards !== b) { $('#cards').innerHTML = (B.cards || []).map(c => `<div class="card ${c.tone || ''}"><div class="k">${c.k}</div><div class="v" data-v="${String(c.v).replace(/"/g, '&quot;')}">${c.v}</div></div>`).join(''); lastCards = b; }
     [...$('#cards').children].forEach((e, i) => { const u = easeOut((t - T.start - .35 - i * .18) / .4); e.style.opacity = u; e.style.transform = `translateY(${(1 - u) * 60}px)`;
       const vEl = e.querySelector('.v'), raw = vEl.dataset.v, mm = raw.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
-      if (mm) { const n = parseFloat(mm[2].replace(/,/g, '')), dec = (mm[2].split('.')[1] || '').length, cu = easeOut((t - T.start - .35 - i * .18) / 1.1);
+      if (mm && !/\d[^\d]+\d/.test(raw) && !/^(1[89]|20)\d\d$/.test(mm[2])) { const n = parseFloat(mm[2].replace(/,/g, '')), dec = (mm[2].split('.')[1] || '').length, cu = easeOut((t - T.start - .35 - i * .18) / 1.1);
         const val = (n * cu).toFixed(dec); vEl.textContent = mm[1] + (mm[2].includes(',') ? Number(val).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : val) + mm[3]; } });
     const ph = phrases[b].find(p => t < p[p.length - 1].t1 + .05) || phrases[b][phrases[b].length - 1];
     if (ph !== lastPhrase) { $('#cap').innerHTML = ph.map(w => `<span>${w.w}</span>`).join(''); lastPhrase = ph; }
