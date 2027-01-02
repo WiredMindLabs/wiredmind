@@ -1,0 +1,124 @@
+{
+ "title": "STHS34PF80 IR Sensor Explained #shorts",
+ "description": "How thermal presence sensing works on the STHS34PF80.\nLearn how it detects moving and still targets over I2C.",
+ "hashtags": [
+  "#electronics",
+  "#microcontroller",
+  "#sensors",
+  "#adafruit",
+  "#embedded",
+  "#iot"
+ ],
+ "beats": [
+  {
+   "head": "Thermal <em>Vision</em>",
+   "say": "How do firefighters find people through thick smoke?",
+   "show": "How do firefighters find people through thick smoke?",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "head": "Infrared <em>Sensing</em>",
+   "say": "They use thermography, and this kind of sensor reads infrared light.",
+   "show": "They use thermography, and this kind of sensor reads infrared light.",
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "cards": [
+    {
+     "k": "Range",
+     "v": "up to 4 m",
+     "tone": "ok"
+    }
+   ],
+   "say": "This ST STHS34PF80 detects targets up to 4 meters away without any lens.",
+   "show": "This ST STHS34PF80 detects targets up to 4 m away without any lens.",
+   "cam": {
+    "part": "chip"
+   },
+   "end": false
+  },
+  {
+   "head": "Motion & <em>Presence</em>",
+   "cards": [
+    {
+     "k": "Field of view",
+     "v": "80 deg",
+     "tone": ""
+    }
+   ],
+   "say": "It senses stationary as well as moving objects and can tell them apart.",
+   "show": "It senses stationary as well as moving objects and can tell them apart.",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Its field of view covers 80 degrees, running data rates up to 30 hertz.",
+   "show": "Its field of view covers 80 degrees, running data rates up to 30 Hz.",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "cards": [
+    {
+     "k": "I2C address",
+     "v": "0x5A",
+     "tone": ""
+    }
+   ],
+   "say": "You configure this interrupt pin's polarity over I2C at address 0x5A.",
+   "show": "You configure this INT pin's polarity over I2C at address 0x5A.",
+   "cam": {
+    "pin": "INT"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you ever used infrared presence sensors? Tell me below, and follow for more daily!",
+   "show": "Have you ever used infrared presence sensors? Tell me below, and follow for more daily!",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "adafruit-sths34pf80",
+ "topic": "how:adafruit-sths34pf80",
+ "source": "Adafruit product 6426: Adafruit STHS34PF · Wikipedia",
+ "facts": [
+  {
+   "text": "Firefighters use thermography to see through smoke, to find persons, and to locate the base of a fire.",
+   "ref": "",
+   "source": "Wikipedia: Thermography"
+  },
+  {
+   "text": "An ST STHS34PF80 infrared presence and motion sensor that reaches up to 4 meters without a lens, on a STEMMA QT breakout.",
+   "ref": "",
+   "source": "IoT Visualized: STHS34PF80 IR presence and motion sensor (Adafruit, STEMMA QT)"
+  },
+  {
+   "text": "It detects stationary as well as moving objects, and can tell them apart (product page).",
+   "ref": "",
+   "source": "IoT Visualized notes on the STHS34PF80 IR presence and motion sensor (Adafruit, STEMMA QT)"
+  },
+  {
+   "text": "INT polarity and output type are set in software over I2C (guide).",
+   "ref": "",
+   "source": "IoT Visualized notes on the STHS34PF80 IR presence and motion sensor (Adafruit, STEMMA QT)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021429-1-adafruit-sths34pf80"
+}

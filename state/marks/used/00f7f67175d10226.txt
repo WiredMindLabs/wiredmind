@@ -1,0 +1,1 @@
+how:adafruit-sths34pf80
