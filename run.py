@@ -112,7 +112,7 @@ def push_state(msg="tick: review state"):
     sh = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True)
     sh("add", "state")
     if sh("diff", "--cached", "--quiet").returncode == 0: return
-    sh("commit", "-qm", msg)
+    sh("-c", "user.name=WiredMindLabs", "-c", "user.email=376109463+WiredMindLabs@users.noreply.github.com", "commit", "-qm", msg)
     for _ in range(5):
         if sh("pull", "-q", "--rebase").returncode == 0 and sh("push", "-q").returncode == 0: return
         time.sleep(5)
