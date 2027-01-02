@@ -1,0 +1,133 @@
+{
+ "title": "HC-SR04 ECHO Pin 5 V Warning #shorts",
+ "description": "The HC-SR04 ECHO pin outputs 5 V.\nLearn how to use a voltage divider with 3.3 V boards.",
+ "hashtags": [
+  "#hcsr04",
+  "#esp32",
+  "#raspberrypi",
+  "#electronics",
+  "#microcontroller",
+  "#sensors"
+ ],
+ "beats": [
+  {
+   "say": "This distance sensor outputs 5 volts on its ECHO pin.",
+   "show": "This distance sensor outputs 5 V on its ECHO pin.",
+   "head": "<em>5 V</em> output",
+   "cards": [
+    {
+     "k": "Echo output",
+     "v": "5 V",
+     "tone": "bad"
+    }
+   ],
+   "cam": {
+    "pin": "ECHO"
+   },
+   "end": false
+  },
+  {
+   "say": "The HC-SR04 measures range from 2 cm to about 4 m.",
+   "show": "The HC-SR04 measures range from 2 cm to about 4 m.",
+   "head": "<em>Distance</em> sensor",
+   "cards": [
+    {
+     "k": "Range",
+     "v": "2 cm to 4 m",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "It chirps at 40 kilohertz and listens for the echo sound.",
+   "show": "It chirps at 40 kHz and listens for the echo sound.",
+   "cards": [
+    {
+     "k": "Frequency",
+     "v": "40 kHz",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "tx"
+   },
+   "end": false
+  },
+  {
+   "say": "Connecting ECHO to an ESP32 or Pi needs a divider.",
+   "show": "Connecting ECHO to an ESP32 or Pi needs a divider.",
+   "head": "<em>Voltage</em> divider",
+   "cam": {
+    "pin": "ECHO"
+   },
+   "end": false
+  },
+  {
+   "say": "Use 1 kilohm then 2 kilohms to ground, read from middle.",
+   "show": "Use 1 kΩ then 2 kΩ to ground, read from middle.",
+   "cards": [
+    {
+     "k": "Resistors",
+     "v": "1 kΩ + 2 kΩ",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "chips"
+   },
+   "end": false
+  },
+  {
+   "say": "This 5 volt board draws about 15 milliamps of current.",
+   "show": "This 5 V board draws about 15 mA of current.",
+   "cards": [
+    {
+     "k": "Supply",
+     "v": "4.8 to 5 V",
+     "tone": ""
+    },
+    {
+     "k": "Current",
+     "v": "15 mA",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you ever used a divider with this ECHO pin? Follow for one every day.",
+   "show": "Have you ever used a divider with this ECHO pin? Follow for one every day.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "never do this",
+ "part": "hc-sr04",
+ "topic": "gotcha:hc-sr04:0",
+ "source": "Handson Technology HC-SR04 user guide (PDF)",
+ "facts": [
+  {
+   "text": "ECHO outputs 5 V. Into an ESP32 or Pi it needs a divider, for example 1 kOhm then 2 kOhm to ground, read from the middle.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR04"
+  },
+  {
+   "text": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+   "ref": "",
+   "source": "part summary"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021429-6-hc-sr04"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "2701021429-6-hc-sr04",
+ "status": "pending",
+ "title": "HC-SR04 ECHO Pin 5 V Warning #shorts",
+ "description": "The HC-SR04 ECHO pin outputs 5 V.\nLearn how to use a voltage divider with 3.3 V boards.",
+ "hashtags": [
+  "#hcsr04",
+  "#esp32",
+  "#raspberrypi",
+  "#electronics",
+  "#microcontroller",
+  "#sensors"
+ ],
+ "format": "never do this",
+ "topic": "gotcha:hc-sr04:0",
+ "facts": [
+  {
+   "text": "ECHO outputs 5 V. Into an ESP32 or Pi it needs a divider, for example 1 kOhm then 2 kOhm to ground, read from the middle.",
+   "ref": "",
+   "source": "IoT Visualized notes on the HC-SR04"
+  },
+  {
+   "text": "Ultrasonic distance sensor. It chirps at 40 kHz, listens for the echo, and tells you how long the sound took: from 2 cm to about 4 m.",
+   "ref": "",
+   "source": "part summary"
+  }
+ ],
+ "music": "Electro Softie.mp3",
+ "duration": 30.96,
+ "created": "2027-01-02T09:12:08.060292+00:00",
+ "posted": {},
+ "msg_id": 31,
+ "file_id": "BAACAgUAAxkDAAMfazi_alJw7XRtvC0_XtIt3B6TRdwAAqktAALXGclV5IvLS_2GXdA9BA"
+}
