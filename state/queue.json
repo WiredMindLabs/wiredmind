@@ -1653,7 +1653,7 @@
   },
   "2701030045-mpu6050-flag": {
    "id": "2701030045-mpu6050-flag",
-   "status": "pending",
+   "status": "approved",
    "title": "How Does Your Phone Know Which Way Is Up? #shorts",
    "description": "From the phone in your hand down to a proof mass on springs: how an accelerometer feels gravity.\nQuick test at the end: what would you answer?\nDesk and lamp models: Poly Haven (CC0).",
    "hashtags": [
@@ -1673,7 +1673,7 @@
    "posted": {},
    "msg_id": 79,
    "file_id": "BAACAgUAAxkDAANPazlQFUb-rOQZv5gz5TYoO0eRwo4AAtkuAALXGclV-EM3C3vq6NY9BA",
-   "decided": null
+   "decided": "2027-01-02T19:36:29.018241+00:00"
   }
  },
  "slots_done": [
@@ -1735,7 +1735,8 @@
   413605667,
   413605668,
   413605669,
-  413605670
+  413605670,
+  413605671
  ],
  "report_sent": "2027-01-02"
 }
