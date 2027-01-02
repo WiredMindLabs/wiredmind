@@ -84,15 +84,18 @@ def make_job(keys, num, redo="", notes=""):
     """Parallel nightly run, step 2 (one machine per short): try the main topic, then the backup."""
     import topics
     by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics()}
+    why = []
     for k in [k for k in keys.split(",") if k in by_key]:
         try:
-            make(by_key[k], notes, replaces=redo or None, num=num); return
+            make(by_key[k], notes, replaces=redo or None, num=num); return      # a skipped main topic is silent when the backup works
         except Exception as e:
             traceback.print_exc()
             nf = topics.mark_failed(k)
             if nf >= 2: topics.mark_used(k)
-            review.tell(f"⚠️ Skipped {k} ({'dropped' if nf >= 2 else 'will retry later'}): {str(e)[:250]}")
-    review.tell(f"⚠️ No short from job {num}: every topic it tried failed its checks.")
+            why.append("Gemini's free daily limit was reached" if "429" in str(e) or "unavailable on every free model" in str(e)
+                       else f"{k.split(':')[1]} failed the quality checks")
+            if "429" in str(e): break          # out of quota: the backup would fail the same way
+    review.tell("⚠️ One short couldn't be made this run (" + "; ".join(dict.fromkeys(why)) + "). The buffer covers it; the next run tries again.")
 
 
 def produce_long():

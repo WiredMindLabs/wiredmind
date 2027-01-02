@@ -271,6 +271,9 @@ def mechanical_eng(spec, t, nbeats=(5, 9), nwords=(45, 100), hook=13):
     errs, beats = [], spec.get("beats", [])
     for b in beats:      # {"ruler_label": .., "ruler_note": ..} -> two one-key actions
         b["do"] = [{k: v} for a in (b.get("do") or []) if isinstance(a, dict) for k, v in a.items()]
+        # repair instead of reject: a height slice isn't guaranteed to be a real stage, so a label naming one is dropped (the beat stays)
+        b["do"] = [a for a in b["do"] if not ("callout" in a and isinstance(a["callout"], dict) and str(a["callout"].get("group", "")).startswith("slice")
+                   and re.search(r"stage|module|engine|tank|capsule|booster", str(a["callout"].get("text", "")) + str(a["callout"].get("note", "")), re.I))]
     if not nbeats[0] <= len(beats) <= nbeats[1]: errs.append(f"{len(beats)} beats (need {nbeats[0]}-{nbeats[1]})")
     words = sum(len(b.get("say", "").split()) for b in beats)
     if not nwords[0] <= words <= nwords[1]: errs.append(f"{words} spoken words (need {nwords[0]}-{nwords[1]})")
@@ -312,7 +315,7 @@ if __name__ == "__main__":
 
 
 # ---------------- long-form deep dives (16:9, about 5 minutes, chapters) ----------------
-def write_long(t, tries=4):
+def write_long(t, tries=6):
     """A deep dive: hook, then 5 chapters, each one sourced story about the subject (t["stories"])."""
     stories = t["stories"][:5]
     base = prompt_eng(dict(t, story=stories[0]))
