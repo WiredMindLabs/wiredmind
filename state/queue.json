@@ -1061,7 +1061,7 @@
   },
   "2701021527-1-ingenuity": {
    "id": "2701021527-1-ingenuity",
-   "status": "pending",
+   "status": "approved",
    "title": "Ginny's 4-Gram Mars Antenna #shorts",
    "description": "NASA's Ingenuity helicopter uses a 4-gram antenna on Mars.\nHere is how its telecommunication system handles data.",
    "hashtags": [
@@ -1100,7 +1100,7 @@
    "msg_id": 52,
    "file_id": "BAACAgUAAxkDAAM0azjOyaVfxVV3ah_Z0xYJzq_uWxgAAuAtAALXGclVGXD9CdZJdqo9BA",
    "replaces": "2701021429-2-ingenuity",
-   "decided": null
+   "decided": "2027-01-02T10:18:40.424262+00:00"
   }
  },
  "slots_done": [
@@ -1134,7 +1134,8 @@
   413605641,
   413605642,
   413605643,
-  413605644
+  413605644,
+  413605645
  ],
  "report_sent": "2027-01-02"
 }
