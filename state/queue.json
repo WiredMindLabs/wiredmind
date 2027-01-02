@@ -553,7 +553,7 @@
   },
   "2701021429-1-adafruit-sths34pf80": {
    "id": "2701021429-1-adafruit-sths34pf80",
-   "status": "pending",
+   "status": "approved",
    "title": "STHS34PF80 IR Sensor Explained #shorts",
    "description": "How thermal presence sensing works on the STHS34PF80.\nLearn how it detects moving and still targets over I2C.",
    "hashtags": [
@@ -594,7 +594,7 @@
    "posted": {},
    "msg_id": 36,
    "file_id": "BAACAgUAAxkDAAMkazjAB6pF0eTRFgABLlo_qirvTaKxAAK1LQAC1xnJVUTOuZ2SzWGmPQQ",
-   "decided": null
+   "decided": "2027-01-02T09:37:51.331118+00:00"
   },
   "2701021429-2-ingenuity": {
    "id": "2701021429-2-ingenuity",
@@ -906,7 +906,8 @@
   413605628,
   413605631,
   413605632,
-  413605633
+  413605633,
+  413605634
  ],
  "report_sent": "2027-01-02"
 }
