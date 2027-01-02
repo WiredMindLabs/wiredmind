@@ -1252,7 +1252,7 @@
   },
   "2701021630-2-adafruit-max31856": {
    "id": "2701021630-2-adafruit-max31856",
-   "status": "pending",
+   "status": "approved",
    "title": "How Does a Thermostat Know How Hot It Is? #shorts",
    "description": "Some thermostats sense temperature with a thermocouple.\nHere is the board that reads one.",
    "hashtags": [
@@ -1293,7 +1293,7 @@
    "posted": {},
    "msg_id": 57,
    "file_id": "BAACAgUAAxkDAAM5azjc8_24BrpVip5kFBDkoSvqJUMAAvItAALXGclV-KHO6Zo7lwY9BA",
-   "decided": null
+   "decided": "2027-01-02T11:21:14.235097+00:00"
   }
  },
  "slots_done": [
@@ -1332,7 +1332,8 @@
   413605645,
   413605646,
   413605647,
-  413605648
+  413605648,
+  413605649
  ],
  "report_sent": "2027-01-02"
 }
