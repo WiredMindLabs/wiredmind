@@ -1480,7 +1480,7 @@
   },
   "2701022258-hc-sr04-flag": {
    "id": "2701022258-hc-sr04-flag",
-   "status": "replaced",
+   "status": "rejected",
    "title": "How Does a Parking Sensor Know the Wall Is There? #shorts",
    "description": "From the car bumper down to the chip: how an ultrasonic sensor times an echo.\nQuick test at the end: what would you answer?\nCar model: \"Car Concept\", Khronos glTF Sample Assets (CC BY 4.0), based on a CC0 model by Unity Fan.",
    "hashtags": [
@@ -1500,7 +1500,7 @@
    "posted": {},
    "msg_id": 71,
    "file_id": "BAACAgUAAxkDAANHazk3CGEid0HKChxifNYZP2TbDR4AArEuAALXGclV9fucj75v5vg9BA",
-   "decided": "2027-01-02T17:50:52.727104+00:00"
+   "decided": "2027-01-02T18:05:35.494390+00:00"
   }
  },
  "slots_done": [
@@ -1555,7 +1555,8 @@
   413605659,
   413605660,
   413605661,
-  413605662
+  413605662,
+  413605663
  ],
  "report_sent": "2027-01-02"
 }
