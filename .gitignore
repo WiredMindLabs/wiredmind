@@ -12,3 +12,4 @@ setup_github.ps1
 iotv/
 shorts_local/
 assets/models_cache/
+data/uses_cache.json

@@ -1,16 +1,893 @@
 {
- "_comment": "Everyday uses for 'how it works' shorts. Each quote is copied from the linked Wikipedia article (checked 2027-01-01); the writer may only use what the quote says.",
- "hc-sr04": {"thing": "car parking sensors", "quote": "These systems feature ultrasonic proximity detectors to measure the distances to nearby objects via sensors located in the front and/or rear bumper fascias.", "url": "https://en.wikipedia.org/wiki/Parking_sensor"},
- "mpu6050": {"thing": "phones flipping between portrait and landscape", "quote": "It incorporated many gesture-based interactions using this accelerometer, including page-turning, zoom-in and zoom-out of images, change of portrait to landscape mode, and many simple gesture-based games.", "url": "https://en.wikipedia.org/wiki/Accelerometer"},
- "hc-sr501": {"thing": "motion-activated lights and burglar alarms", "quote": "PIR sensors are commonly used in security alarms and automatic lighting applications.", "url": "https://en.wikipedia.org/wiki/Passive_infrared_sensor"},
- "tsop38238": {"thing": "TV remote controls", "quote": "Present-day remote controls are commonly consumer infrared devices which send digitally coded pulses of infrared radiation.", "url": "https://en.wikipedia.org/wiki/Remote_control"},
- "bmp280": {"thing": "the barometer inside smartphones", "quote": "A barometer can also be found in smartphones such as the Samsung Galaxy Nexus, Samsung Galaxy S3-S6, Motorola Xoom, Apple iPhone 6 and newer iPhones, and Timex Expedition WS4 smartwatch, based on MEMS and piezoresistive pressure-sensing technologies.", "url": "https://en.wikipedia.org/wiki/Barometer"},
- "ws2812b": {"thing": "colour-changing LED strips", "quote": "Addressable LEDs do this dimming internally given a data signal which specifies which colour LEDs to turn on, while non-addressable LEDs require an external PWM controller.", "url": "https://en.wikipedia.org/wiki/LED_strip_light"},
- "joyit-rc522": {"thing": "tap-to-enter ID badges", "quote": "These badges need only be held within a certain distance of the reader to authenticate the holder.", "url": "https://en.wikipedia.org/wiki/Radio-frequency_identification"},
- "adafruit-fs5103r-servo": {"thing": "RC cars, planes and small robots", "quote": "Servos (also RC servos) are small, cheap, mass-produced servomotors or other actuators used for radio control and small-scale robotics.", "url": "https://en.wikipedia.org/wiki/Servo_(radio_control)"},
- "adafruit-nema17-stepper": {"thing": "3D printers", "quote": "Commercially, stepper motors are used in floppy disk drives, flatbed scanners, computer printers, plotters, slot machines, image scanners, compact disc drives, intelligent lighting, camera lenses, CNC machines, and 3D printers.", "url": "https://en.wikipedia.org/wiki/Stepper_motor"},
- "joyit-mq2": {"thing": "gas leak alarms", "quote": "Gas leak detection is the process of identifying potentially hazardous gas leaks by sensors. A gas detector can sound an alarm to operators in the area where the leak is occurring.", "url": "https://en.wikipedia.org/wiki/Gas_detector"},
- "joyit-ky-040": {"thing": "the volume knob on a car stereo", "quote": "For example, modern home and car stereos typically use mechanical rotary encoders as volume controls.", "url": "https://en.wikipedia.org/wiki/Rotary_encoder"},
- "dfrobot-max30102-sen0344": {"thing": "smartwatch blood-oxygen readings", "quote": "Some smart watches with activity tracking incorporate an oximeter function.", "url": "https://en.wikipedia.org/wiki/Pulse_oximetry"},
- "ldr-gl5528": {"thing": "street lights that switch on at night", "quote": "Photoresistors can be placed in streetlights to control when the light is on.", "url": "https://en.wikipedia.org/wiki/Photoresistor"}
+ "_comment": "Everyday uses for 'how it works' shorts. Each quote is copied word for word from the linked Wikipedia article (uses_build.py verifies this and has a model check the claim is true for that kind of part); the writer may only use what the quote says.",
+ "hc-sr04": {
+  "thing": "car parking sensors",
+  "quote": "These systems feature ultrasonic proximity detectors to measure the distances to nearby objects via sensors located in the front and/or rear bumper fascias.",
+  "url": "https://en.wikipedia.org/wiki/Parking_sensor"
+ },
+ "mpu6050": {
+  "thing": "phones flipping between portrait and landscape",
+  "quote": "It incorporated many gesture-based interactions using this accelerometer, including page-turning, zoom-in and zoom-out of images, change of portrait to landscape mode, and many simple gesture-based games.",
+  "url": "https://en.wikipedia.org/wiki/Accelerometer"
+ },
+ "hc-sr501": {
+  "thing": "motion-activated lights and burglar alarms",
+  "quote": "PIR sensors are commonly used in security alarms and automatic lighting applications.",
+  "url": "https://en.wikipedia.org/wiki/Passive_infrared_sensor"
+ },
+ "tsop38238": {
+  "thing": "TV remote controls",
+  "quote": "Present-day remote controls are commonly consumer infrared devices which send digitally coded pulses of infrared radiation.",
+  "url": "https://en.wikipedia.org/wiki/Remote_control"
+ },
+ "bmp280": {
+  "thing": "the barometer inside smartphones",
+  "quote": "A barometer can also be found in smartphones such as the Samsung Galaxy Nexus, Samsung Galaxy S3-S6, Motorola Xoom, Apple iPhone 6 and newer iPhones, and Timex Expedition WS4 smartwatch, based on MEMS and piezoresistive pressure-sensing technologies.",
+  "url": "https://en.wikipedia.org/wiki/Barometer"
+ },
+ "ws2812b": {
+  "thing": "colour-changing LED strips",
+  "quote": "Addressable LEDs do this dimming internally given a data signal which specifies which colour LEDs to turn on, while non-addressable LEDs require an external PWM controller.",
+  "url": "https://en.wikipedia.org/wiki/LED_strip_light"
+ },
+ "joyit-rc522": {
+  "thing": "tap-to-enter ID badges",
+  "quote": "These badges need only be held within a certain distance of the reader to authenticate the holder.",
+  "url": "https://en.wikipedia.org/wiki/Radio-frequency_identification"
+ },
+ "adafruit-fs5103r-servo": {
+  "thing": "RC cars, planes and small robots",
+  "quote": "Servos (also RC servos) are small, cheap, mass-produced servomotors or other actuators used for radio control and small-scale robotics.",
+  "url": "https://en.wikipedia.org/wiki/Servo_(radio_control)"
+ },
+ "adafruit-nema17-stepper": {
+  "thing": "3D printers",
+  "quote": "Commercially, stepper motors are used in floppy disk drives, flatbed scanners, computer printers, plotters, slot machines, image scanners, compact disc drives, intelligent lighting, camera lenses, CNC machines, and 3D printers.",
+  "url": "https://en.wikipedia.org/wiki/Stepper_motor"
+ },
+ "joyit-mq2": {
+  "thing": "gas leak alarms",
+  "quote": "Gas leak detection is the process of identifying potentially hazardous gas leaks by sensors. A gas detector can sound an alarm to operators in the area where the leak is occurring.",
+  "url": "https://en.wikipedia.org/wiki/Gas_detector"
+ },
+ "joyit-ky-040": {
+  "thing": "the volume knob on a car stereo",
+  "quote": "For example, modern home and car stereos typically use mechanical rotary encoders as volume controls.",
+  "url": "https://en.wikipedia.org/wiki/Rotary_encoder"
+ },
+ "dfrobot-max30102-sen0344": {
+  "thing": "smartwatch blood-oxygen readings",
+  "quote": "Some smart watches with activity tracking incorporate an oximeter function.",
+  "url": "https://en.wikipedia.org/wiki/Pulse_oximetry"
+ },
+ "ldr-gl5528": {
+  "thing": "street lights that switch on at night",
+  "quote": "Photoresistors can be placed in streetlights to control when the light is on.",
+  "url": "https://en.wikipedia.org/wiki/Photoresistor"
+ },
+ "a1324": {
+  "thing": "electronic compasses",
+  "quote": "Hall sensors can detect stray magnetic fields easily, including that of Earth, so they work well as electronic compasses: but this also means that such stray fields can hinder accurate measurements of small magnetic fields.",
+  "url": "https://en.wikipedia.org/wiki/Hall-effect_sensor"
+ },
+ "active-buzzer": {
+  "thing": "confirmation of user input",
+  "quote": "Typical uses of buzzers and beepers include alarm devices, timers, train and confirmation of user input such as a mouse click or keystroke.",
+  "url": "https://en.wikipedia.org/wiki/Buzzer"
+ },
+ "adafruit-555-pwm-output": {
+  "thing": "Light emitting diode and lamp flashers",
+  "quote": "Applications include: As a general-purpose oscillator or clock/periodic timer, which may be used for many things including: Light emitting diode and lamp flashers, pulse generation, pulse-width modulation (PWM), logic clocks, tone generation, security alarms, pulse-position modulation, etc.",
+  "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+ },
+ "adafruit-7seg-backpack-0-56-qt": {
+  "thing": "digital watches and pocket calculators",
+  "quote": "Segment displays are often used in digital watches,  pocket calculators and public displays (e.g. cricket score boards).",
+  "url": "https://en.wikipedia.org/wiki/Segment_display"
+ },
+ "adafruit-7seg-backpack-1-2in": {
+  "thing": "digital clock or calculator",
+  "quote": "It is often used in a device to display numbers – for example, in a digital clock or calculator.",
+  "url": "https://en.wikipedia.org/wiki/Segment_display"
+ },
+ "adafruit-a4988-breakout": {
+  "thing": "paper printers and 3D printers",
+  "quote": "These qualities are ideal for applications such as paper printers, 3D printers, and robotics.",
+  "url": "https://en.wikipedia.org/wiki/Stepper_motor"
+ },
+ "adafruit-aa-holder-4x-switch": {
+  "thing": "common in toys and decorations",
+  "quote": "These are still common in toys, decorations, and lighted or blinking items.",
+  "url": "https://en.wikipedia.org/wiki/Battery_holder"
+ },
+ "adafruit-ad5693r": {
+  "thing": "music players",
+  "quote": "DACs are commonly used in music players to convert digital data streams into analog audio signals.",
+  "url": "https://en.wikipedia.org/wiki/Digital-to-analog_converter"
+ },
+ "adafruit-adxl326": {
+  "thing": "smartphones cameras and video-game controllers",
+  "quote": "Micromachined micro-electromechanical systems (MEMS) accelerometers are used in handheld electronic devices such as smartphones, cameras and video-game controllers to detect movement and orientation of these devices.",
+  "url": "https://en.wikipedia.org/wiki/Accelerometer"
+ },
+ "adafruit-adxl335": {
+  "thing": "measure vehicle acceleration",
+  "quote": "Accelerometers can be used to measure vehicle acceleration.",
+  "url": "https://en.wikipedia.org/wiki/Accelerometer"
+ },
+ "adafruit-apds9999": {
+  "thing": "used as a touch switch",
+  "quote": "A proximity sensor adjusted to a very short range is often used as a touch switch.",
+  "url": "https://en.wikipedia.org/wiki/Proximity_sensor"
+ },
+ "adafruit-as7331": {
+  "thing": "sunscreen to the skin",
+  "quote": "Public health organizations recommend that people protect themselves (for example, by applying sunscreen to the skin and wearing a hat and sunglasses) if they spend substantial time outdoors when the UV index is 3 or higher; see the table below for more detailed recommendations.",
+  "url": "https://en.wikipedia.org/wiki/Ultraviolet_index"
+ },
+ "adafruit-bno085": {
+  "thing": "VR headsets and smartphones",
+  "quote": "IMUs are used in VR headsets and smartphones, and also in motion-tracked game controllers like the Wii Remote, Steam Controller, Nintendo Switch Pro Controller and the Dualsense.",
+  "url": "https://en.wikipedia.org/wiki/Inertial_measurement_unit"
+ },
+ "adafruit-bq25185-5v-boost": {
+  "thing": "chargers for cellular phones",
+  "quote": "Products based on this approach include chargers for cellular phones, portable digital audio players, and tablet computers.",
+  "url": "https://en.wikipedia.org/wiki/Battery_charger"
+ },
+ "adafruit-bss138-4ch-level-shifter": {
+  "thing": "used in SD cards SIM cards",
+  "quote": "Level shifters are widely used in interfacing legacy devices and also in SD cards, SIM cards, CF cards, audio codecs and UARTs.",
+  "url": "https://en.wikipedia.org/wiki/Level_shifter"
+ },
+ "adafruit-chainable-ds18b20-extender": {
+  "thing": "Mac laptops and power supplies",
+  "quote": "Apple MagSafe- and MagSafe-2-connector–equipped power supplies, displays, and Mac laptops use the 1-Wire protocol to send and receive data to and from the connected Mac laptop, via the middle pin of the connector.",
+  "url": "https://en.wikipedia.org/wiki/1-Wire"
+ },
+ "adafruit-dc-hobby-motor": {
+  "thing": "Small DC motors in tools toys",
+  "quote": "Small DC motors are used in tools, toys, and appliances.",
+  "url": "https://en.wikipedia.org/wiki/DC_motor"
+ },
+ "adafruit-ds2484": {
+  "thing": "locks and burglar alarms",
+  "quote": "Some uses include locks, burglar alarms, computer systems, manufacturer-approved accessories, time clocks and courier and maintenance keys for smart safes.",
+  "url": "https://en.wikipedia.org/wiki/1-Wire"
+ },
+ "adafruit-eink-2-13-tri-color": {
+  "thing": "TFT-based EPDs are e-readers",
+  "quote": "A common application for TFT-based EPDs are e-readers.",
+  "url": "https://en.wikipedia.org/wiki/Electronic_paper"
+ },
+ "adafruit-ens161": {
+  "thing": "Gas monitors for domestic use",
+  "quote": "Gas monitors and alarms for carbon monoxide and other harmful gases are increasingly available for office and domestic use, and are becoming legally required in some jurisdictions.",
+  "url": "https://en.wikipedia.org/wiki/Gas_detector"
+ },
+ "adafruit-fan-5v-3368": {
+  "thing": "tray with fans built in",
+  "quote": "The laptop may be placed on a cooler – somewhat like a tray with fans built in – to ensure adequate cooling.",
+  "url": "https://en.wikipedia.org/wiki/Computer_fan"
+ },
+ "adafruit-hdc3022": {
+  "thing": "humidity control in residential settings",
+  "quote": "In residential settings, hygrometers are used to assist in humidity control (too low humidity can damage human skin and body, while too high humidity favors growth of mildew and dust mite).",
+  "url": "https://en.wikipedia.org/wiki/Hygrometer"
+ },
+ "adafruit-husb238-pd": {
+  "thing": "charging format for mobile phones",
+  "quote": "USB has been selected as the charging format for many mobile phones and other peripheral devices and hubs, reducing the proliferation of proprietary chargers.",
+  "url": "https://en.wikipedia.org/wiki/USB_hardware"
+ },
+ "adafruit-i2s-mems-mic-ics43434": {
+  "thing": "telephones hearing aids and mobile devices",
+  "quote": "Microphones are used in telecommunication, sound recording, broadcasting, and consumer electronics, including telephones, hearing aids, and mobile devices.",
+  "url": "https://en.wikipedia.org/wiki/Microphone"
+ },
+ "adafruit-keypad-3x4-membrane": {
+  "thing": "devices such as calculators and ATMs",
+  "quote": "Keypads are found on devices which require mainly numeric input such as calculators, television remotes, push-button telephones, vending machines, ATMs, point of sale terminals, combination locks, safes, and digital door locks.",
+  "url": "https://en.wikipedia.org/wiki/Keypad"
+ },
+ "adafruit-keypad-3x4-phone": {
+  "thing": "devices including ATMs and vending machines",
+  "quote": "Keypads for the entry of PINs and for product selection appear on many devices including ATMs, vending machines, point of sale payment devices, time clocks, combination locks and digital door locks.",
+  "url": "https://en.wikipedia.org/wiki/Keypad"
+ },
+ "adafruit-lcd-20x4": {
+  "thing": "Small LCD screens in portable devices",
+  "quote": "Small LCD screens are common in LCD projectors and portable consumer devices such as digital cameras, watches, calculators, and mobile telephones, including smartphones.",
+  "url": "https://en.wikipedia.org/wiki/Liquid-crystal_display"
+ },
+ "adafruit-lipo-1200mah": {
+  "thing": "laptop computers tablets and smartphones",
+  "quote": "They are used in applications where weight is critical, such as laptop computers, tablets, smartphones, radio-controlled aircraft, and some electric vehicles.",
+  "url": "https://en.wikipedia.org/wiki/Lithium_polymer_battery"
+ },
+ "adafruit-lipo-2000mah": {
+  "thing": "pervasive in mobile devices",
+  "quote": "LiPo batteries are pervasive in mobile devices, power banks, very thin laptop computers, portable media players, wireless controllers for video game consoles, wireless PC peripherals, electronic cigarettes, and other applications where small form factors are sought.",
+  "url": "https://en.wikipedia.org/wiki/Lithium_polymer_battery"
+ },
+ "adafruit-lps28": {
+  "thing": "tire pressure gauge",
+  "quote": "A tire pressure gauge is an example of gauge pressure measurement; when it indicates zero, then the pressure it is measuring is the same as the ambient pressure.",
+  "url": "https://en.wikipedia.org/wiki/Pressure_measurement"
+ },
+ "adafruit-max31856": {
+  "thing": "temperature sensors in thermostats",
+  "quote": "Thermocouples are also used in homes, offices and businesses as the temperature sensors in thermostats, and also as flame sensors in safety devices for gas-powered appliances.",
+  "url": "https://en.wikipedia.org/wiki/Thermocouple"
+ },
+ "adafruit-max4466-mic-amp": {
+  "thing": "telephone mouthpieces and karaoke microphones",
+  "quote": "Condenser microphones span the range from telephone mouthpieces through inexpensive karaoke microphones to high-fidelity recording microphones.",
+  "url": "https://en.wikipedia.org/wiki/Microphone"
+ },
+ "adafruit-microsd-breakout": {
+  "thing": "action cameras drones and smartphones",
+  "quote": "Memory cards are also widely used in action cameras, drones, e-readers, handheld game consoles, dashcams, and some smartphones, though many modern phones have phased out expandable storage in favor of internal storage.",
+  "url": "https://en.wikipedia.org/wiki/Memory_card"
+ },
+ "adafruit-mini-gamepad": {
+  "thing": "modern gamepads used on personal computers",
+  "quote": "While primarily designed for consoles, modern gamepads are also widely used on personal computers and have occasionally been adapted for non-gaming purposes, such as controlling military equipment or submersibles, or controlling CNC machines in place of a manual pulse generator.",
+  "url": "https://en.wikipedia.org/wiki/Gamepad"
+ },
+ "adafruit-mini-gps-pa1010d": {
+  "thing": "smartphones that incorporate GNSS receivers",
+  "quote": "Almost all smartphones now incorporate GNSS receivers.",
+  "url": "https://en.wikipedia.org/wiki/Satellite_navigation_device"
+ },
+ "adafruit-neokey-1x4-qt": {
+  "thing": "keyboard used for typing text",
+  "quote": "In normal usage, the keyboard is used as a text entry interface for typing text, numbers, and symbols into application software such as a word processor, web browser or social media app.",
+  "url": "https://en.wikipedia.org/wiki/Computer_keyboard"
+ },
+ "adafruit-neopot": {
+  "thing": "volume controls on audio equipment",
+  "quote": "Potentiometers are commonly used to control electrical devices such as volume controls on audio equipment.",
+  "url": "https://en.wikipedia.org/wiki/Potentiometer"
+ },
+ "adafruit-neoslider": {
+  "thing": "speed control of fans",
+  "quote": "It is also used in speed control of fans.",
+  "url": "https://en.wikipedia.org/wiki/Potentiometer"
+ },
+ "adafruit-oled-128x32-i2c": {
+  "thing": "wearable devices smartphones and high-end televisions",
+  "quote": "OLED displays took off during the latter half of the 2010s and have since been implemented mainly in wearable devices, smartphones, and high-end televisions.",
+  "url": "https://en.wikipedia.org/wiki/OLED"
+ },
+ "adafruit-pam8302-amp": {
+  "thing": "car stereos",
+  "quote": "Most consumer electronics sound products, such as TVs, boom boxes, home cinema sound systems, Casio and Yamaha electronic keyboards, \"combo\" guitar amps and car stereos have power amplifiers integrated inside the chassis of the main product.",
+  "url": "https://en.wikipedia.org/wiki/Audio_power_amplifier"
+ },
+ "adafruit-pc-joystick-seesaw": {
+  "thing": "control video games",
+  "quote": "Joysticks are often used to control video games, and usually have push-buttons whose state can be read by the computer.",
+  "url": "https://en.wikipedia.org/wiki/Joystick"
+ },
+ "adafruit-reed-door-sensor": {
+  "thing": "laptops put into sleep mode",
+  "quote": "Reed switches have been used in laptops to put the laptop into sleep/hibernation mode when the lid is closed.",
+  "url": "https://en.wikipedia.org/wiki/Reed_switch"
+ },
+ "adafruit-reversible-usb-a-plug-breakout": {
+  "thing": "computer keyboards and mice",
+  "quote": "Peripherals connected via USB include computer keyboards and mice, video cameras, printers, portable media players, mobile (portable) digital telephones, disk drives, and network adapters.",
+  "url": "https://en.wikipedia.org/wiki/USB"
+ },
+ "adafruit-rv8803": {
+  "thing": "quartz clocks and watches",
+  "quote": "The crystal frequency is usually 32.768 kHz, the same frequency used in quartz clocks and watches.",
+  "url": "https://en.wikipedia.org/wiki/Real-time_clock"
+ },
+ "adafruit-sht41": {
+  "thing": "pianos guitars violins and harps",
+  "quote": "They are also used in the care of wooden musical instruments such as pianos, guitars, violins, and harps which can be damaged by improper humidity conditions.",
+  "url": "https://en.wikipedia.org/wiki/Hygrometer"
+ },
+ "adafruit-sths34pf80": {
+  "thing": "Firefighters use thermography to find persons",
+  "quote": "Firefighters use thermography to see through smoke, to find persons, and to locate the base of a fire.",
+  "url": "https://en.wikipedia.org/wiki/Thermography"
+ },
+ "adafruit-submersible-pump": {
+  "thing": "common hand soap dispenser",
+  "quote": "The common hand soap dispenser is such a pump.",
+  "url": "https://en.wikipedia.org/wiki/Pump"
+ },
+ "adafruit-switchable-usb-a-to-c": {
+  "thing": "charging cables for portable devices",
+  "quote": "USB connectors have been increasingly replacing other types of charging cables for portable devices.",
+  "url": "https://en.wikipedia.org/wiki/USB"
+ },
+ "adafruit-tmag5273-a1": {
+  "thing": "computer printers",
+  "quote": "Some computer printers use Hall sensors to detect missing paper and open covers and some 3D printers use them to measure filament thickness.",
+  "url": "https://en.wikipedia.org/wiki/Hall-effect_sensor"
+ },
+ "adafruit-tmf8801": {
+  "thing": "Kinect2 for Xbox One",
+  "quote": "The Kinect2 for Xbox One was based on ToF technology from Canesta.",
+  "url": "https://en.wikipedia.org/wiki/Time-of-flight_camera"
+ },
+ "adafruit-tps65131": {
+  "thing": "cellular phones and laptop computers",
+  "quote": "DC-to-DC converters are used in portable electronic devices such as cellular phones and laptop computers, which are supplied with power from batteries primarily.",
+  "url": "https://en.wikipedia.org/wiki/DC-to-DC_converter"
+ },
+ "adafruit-tt-motor": {
+  "thing": "hand-held power tools",
+  "quote": "This is a valuable characteristic for hand-held power tools.",
+  "url": "https://en.wikipedia.org/wiki/DC_motor"
+ },
+ "adafruit-ultimate-gps": {
+  "thing": "smartphones accurate with Wi-Fi positioning",
+  "quote": "Consumer devices such as smartphones can be accurate to 4.9 m (16 ft) or better when used with assistive services like Wi-Fi positioning.",
+  "url": "https://en.wikipedia.org/wiki/Global_Positioning_System"
+ },
+ "apds9960": {
+  "thing": "smartphones laptops games TVs music equipment",
+  "quote": "There are several devices utilizing this type of interface such as smartphones, laptops, games, TVs, and music equipment.",
+  "url": "https://en.wikipedia.org/wiki/Gesture_recognition"
+ },
+ "battery-18650": {
+  "thing": "portable consumer electronics laptop computers",
+  "quote": "Li-ion batteries have enabled portable consumer electronics, laptop computers, cellular phones, and electric cars.",
+  "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+ },
+ "battery-9v": {
+  "thing": "household uses such as smoke detectors",
+  "quote": "This type is commonly used for many applications including household uses such as smoke detectors, gas detectors, clocks, and toys.",
+  "url": "https://en.wikipedia.org/wiki/Nine-volt_battery"
+ },
+ "battery-cr2032": {
+  "thing": "power small portable electronic devices",
+  "quote": "Button cells are used to power small portable electronic devices such as wrist watches, pocket calculators, and remote key fobs.",
+  "url": "https://en.wikipedia.org/wiki/Button_cell"
+ },
+ "bpv10": {
+  "thing": "consumer electronics devices",
+  "quote": "Photodiodes are used in consumer electronics devices such as compact disc players, smoke detectors, medical devices and the receivers for infrared remote control devices used to control equipment from televisions to air conditioners.",
+  "url": "https://en.wikipedia.org/wiki/Photodiode"
+ },
+ "cap1188": {
+  "thing": "mobile phones use capacitive touchscreens",
+  "quote": "Digital audio players, mobile phones, and tablet computers will sometimes use capacitive sensing touchscreens as input devices.",
+  "url": "https://en.wikipedia.org/wiki/Capacitive_sensing"
+ },
+ "cc1101": {
+  "thing": "cordless telephone handset and base station",
+  "quote": "A cordless telephone uses an audio and radio transceiver for the handset, and a radio transceiver for the base station.",
+  "url": "https://en.wikipedia.org/wiki/Transceiver"
+ },
+ "cmi-1295-0585t": {
+  "thing": "Microwave ovens and other household appliances",
+  "quote": "Microwave ovens and other household appliances",
+  "url": "https://en.wikipedia.org/wiki/Buzzer"
+ },
+ "dfrobot-air-pressure-mpx5700-sen0456": {
+  "thing": "car tire pressure",
+  "quote": "For example, when a car drives up a mountain, the (gauge) tire pressure goes up because atmospheric pressure goes down.",
+  "url": "https://en.wikipedia.org/wiki/Pressure_measurement"
+ },
+ "dfrobot-bright-led-dfr0438": {
+  "thing": "automotive headlamps",
+  "quote": "LEDs have been used in diverse applications such as aviation lighting, fairy lights, strip lights, automotive headlamps, billboards, stage lighting, general lighting, traffic signals, camera flashes, lighted wallpaper, horticultural grow lights, and medical devices.",
+  "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+ },
+ "dfrobot-capacitive-soil-sen0193": {
+  "thing": "Golf courses using soil moisture sensors",
+  "quote": "Golf courses are using soil moisture sensors to increase the efficiency of their irrigation systems to prevent over-watering and leaching of fertilizers and other chemicals into the ground.",
+  "url": "https://en.wikipedia.org/wiki/Soil_moisture_sensor"
+ },
+ "dfrobot-dfplayer-mini": {
+  "thing": "headphone jack for headphones",
+  "quote": "Generally speaking, PMPs are equipped with a 3.5 mm headphone jack which can be used for headphones or to connect to a boombox, home audio system, or connect to car audio and home stereos wired or via a wireless connection such as Bluetooth, and some may include radio tuners, voice recording and other features.",
+  "url": "https://en.wikipedia.org/wiki/Portable_media_player"
+ },
+ "dfrobot-eeprom-32kb-i2c": {
+  "thing": "security gadgets like credit cards",
+  "quote": "Because EEPROM technology is used for some security gadgets, such as credit cards, SIM cards, and keyless entry, some devices have security protection mechanisms, such as copy protection.",
+  "url": "https://en.wikipedia.org/wiki/EEPROM"
+ },
+ "dfrobot-flex-rgb-matrix-16x16-dfr0463": {
+  "thing": "television sets and computer monitors",
+  "quote": "For decades, the physical features of the individual diodes in LED screens restricted it to large-scale installations, but ongoing advancements in MicroLED have shrunk diodes to microscopic scales to bring true LED displays to consumer technologies like television sets and computer monitors as of the 2020s.",
+  "url": "https://en.wikipedia.org/wiki/LED_display"
+ },
+ "dfrobot-fuel-gauge-i2c": {
+  "thing": "equivalent of a fuel gauge",
+  "quote": "It is the equivalent of a fuel gauge.",
+  "url": "https://en.wikipedia.org/wiki/State_of_charge"
+ },
+ "dfrobot-gravity-analog-ph": {
+  "thing": "pH meters for swimming pools",
+  "quote": "pH meters are used for soil measurements in agriculture, water quality for municipal water supplies, swimming pools, environmental remediation; brewing of wine or beer; manufacturing, healthcare and clinical applications such as blood chemistry; and many other applications.",
+  "url": "https://en.wikipedia.org/wiki/PH_meter"
+ },
+ "dfrobot-haptic-tm6605": {
+  "thing": "game controllers joysticks and steering wheels",
+  "quote": "Simple haptic devices are common in the form of game controllers, joysticks, and steering wheels.",
+  "url": "https://en.wikipedia.org/wiki/Haptic_technology"
+ },
+ "dfrobot-i2c-dual-uart-dfr0627": {
+  "thing": "modems for personal computers",
+  "quote": "Some modems for personal computers that plug into a motherboard slot include the UART function on the card.",
+  "url": "https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter"
+ },
+ "dfrobot-joystick-dfr0061": {
+  "thing": "input devices for mobile phones",
+  "quote": "Miniature finger-operated joysticks have been adopted as input devices for smaller electronic equipment such as mobile phones.",
+  "url": "https://en.wikipedia.org/wiki/Joystick"
+ },
+ "dfrobot-led-button-dfr0785": {
+  "thing": "calculators push button telephones kitchen appliances",
+  "quote": "The \"push-button\" has been utilized in calculators, push-button telephones, kitchen appliances, cars, and various other mechanical and electronic devices, home and commercial.",
+  "url": "https://en.wikipedia.org/wiki/Push-button"
+ },
+ "dfrobot-led-switch-dfr0789": {
+  "thing": "computer keyboard button",
+  "quote": "A switch may be directly manipulated by a human as a control signal to a system, such as a computer keyboard button, or to control power flow in a circuit, such as a light switch.",
+  "url": "https://en.wikipedia.org/wiki/Switch"
+ },
+ "dfrobot-ltr390-uv-gravity-sen0540": {
+  "thing": "sunshine prediction and advice apps",
+  "quote": "Some sunshine prediction and advice apps have been released.",
+  "url": "https://en.wikipedia.org/wiki/Ultraviolet_index"
+ },
+ "dfrobot-mcp9808-fermion": {
+  "thing": "shaking down a mercury in glass thermometer",
+  "quote": "Mechanical registering thermometers are designed to hold the highest or lowest temperature reached until they are manually reset, such as by shaking down a mercury-in-glass thermometer, or until an even more extreme temperature occurs.",
+  "url": "https://en.wikipedia.org/wiki/Thermometer"
+ },
+ "dfrobot-o2-gas-sen0465": {
+  "thing": "spark-ignited combustion engines use sensors",
+  "quote": "Modern spark-ignited combustion engines use oxygen sensors and catalytic converters to reduce exhaust emissions.",
+  "url": "https://en.wikipedia.org/wiki/Oxygen_sensor"
+ },
+ "dfrobot-oled-091-128x32": {
+  "thing": "the first OLED television",
+  "quote": "The Sony XEL-1, released in 2007, was the first OLED television.",
+  "url": "https://en.wikipedia.org/wiki/OLED"
+ },
+ "dfrobot-paj7620-gesture-sen0315": {
+  "thing": "smartphones and smartwatches",
+  "quote": "One significant challenge to the adoption of gesture interfaces on consumer mobile devices such as smartphones and smartwatches stems from the social acceptability implications of gestural input.",
+  "url": "https://en.wikipedia.org/wiki/Gesture_recognition"
+ },
+ "dfrobot-pir-motion-sen0018": {
+  "thing": "burglar alarms and lighting systems",
+  "quote": "They are commonly used in burglar alarms and automatically activated lighting systems.",
+  "url": "https://en.wikipedia.org/wiki/Passive_infrared_sensor"
+ },
+ "dfrobot-qr-code-scanner-sen0486": {
+  "thing": "horizontal scanners in supermarkets",
+  "quote": "Omnidirectional scanners are most familiar through the horizontal scanners in supermarkets, where packages are slid over a glass or sapphire window.",
+  "url": "https://en.wikipedia.org/wiki/Barcode_reader"
+ },
+ "dfrobot-tilt-360-dfr0830": {
+  "thing": "trunk lid lights",
+  "quote": "Automobile manufacturers once used mercury switches for lighting controls (for example, trunk lid lights), ride control, and anti-lock braking systems.",
+  "url": "https://en.wikipedia.org/wiki/Mercury_switch"
+ },
+ "dfrobot-tipping-bucket-rain-sen0575": {
+  "thing": "open area",
+  "quote": "Rain gauges should be placed in an open area where there are no buildings, trees, or other obstacles to block the rain.",
+  "url": "https://en.wikipedia.org/wiki/Rain_gauge"
+ },
+ "dfrobot-tts-voice-v2-dfr0760": {
+  "thing": "listen to written words on computer",
+  "quote": "An intelligible text-to-speech program allows people with visual impairments or reading disabilities to listen to written words on a home computer.",
+  "url": "https://en.wikipedia.org/wiki/Speech_synthesis"
+ },
+ "dfrobot-ultrasonic-urm09-i2c-sen0304": {
+  "thing": "parking sensors in cars",
+  "quote": "Ultrasonic sensors are widely used in cars as parking sensors to aid the driver in reversing into parking spaces.",
+  "url": "https://en.wikipedia.org/wiki/Ultrasonic_transducer"
+ },
+ "dfrobot-voice-recorder-dfr0745": {
+  "thing": "digital cameras and smartphones",
+  "quote": "Many early 21st-century digital cameras and smartphones have this capability built in.",
+  "url": "https://en.wikipedia.org/wiki/Dictation_machine"
+ },
+ "esp32-c3-mini-1": {
+  "thing": "Mysa smart thermostats",
+  "quote": "Mysa smart thermostats, based on ESP32-WROOM.",
+  "url": "https://en.wikipedia.org/wiki/ESP32"
+ },
+ "esp32-c3-mini-1u": {
+  "thing": "Ryze Tello drone",
+  "quote": "The DJI Robomaster TT, an educational variant of the Ryze Tello drone, is equipped with an ESP32.",
+  "url": "https://en.wikipedia.org/wiki/ESP32"
+ },
+ "flex-sensor": {
+  "thing": "Movement of doors",
+  "quote": "Movement of doors is monitored by placing the sensor at the hinge.",
+  "url": "https://en.wikipedia.org/wiki/Flex_sensor"
+ },
+ "joyit-bump01": {
+  "thing": "switches on a garage door opener",
+  "quote": "A set of adjustable limit switches installed on a garage door opener shut off the motor when the door has reached the fully raised or fully lowered position.",
+  "url": "https://en.wikipedia.org/wiki/Limit_switch"
+ },
+ "joyit-ky-016": {
+  "thing": "ordinary 2700K white LED bulbs",
+  "quote": "Mixed white LEDs with dim-to-warm capabilities are offered using ordinary 2700K white LED bulbs that contain a small red LED that turns on when the bulb is dimmed; making the color warmer, emulating a dimmable incandescent light bulb.",
+  "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+ },
+ "joyit-ky-054": {
+  "thing": "switching on street lighting",
+  "quote": "Either type of photosensor may be used for light measurement, as in camera light meters, or to respond to light levels, as in switching on street lighting after dark.",
+  "url": "https://en.wikipedia.org/wiki/Photodiode"
+ },
+ "joyit-soundmodule": {
+  "thing": "microphone operates through a USB",
+  "quote": "The dictation microphone operates through a USB on the computer it is used with.",
+  "url": "https://en.wikipedia.org/wiki/Dictation_machine"
+ },
+ "keyestudio-reed-switch": {
+  "thing": "detect the opening of a door",
+  "quote": "A common example of a reed switch application is to detect the opening of a door or windows, for a security alarm.",
+  "url": "https://en.wikipedia.org/wiki/Reed_switch"
+ },
+ "l76-l": {
+  "thing": "consumer-grade GNSS devices",
+  "quote": "As of late 2018, a few consumer-grade GNSS devices are being sold that use both.",
+  "url": "https://en.wikipedia.org/wiki/Satellite_navigation"
+ },
+ "lc709203f": {
+  "thing": "battery electric vehicle battery pack",
+  "quote": "In a battery electric vehicle (BEV), the state of charge indicates the remaining energy in the battery pack.",
+  "url": "https://en.wikipedia.org/wiki/State_of_charge"
+ },
+ "lm1875": {
+  "thing": "home audio systems",
+  "quote": "Audio power amplifiers are found in all manner of sound systems, including sound reinforcement, public address, home audio systems and musical instrument amplifiers like guitar amplifiers.",
+  "url": "https://en.wikipedia.org/wiki/Audio_power_amplifier"
+ },
+ "lm2575-5-0": {
+  "thing": "pedal a bicycle",
+  "quote": "A mechanical analogy for a buck converter would be to pedal a bicycle in single, strong bursts (force ~ voltage), and let the bicycle roll in between (inertia ~ inductor).",
+  "url": "https://en.wikipedia.org/wiki/Buck_converter"
+ },
+ "lolin-shield-battery": {
+  "thing": "motorized wheelchairs",
+  "quote": "Some small mobile applications (such as medical equipment carts, motorized wheelchairs, scooters, and forklifts) often have external charging hardware, however the on board BMS must still have tight design integration with the external charger.",
+  "url": "https://en.wikipedia.org/wiki/Battery_management_system"
+ },
+ "lolin-shield-micro-sd": {
+  "thing": "portable consumer electronics like digital cameras",
+  "quote": "Owing to their compact form factor, SD cards have been widely adopted in a variety of portable consumer electronics, including digital cameras, camcorders, video game consoles, mobile phones, action cameras, and camera drones.",
+  "url": "https://en.wikipedia.org/wiki/SD_card"
+ },
+ "m5-8servos": {
+  "thing": "inkjet printer carrier",
+  "quote": "This can be observed when switching on an inkjet printer; the controller will move the ink jet carrier to the extreme left and right to establish the end positions.",
+  "url": "https://en.wikipedia.org/wiki/Servomotor"
+ },
+ "m5-atomic-poe-base": {
+  "thing": "charging laptop batteries",
+  "quote": "This enables higher power for applications like pan–tilt–zoom cameras (PTZ), high-performance wireless access points (WAPs), or even charging laptop batteries.",
+  "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet"
+ },
+ "m5-atomic-rs232-base": {
+  "thing": "low power devices such as mice",
+  "quote": "While a small amount of current can be extracted from the DTR and RTS lines, this is only suitable for low-power devices such as mice.",
+  "url": "https://en.wikipedia.org/wiki/RS-232"
+ },
+ "m5-atomic-tfcard-base": {
+  "thing": "digital cameras and games consoles",
+  "quote": "These are commonly used in digital portable electronic devices, such as digital cameras as well as in many early games consoles such as the Neo Geo.",
+  "url": "https://en.wikipedia.org/wiki/Memory_card"
+ },
+ "m5-hat-18650c": {
+  "thing": "laptop computer batteries and portable fans",
+  "quote": "18650 cells are used in many laptop computer batteries, cordless power tools, many electric cars, electric scooters, most e-bikes, older portable powerbanks, electronic cigarettes, portable fans, and LED flashlights.",
+  "url": "https://en.wikipedia.org/wiki/18650_battery"
+ },
+ "m5-hat-cback-nbiot": {
+  "thing": "smart watches and smart home devices",
+  "quote": "The split of devices (as of September 2019) was 60.4% modules, 25.4% asset trackers, and 5.6% routers, with data loggers, femtocells, smart-home devices, and smart watches, USB modems, and vehicle on-board units (OBUs), making up the balance.",
+  "url": "https://en.wikipedia.org/wiki/Narrowband_IoT"
+ },
+ "m5-hat-dlight": {
+  "thing": "consumer still and video cameras",
+  "quote": "Many modern consumer still and video cameras include a built-in meter that measures a scene-wide light level and are able to make an approximate measure of appropriate exposure based on that.",
+  "url": "https://en.wikipedia.org/wiki/Light_meter"
+ },
+ "m5-hat-heart": {
+  "thing": "portable battery operated pulse oximeters",
+  "quote": "Portable, battery-operated pulse oximeters are also available for transport or home blood-oxygen monitoring.",
+  "url": "https://en.wikipedia.org/wiki/Pulse_oximetry"
+ },
+ "m5-hat-spk": {
+  "thing": "speakers found in radios and televisions",
+  "quote": "Smaller speakers are found in devices such as radios, televisions, portable audio players, personal computers (computer speakers), headphones, and earphones.",
+  "url": "https://en.wikipedia.org/wiki/Loudspeaker"
+ },
+ "m5-hat-spk2": {
+  "thing": "Full range drivers in small radios",
+  "quote": "Full-range drivers are found, for instance, in public address systems, in televisions, small radios, intercoms, and some computer speakers.",
+  "url": "https://en.wikipedia.org/wiki/Loudspeaker"
+ },
+ "m5-hat-thermal": {
+  "thing": "thermal cameras for smartphones",
+  "quote": "Thermographic cameras are much more expensive than their visible-spectrum counterparts, though low-performance add-on thermal cameras for smartphones became available for hundreds of US dollars in 2014.",
+  "url": "https://en.wikipedia.org/wiki/Thermography"
+ },
+ "m5-laser-tx": {
+  "thing": "barcode readers and laser pointers",
+  "quote": "Laser diodes are the most common type of lasers produced, with a wide range of uses that include fiber-optic communications, barcode readers, laser pointers, CD/DVD/Blu-ray disc reading/recording, laser printing, laser scanning, and light beam illumination.",
+  "url": "https://en.wikipedia.org/wiki/Laser_diode"
+ },
+ "m5-light": {
+  "thing": "causes the streetlight to turn off",
+  "quote": "Ambient light falling on the photoresistor causes the streetlight to turn off.",
+  "url": "https://en.wikipedia.org/wiki/Photoresistor"
+ },
+ "m5-mini-tof90": {
+  "thing": "laser rangefinder locating distance",
+  "quote": "In golfing where time is most important, a laser rangefinder comes useful in locating distance to the flag.",
+  "url": "https://en.wikipedia.org/wiki/Laser_rangefinder"
+ },
+ "m5-nfc": {
+  "thing": "smaller devices like earbuds",
+  "quote": "This capability is especially suitable for smaller devices like earbuds, wearables, and other compact Internet of Things (IoT) appliances.",
+  "url": "https://en.wikipedia.org/wiki/Near-field_communication"
+ },
+ "m5-rfid2": {
+  "thing": "tags used in shops",
+  "quote": "Tags can also be used in shops to expedite checkout, and to prevent theft by customers and employees.",
+  "url": "https://en.wikipedia.org/wiki/Radio-frequency_identification"
+ },
+ "m5-synth": {
+  "thing": "88-key musical keyboard",
+  "quote": "It is initially set to convert each integer to a note on an 88-key musical keyboard by computing the integer modulo 88, at a steady rhythm.",
+  "url": "https://en.wikipedia.org/wiki/Algorithmic_composition"
+ },
+ "m5-unit-ac-measure": {
+  "thing": "odometer in a car",
+  "quote": "The disc drives a register mechanism which counts revolutions, much like the odometer in a car, in order to render a measurement of the total energy used.",
+  "url": "https://en.wikipedia.org/wiki/Electricity_meter"
+ },
+ "m5-unit-asr": {
+  "thing": "digital assistant Siri",
+  "quote": "Apple licensed Nuance software for its digital assistant Siri.",
+  "url": "https://en.wikipedia.org/wiki/Speech_recognition"
+ },
+ "m5-unit-audioplayer": {
+  "thing": "portable media players including smartphones",
+  "quote": "With the advent of portable media players (including MP3 players), a product category also including smartphones, MP3 support became near-universal and it remains a de facto standard for digital audio despite the creation of newer coding formats such as AAC and FLAC.",
+  "url": "https://en.wikipedia.org/wiki/MP3"
+ },
+ "m5-unit-bldc-driver": {
+  "thing": "modern washing machines",
+  "quote": "In modern washing machines, brushless DC motors have allowed replacement of rubber belts and gearboxes by a direct-drive design.",
+  "url": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor"
+ },
+ "m5-unit-catear": {
+  "thing": "smartphone or tablet",
+  "quote": "This system will need a smartphone or tablet where the user can install a special Philips Hue Bluetooth app.",
+  "url": "https://en.wikipedia.org/wiki/Lighting_control_system"
+ },
+ "m5-unit-dmx": {
+  "thing": "strings of Christmas lights",
+  "quote": "DMX512 has also expanded to use in non-theatrical interior and architectural lighting, at scales ranging from strings of Christmas lights to electronic billboards and stadium or arena concerts.",
+  "url": "https://en.wikipedia.org/wiki/DMX512"
+ },
+ "m5-unit-fingerprint2": {
+  "thing": "smartphones and other mobile devices",
+  "quote": "They are used in police stations, security industries, smartphones, and other mobile devices.",
+  "url": "https://en.wikipedia.org/wiki/Fingerprint_scanner"
+ },
+ "m5-unit-lorawan-as923": {
+  "thing": "small battery powered sensors or trackers",
+  "quote": "End Devices: These are the small, battery-powered sensors or trackers that are spread out in the field.",
+  "url": "https://en.wikipedia.org/wiki/LoRaWAN"
+ },
+ "m5-unit-midi": {
+  "thing": "knobs switches and pedals",
+  "quote": "Controls such as knobs, switches, and pedals can be used to send these messages.",
+  "url": "https://en.wikipedia.org/wiki/MIDI"
+ },
+ "m5-unit-rca": {
+  "thing": "connecting AV receivers and game consoles",
+  "quote": "Their ubiquity led to them also being used for video: connecting AV receivers, analog televisions, videocassette recorders, DVD players, and game consoles.",
+  "url": "https://en.wikipedia.org/wiki/RCA_connector"
+ },
+ "m5-unit-rf433t": {
+  "thing": "portable devices like cell phones",
+  "quote": "The antenna may be enclosed inside the case or attached to the outside of the transmitter, as in portable devices such as cell phones, walkie-talkies, and garage door openers.",
+  "url": "https://en.wikipedia.org/wiki/Transmitter"
+ },
+ "m5-unit-roller485-lite": {
+  "thing": "modern cordless tools",
+  "quote": "Brushless motors are found in many modern cordless tools, including some string trimmers, leaf blowers, saws (circular and reciprocating), and drills/drivers.",
+  "url": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor"
+ },
+ "m5-unit-scales": {
+  "thing": "mechanical bathroom scale",
+  "quote": "One still sees this design in portable beam balances of 500 kg capacity which are commonly used in harsh environments without electricity, as well as in the lighter duty mechanical bathroom scale (which actually uses a spring scale, internally).",
+  "url": "https://en.wikipedia.org/wiki/Weighing_scale"
+ },
+ "m5-unit-uwb": {
+  "thing": "electrical appliances like hair dryers",
+  "quote": "Commonly-used electrical appliances emit impulsive noise (for example, hair dryers), and proponents successfully argued that the noise floor would not be raised excessively by wider deployment of low power wideband transmitters.",
+  "url": "https://en.wikipedia.org/wiki/Ultra-wideband"
+ },
+ "m5-unit-zigbee": {
+  "thing": "TVs and set-top boxes",
+  "quote": "Zigbee RF4CE is designed for a broad range of consumer electronics products, such as TVs and set-top boxes.",
+  "url": "https://en.wikipedia.org/wiki/Zigbee"
+ },
+ "nrf24l01p-chip": {
+  "thing": "garage door openers",
+  "quote": "RF modules are most often used in medium and low volume products for consumer applications such as garage door openers, wireless alarm or monitoring systems, industrial remote controls, smart sensor applications, and wireless home automation systems.",
+  "url": "https://en.wikipedia.org/wiki/RF_module"
+ },
+ "ntc-thermistor": {
+  "thing": "CRT monitors and televisions",
+  "quote": "In the degaussing circuits of many CRT monitors and televisions an appropriately chosen thermistor is connected in series with the degaussing coil.",
+  "url": "https://en.wikipedia.org/wiki/Thermistor"
+ },
+ "pololu-d24v50f5": {
+  "thing": "power for a personal computer",
+  "quote": "Like other power supplies, a SMPS transfers power from a DC or AC source (often mains power, see AC adapter) to DC loads, such as a personal computer, while converting voltage and current characteristics.",
+  "url": "https://en.wikipedia.org/wiki/Switched-mode_power_supply"
+ },
+ "pololu-d24v5f5": {
+  "thing": "interference with audio equipment",
+  "quote": "Very low-cost SMPSs may couple electrical switching noise back onto the mains power line, causing interference with devices connected to the same AC circuit, such as audio equipment.",
+  "url": "https://en.wikipedia.org/wiki/Switched-mode_power_supply"
+ },
+ "pololu-u5z6f12": {
+  "thing": "accessories such as lighting",
+  "quote": "In electric vehicles, DC-DC converters step down the high voltage of the propulsion battery to 12 volts to allow use of accessories such as lighting, climate control fans, entertainment electronics, and other systems.",
+  "url": "https://en.wikipedia.org/wiki/DC-to-DC_converter"
+ },
+ "raytac-mdbt42q": {
+  "thing": "smartphones control headphones and earbuds",
+  "quote": "Bluetooth LE–enabled smartphones function as an assistant to control Auracast receivers like headphones and earbuds.",
+  "url": "https://en.wikipedia.org/wiki/Bluetooth_Low_Energy"
+ },
+ "rfm69hcw": {
+  "thing": "two-way radios for voice communication",
+  "quote": "One large use is in two-way radios, which are audio transceivers used for bidirectional person-to-person voice communication.",
+  "url": "https://en.wikipedia.org/wiki/Transceiver"
+ },
+ "seeed-grove-5-way-switch": {
+  "thing": "light switch or a keyboard button",
+  "quote": "A switch may be operated manually, for example, a light switch or a keyboard button, or may function as a sensing element to sense the position of a machine part, liquid level, pressure, or temperature, such as a thermostat.",
+  "url": "https://en.wikipedia.org/wiki/Switch"
+ },
+ "seeed-grove-chest-strap-heart-rate": {
+  "thing": "smartwatches to include heart rate monitors",
+  "quote": "In recent years, it has been common for smartwatches to include heart rate monitors, which has greatly increased in popularity.",
+  "url": "https://en.wikipedia.org/wiki/Heart_rate_monitor"
+ },
+ "seeed-grove-digital-gyro": {
+  "thing": "MEMS gyroscopes in tablets and smartphones",
+  "quote": "Three-axis MEMS-based gyroscopes are also used in portable electronic devices such as tablets, smartphones, and smartwatches.",
+  "url": "https://en.wikipedia.org/wiki/Gyroscope"
+ },
+ "seeed-grove-ear-clip-heart-rate": {
+  "thing": "smartwatches and other wearables",
+  "quote": "PPG also enables non-invasive blood pressure measurements, with wrist acquired PPG signals presenting a major opportunity for smartwatches and other wearables.",
+  "url": "https://en.wikipedia.org/wiki/Photoplethysmogram"
+ },
+ "seeed-grove-electricity-sensor": {
+  "thing": "ground fault circuit interrupters",
+  "quote": "Such devices, most commonly ground fault circuit interrupters (GFCIs), typically run both the 120-volt energized conductor and the neutral return conductor through a current transformer, with the secondary coil connected to a trip device.",
+  "url": "https://en.wikipedia.org/wiki/Current_transformer"
+ },
+ "seeed-grove-electromagnet": {
+  "thing": "levitation used in maglev trains",
+  "quote": "Magnetic levitation, used in maglev trains",
+  "url": "https://en.wikipedia.org/wiki/Electromagnet"
+ },
+ "seeed-grove-gsr-sensor": {
+  "thing": "modern polygraph devices as lie detectors",
+  "quote": "EDA measurement is one component of modern polygraph devices, which are often used as lie detectors.",
+  "url": "https://en.wikipedia.org/wiki/Electrodermal_activity"
+ },
+ "seeed-grove-haptic-motor": {
+  "thing": "steering wheel to simulate forces",
+  "quote": "A common use is in automobile driving video games and simulators, which turn the steering wheel to simulate forces experienced when cornering a real vehicle.",
+  "url": "https://en.wikipedia.org/wiki/Haptic_technology"
+ },
+ "seeed-grove-hm3301": {
+  "thing": "device for Indoor Air Quality",
+  "quote": "A hand-held particle counter is a small, self-contained device that is easily transported and used, and designed for use with Indoor Air Quality (IAQ) investigations.",
+  "url": "https://en.wikipedia.org/wiki/Particle_counter"
+ },
+ "seeed-grove-luminance-sensor": {
+  "thing": "in-camera meters",
+  "quote": "All in-camera meters are reflected-light meters.",
+  "url": "https://en.wikipedia.org/wiki/Light_meter"
+ },
+ "seeed-grove-mini-track-ball": {
+  "thing": "trackballs in mobile devices",
+  "quote": "Some mobile devices had trackballs, including those in the BlackBerry range, the T-Mobile Sidekick 3, and many early HTC smartphones.",
+  "url": "https://en.wikipedia.org/wiki/Trackball"
+ },
+ "seeed-grove-nfc-st25dv64": {
+  "thing": "smartphones to act like smart cards",
+  "quote": "Enables NFC-enabled devices such as smartphones to act like smart cards, allowing users to perform transactions such as payment or ticketing.",
+  "url": "https://en.wikipedia.org/wiki/Near-field_communication"
+ },
+ "seeed-grove-step-counter-bma456": {
+  "thing": "portable consumer electronic devices",
+  "quote": "Step counters are being integrated into an increasing number of portable consumer electronic devices such as music players, smartphones, mobile phones, rings and watches (called activity trackers)",
+  "url": "https://en.wikipedia.org/wiki/Pedometer"
+ },
+ "seeed-grove-water-level-sensor": {
+  "thing": "water level sensor in a tank",
+  "quote": "In general, a water level sensor may be used in arbitrary bodies, such as reservoirs or a tank.",
+  "url": "https://en.wikipedia.org/wiki/Tide_gauge"
+ },
+ "sparkfun-a111-pulsed-radar": {
+  "thing": "radar guns to monitor vehicle speeds",
+  "quote": "Police forces use radar guns to monitor vehicle speeds on the roads.",
+  "url": "https://en.wikipedia.org/wiki/Radar"
+ },
+ "sparkfun-eeprom-cat24c512-qwiic": {
+  "thing": "video game cartridges",
+  "quote": "It was also used on video game cartridges to save game progress and configurations, before the usage of external and internal flash memories.",
+  "url": "https://en.wikipedia.org/wiki/EEPROM"
+ },
+ "sparkfun-energy-harvester-ltc3588": {
+  "thing": "wristwatches powered by kinetic energy",
+  "quote": "Some wristwatches are powered by kinetic energy (called automatic watches) generated through movement of the arm when walking.",
+  "url": "https://en.wikipedia.org/wiki/Energy_harvesting"
+ },
+ "sparkfun-fm-tuner-si4703-eval": {
+  "thing": "car radios with stereo mono switch",
+  "quote": "For this reason many stereo FM receivers include a stereo/mono switch to allow listening in mono when reception conditions are less than ideal, and most car radios are arranged to reduce the separation as the signal-to-noise ratio worsens, eventually going to mono while still indicating a stereo signal is received.",
+  "url": "https://en.wikipedia.org/wiki/FM_broadcasting"
+ },
+ "sparkfun-grideye-amg8833-qwiic": {
+  "thing": "infrared thermometers measure body temperature",
+  "quote": "Thermopiles are used to provide an output in response to temperature as part of a temperature measuring device, such as the infrared thermometers widely used by medical professionals to measure body temperature, or in thermal accelerometers to measure the temperature profile inside the sealed cavity of the sensor.",
+  "url": "https://en.wikipedia.org/wiki/Thermopile"
+ },
+ "sparkfun-mp3-trigger-qwiic": {
+  "thing": "music recordings on consumer electronic devices",
+  "quote": "In popular usage, MP3 often refers to files of sound or music recordings stored in the MP3 file format (.mp3) on consumer electronic devices.",
+  "url": "https://en.wikipedia.org/wiki/MP3"
+ },
+ "sparkfun-openlog-qwiic": {
+  "thing": "event data recorder in some automobiles",
+  "quote": "An event data recorder (EDR) is a device installed by the manufacturer in some automobiles which collects and stores various data during the time-frame immediately before and after a crash.",
+  "url": "https://en.wikipedia.org/wiki/Data_logger"
+ },
+ "sparkfun-power-delivery-stusb4500": {
+  "thing": "Charging docks supply power",
+  "quote": "Charging docks supply power and do not include a host device or data pins, allowing any capable USB device to charge or operate from a standard USB cable.",
+  "url": "https://en.wikipedia.org/wiki/USB_hardware"
+ },
+ "sparkfun-xm125-radar-qwiic": {
+  "thing": "Automotive radars for adaptive cruise control",
+  "quote": "Automotive radars are used for adaptive cruise control and emergency braking on vehicles by ignoring stationary roadside objects that could cause incorrect brake application and instead measuring moving objects to prevent collision with other vehicles.",
+  "url": "https://en.wikipedia.org/wiki/Radar"
+ },
+ "waveshare-2ch-uart-to-eth": {
+  "thing": "Ethernet is widely used in homes",
+  "quote": "Ethernet is widely used in homes and industry, and interworks well with wireless Wi-Fi technologies.",
+  "url": "https://en.wikipedia.org/wiki/Ethernet"
+ },
+ "waveshare-power-management-hat": {
+  "thing": "mobile phones and tablet computers",
+  "quote": "PMICs are widely used in computers, battery-powered devices (e.g., mobile phones, tablet computers) and embedded devices.",
+  "url": "https://en.wikipedia.org/wiki/Power_management_integrated_circuit"
+ },
+ "waveshare-tilt-sensor": {
+  "thing": "PlayStation 3 and Wii game controllers",
+  "quote": "The PlayStation 3 and Wii game controllers also use tilt as a means to play video games.",
+  "url": "https://en.wikipedia.org/wiki/Inclinometer"
+ }
 }
