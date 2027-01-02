@@ -111,7 +111,7 @@ def mechanical(spec, t):
     if beats and not beats[-1].get("end"): errs.append("last beat must be the end card")
     if t.get("format") == "how it works":
         title = spec.get("title", "").replace("#shorts", "")
-        if re.search(r"[A-Za-z]*\d[A-Za-z0-9-]{2,}|(I2C|SPI|GPIO|UART|MEMS|PWM|explained)", title, re.I):
+        if re.search(r"[A-Za-z]*\d[A-Za-z0-9-]{2,}|\b(I2C|SPI|GPIO|UART|MEMS|PWM|explained)\b", title, re.I):
             errs.append("title must be the everyday question in plain words: no part numbers or jargon")
     if beats and beats[-1].get("end"):
         e = beats[-1].get("say", "").lower()
