@@ -1,0 +1,213 @@
+{
+ "title": "Webb Telescope Micrometeoroid Strike #shorts",
+ "description": "Micrometeoroids hit the James Webb Space Telescope in space.\nEngineers compensated for mirror damage using an actuator.",
+ "hashtags": [
+  "#jwst",
+  "#nasa",
+  "#astronomy",
+  "#space",
+  "#engineering",
+  "#telescope"
+ ],
+ "beats": [
+  {
+   "say": "A dust mote sized particle hit the James Webb Space Telescope.",
+   "show": "A dust mote sized particle hit the James Webb Space Telescope.",
+   "head": "Dust Mote <em>Impact</em>",
+   "cards": [],
+   "do": [
+    {
+     "env": "space"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.5,
+      "az": 20,
+      "el": 10,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "This space telescope is designed to conduct infrared astronomy.",
+   "show": "This space telescope is designed to conduct infrared astronomy.",
+   "cards": [],
+   "do": [
+    {
+     "ghost": "slice1"
+    },
+    {
+     "cam": {
+      "target": "slice1",
+      "dist": 1.8,
+      "az": 45,
+      "el": 20,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Micrometeoroids hit Webb regularly, but only one strike caused noticeable damage.",
+   "show": "Micrometeoroids hit Webb regularly, but only one strike caused noticeable damage.",
+   "head": "Noticeable <em>Damage</em>",
+   "cards": [],
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "explode": 0.3
+    },
+    {
+     "cam": {
+      "target": "slice2",
+      "dist": 2.0,
+      "az": -30,
+      "el": 15,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The particle struck the C3 mirror segment in May 2022.",
+   "show": "The particle struck the C3 mirror segment in May 2022.",
+   "cards": [
+    {
+     "k": "Mirror Segment",
+     "v": "C3",
+     "tone": "bad"
+    }
+   ],
+   "do": [
+    {
+     "explode": 0.6
+    },
+    {
+     "callout": {
+      "group": "slice2",
+      "text": "May 2022 Strike",
+      "note": "C3 segment"
+     }
+    },
+    {
+     "cam": {
+      "target": "slice2",
+      "dist": 1.5,
+      "az": -45,
+      "el": 25,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "It was the fifth and largest strike since launch.",
+   "show": "It was the fifth and largest strike since launch.",
+   "head": "Largest <em>Strike</em>",
+   "cards": [
+    {
+     "k": "Impact Level",
+     "v": "Fifth and Largest",
+     "tone": "bad"
+    }
+   ],
+   "do": [
+    {
+     "explode": 0.2
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.2,
+      "az": 60,
+      "el": 10,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Engineers compensated for the strike using a mirror actuator.",
+   "show": "Engineers compensated for the strike using a mirror actuator.",
+   "head": "Mirror <em>Actuator</em>",
+   "cards": [],
+   "do": [
+    {
+     "explode": 0
+    },
+    {
+     "ghost": "slice0"
+    },
+    {
+     "cam": {
+      "target": "slice0",
+      "dist": 1.6,
+      "az": 0,
+      "el": 30,
+      "follow": false
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Have you ever adjusted for unexpected damage? Tell me below and follow for one story every day.",
+   "show": "Have you ever adjusted for unexpected damage? Tell me below and follow for one story every day.",
+   "cards": [],
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.8,
+      "az": 15,
+      "el": 15,
+      "follow": false
+     }
+    }
+   ],
+   "end": true
+  }
+ ],
+ "format": "engineering",
+ "part": "jwst",
+ "topic": "eng:jwst:s10",
+ "source": "Wikipedia: James Webb Space Telescope · NASA 3D model",
+ "facts": [
+  {
+   "text": "The C3 mirror segment suffered a micrometeoroid strike from a large dust mote-sized particle between 23 and 25 May 2022, the fifth and largest strike since launch, reported 8 June 2022, which required engineers to compensate for the strike using a mirror actuator.",
+   "ref": "story",
+   "source": "Wikipedia: James Webb Space Telescope",
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+   "text": "Micrometeoroids strike Webb an average of once or twice per month, and only the May 2022 strike caused noticeable damage.",
+   "ref": "story",
+   "source": "Wikipedia: James Webb Space Telescope",
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+   "text": "The James Webb Space Telescope (JWST) is a space telescope designed to conduct infrared astronomy.",
+   "ref": "context",
+   "source": "Wikipedia: James Webb Space Telescope",
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "kind": "eng",
+ "model": "jwst",
+ "aspect": "9:16",
+ "id": "2701021429-8-jwst"
+}
