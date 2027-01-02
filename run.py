@@ -144,6 +144,26 @@ def long_from_file(path):
     print("long video ready for review:", spec["id"], yt_id)
 
 
+def flag_prep(path):
+    """Flagship render, step 1: the voice and timing for a finished script. Prints the output folder for the chunk jobs."""
+    spec = json.loads(Path(path).read_text(encoding="utf-8"))
+    spec["id"] = f"{datetime.now(IST).strftime('%y%m%d%H%M')}-{spec['part']}-flag"
+    p = HERE / "shorts" / f"{spec['id']}.json"; p.write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
+    import render as R
+    out = HERE / "out" / spec["id"]; out.mkdir(parents=True, exist_ok=True)
+    (out / "spec.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
+    tl, total = R.voice(spec, out / "voice.wav")
+    (out / "timeline.json").write_text(json.dumps({"beats": spec["beats"], "tl": tl, "total": total}))
+    print(spec["id"])
+
+
+def flag_send(sid):
+    """Flagship render, last step: send the stitched video for review and mark its topic used."""
+    import topics
+    out = HERE / "out" / sid; spec = json.loads((out / "spec.json").read_text(encoding="utf-8"))
+    review.send(out); topics.mark_used(spec["topic"])
+
+
 def merge_queue(mine, theirs):
     """Combine two versions of queue.json without ever losing a post record or a decision."""
     out = dict(theirs); out.update({k: v for k, v in mine.items() if k not in ("shorts", "slots_done", "seen", "report_sent")})
@@ -246,5 +266,6 @@ def slot_check():
 if __name__ == "__main__":
     {"produce": lambda: produce(int(sys.argv[2]) if len(sys.argv) > 2 else 1), "tick": tick, "long": produce_long,
      "longfile": lambda: long_from_file(sys.argv[2]),
+     "flagprep": lambda: flag_prep(sys.argv[2]), "flagsend": lambda: flag_send(sys.argv[2]),
      "plan": lambda: plan(sys.argv[2] if len(sys.argv) > 2 else "auto"),
      "make": lambda: make_job(*sys.argv[2:6])}[sys.argv[1]]()

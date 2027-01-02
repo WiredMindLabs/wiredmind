@@ -103,7 +103,7 @@ class CDP:
         shutil.rmtree(self.prof, ignore_errors=True)
 
 
-async def frames(spec, tl, total, comp, mp4, wav, only=None):
+async def frames(spec, tl, total, comp, mp4, wav, only=None, rng=None):
     wide = spec.get("aspect") == "16:9"
     if spec.get("kind") == "eng":
         m = json.loads((HERE / "data" / "eng_models.json").read_text(encoding="utf-8"))[spec["model"]]
@@ -132,7 +132,8 @@ async def frames(spec, tl, total, comp, mp4, wav, only=None):
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
                                "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", *VENC, "-an", str(mp4)], stdin=subprocess.PIPE)
         n, t0 = int(total * FPS), time.time()
-        for i in range(n):
+        a, b = rng or (0, n)
+        for i in range(a, min(b, n)):
             await c.ev(f"seek({i / FPS})")
             shot = await c.cmd("Page.captureScreenshot", format="jpeg", quality=92)
             ff.stdin.write(base64.b64decode(shot["data"]))
@@ -176,7 +177,15 @@ def main():
         cache.write_text(json.dumps({"beats": spec["beats"], "tl": tl, "total": total}))
     print(f"voice: {total:.1f}s, {len(tl)} beats")
     stills = os.environ.get("STILLS")
-    asyncio.run(frames(spec, tl, total, comp, out / "short.mp4", wav, [float(x) for x in stills.split(",")] if stills else None))
+    if os.environ.get("CHUNK"):             # parallel render: this machine draws frames [i*N/n, (i+1)*N/n) only
+        i, k = map(int, os.environ["CHUNK"].split("/")); n = int(total * FPS)
+        asyncio.run(frames(spec, tl, total, comp, out / f"part_{i:02d}.mp4", wav, rng=(n * i // k, n * (i + 1) // k))); return
+    if os.environ.get("MERGE"):             # stitch the parts (same encoder settings, each starts on a keyframe) and finish as usual
+        parts = sorted(out.glob("part_*.mp4")); lst = out / "parts.txt"
+        lst.write_text("".join("file '" + p.name + "'" + chr(10) for p in parts))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out / "short.mp4")], check=True)
+    else:
+        asyncio.run(frames(spec, tl, total, comp, out / "short.mp4", wav, [float(x) for x in stills.split(",")] if stills else None))
     if stills: return
     import audio, specs
     mixwav = out / "mix.wav"

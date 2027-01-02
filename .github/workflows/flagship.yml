@@ -1,0 +1,109 @@
+name: flagship
+# Flagship (hand-made, cinematic) videos: voice once, then 8 machines render one eighth of the frames each, then one job stitches,
+# mixes the audio, checks the upload rules and sends it to the owner's Telegram. Never posts anything.
+on:
+  workflow_dispatch:
+    inputs:
+      file: {description: "finished script, e.g. scripts/flagship/hc-sr04-parking.json", required: true}
+      chunks: {description: "parallel machines", default: "8"}
+permissions: {contents: write}
+concurrency: {group: flagship, cancel-in-progress: false}
+env:
+  IOTV_REPO: ${{ github.workspace }}/iotv
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      id: ${{ steps.v.outputs.id }}
+      chunks: ${{ steps.v.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt
+          pip uninstall -y -q spacy-curated-transformers curated-transformers || true
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: kokoro-82m-v1}
+      - id: v
+        run: |
+          ID=$(python run.py flagprep "${{ github.event.inputs.file }}" | tail -1)
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "chunks=$(python -c "import json;print(json.dumps(list(range(int('${{ github.event.inputs.chunks }}')))))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: prep, path: "out/${{ steps.v.outputs.id }}/", retention-days: 2}
+
+  chunk:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix: {i: "${{ fromJSON(needs.prep.outputs.chunks) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: JSA-Masterchief/iot-visualized
+          path: iotv
+          sparse-checkout: components
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q numpy soundfile websockets requests
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: "out/${{ needs.prep.outputs.id }}/"}
+      - name: Render my share of the frames
+        env:
+          CI: "1"
+          BROWSER: /usr/bin/google-chrome
+          CHUNK: "${{ matrix.i }}/${{ github.event.inputs.chunks }}"
+        run: python render.py "out/${{ needs.prep.outputs.id }}/spec.json"
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.i }}", path: "out/${{ needs.prep.outputs.id }}/part_*.mp4", retention-days: 2}
+
+  merge:
+    needs: [prep, chunk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q numpy soundfile pyloudnorm websockets requests
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: "out/${{ needs.prep.outputs.id }}/"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", path: "out/${{ needs.prep.outputs.id }}/", merge-multiple: true}
+      - name: Stitch, mix, check, send for review
+        env:
+          MERGE: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python render.py "out/${{ needs.prep.outputs.id }}/spec.json"
+          python run.py flagsend "${{ needs.prep.outputs.id }}"
+      - name: Report failure to Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import review
+          review.tell("⚠️ The flagship render failed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
+          PY
+      - name: Save files
+        if: always()
+        run: |
+          git config user.name WiredMindLabs
+          git config user.email 376109463+WiredMindLabs@users.noreply.github.com
+          git add state/incoming state/marks
+          git diff --cached --quiet && exit 0
+          git commit -qm "flagship: ${{ needs.prep.outputs.id }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 7)); done
+          exit 1
