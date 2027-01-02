@@ -49,6 +49,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const $ = s => document.querySelector(s);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -64,16 +71,21 @@ window.boot = async S => {
   if (wide) document.body.classList.add('wide');
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   r.setPixelRatio(S.fast ? 1 : 1.5); r.setSize(W, H); r.setClearColor('#05060a', 1);
-  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.95;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   $('#stage').appendChild(r.domElement);
-  const envTex = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
-  const cam = new THREE.PerspectiveCamera(wide ? 32 : 34, W / H, 0.5, 4000);
+  const pmrem = new THREE.PMREMGenerator(r);
+  const hdr = await new Promise(ok => new RGBELoader().load('env/studio_small_08.hdr', t => { t.mapping = THREE.EquirectangularReflectionMapping; ok(t); }, undefined, () => ok(null)));
+  const envTex = hdr ? pmrem.fromEquirectangular(hdr).texture : pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(wide ? 26 : 28, W / H, 0.5, 4000);      // longer lens: flatter, more cinematic perspective
   if (!wide) cam.setViewOffset(W, H, 0, 0.09 * H, W, H);      // scene centred in the band between the code panel and the scope/captions
 
-  const mkScene = (fogNear, fogFar) => { const sc = new THREE.Scene(); sc.fog = new THREE.Fog('#05060a', fogNear, fogFar); sc.environment = envTex;
+  const mkScene = (fogNear, fogFar, rimI = .6) => { const sc = new THREE.Scene(); sc.fog = new THREE.Fog('#05060a', fogNear, fogFar); sc.environment = envTex;
     sc.add(new THREE.HemisphereLight('#dfe3ff', '#05060a', 0.35));
-    const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(40, 80, 60); sc.add(key);
-    const rim = new THREE.DirectionalLight('#8d7dff', 0.6); rim.position.set(-60, 30, -60); sc.add(rim); return sc; };
+    const key = new THREE.DirectionalLight('#ffffff', 1.5); key.position.set(60, 120, 80); key.castShadow = true;
+    key.shadow.mapSize.set(S.fast ? 1024 : 2048, S.fast ? 1024 : 2048); const sc2 = key.shadow.camera; sc2.left = -160; sc2.right = 160; sc2.top = 160; sc2.bottom = -160; sc2.near = 1; sc2.far = 500; key.shadow.bias = -0.0004; key.shadow.radius = 4;
+    sc.add(key); sc.userData.key = key;
+    const rim = new THREE.DirectionalLight('#8d7dff', rimI); rim.position.set(-60, 30, -60); sc.add(rim); return sc; };
   const grid = (sz, div, c1, c2, op = .55) => { const gh = new THREE.GridHelper(sz, div, c1, c2); gh.material.transparent = true; gh.material.opacity = op; return gh; };
   const matte = (color, rough = .6, metal = .1) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 
@@ -92,9 +104,10 @@ window.boot = async S => {
     return mats[k] || (mats[k] = { board: matte('#1b1e27', .85, .05), silk: matte('#6f7587', .9), mesh: matte('#2b2f3b', .95), metal: matte('#c7cad2', .35, .8), part: matte('#d4d7de', .55, .25) }[k]); };
   const meshes = [];
   m.traverse(o => { if (o.isMesh) { let p = o, nm = ''; while (p && p !== m) { nm = (p.name || '') + ' ' + nm; p = p.parent; }
-    o.material = matFor(nm).clone(); o.material.emissive = new THREE.Color(0); meshes.push({ o, nm }); } });
+    o.material = matFor(nm).clone(); o.material.envMapIntensity = .35; o.material.emissive = new THREE.Color(0); o.castShadow = o.receiveShadow = true; meshes.push({ o, nm }); } });
   const box = new THREE.Box3().setFromObject(m), mid = box.getCenter(new THREE.Vector3());
-  part.mid = mid; { const fl = grid(600, 60, '#2a2f44', '#151825'); fl.position.y = box.min.y - .5; part.sc.add(fl); }
+  part.mid = mid; { const fl = grid(600, 60, '#2a2f44', '#151825', .45); fl.position.y = box.min.y - .45; part.sc.add(fl);
+    const catcher = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({ opacity: .45 })); catcher.rotation.x = -Math.PI / 2; catcher.position.y = box.min.y - .5; catcher.receiveShadow = true; part.sc.add(catcher); }
   part.find = n => { const o = m.getObjectByName(n) || m.getObjectByName('C__' + n) || m.getObjectByName('P__' + n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
   // the surface the chirp hits in the close-up: a framed grid panel, moved by "wall": {"y": ...}
   part.wall = new THREE.Group(); part.sc.add(part.wall);
@@ -103,22 +116,40 @@ window.boot = async S => {
     const e = mkLine(part.sc, [[-45,-23],[45,-23],[45,23],[-45,23],[-45,-23]].map(([x, z]) => new THREE.Vector3(x, 0, z)), INK, 2); part.sc.remove(e); part.wall.add(e); }
 
   // ============ WORLD scene: the real situation (1 unit = 10 cm) ============
-  const world = { sc: mkScene(120, 700), named: {} };
-  world.sc.add(grid(2000, 100, '#2a2f44', '#141724', .6));
+  const world = { sc: mkScene(120, 700, .12), named: {} };
+  // polished concrete floor that catches shadows, with a faint grid on top
+  { const fl = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshStandardMaterial({ color: '#0b0d12', roughness: .6, metalness: .05, envMapIntensity: .35 }));
+    fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; world.sc.add(fl);
+    const gg = grid(2000, 100, '#2a2f44', '#141724', .28); gg.position.y = .05; world.sc.add(gg); }
+  // the car: "Car Concept" (Khronos glTF sample assets, CC-BY 4.0, from a CC0 model by Unity Fan), pearl paint, logos removed
   const car = new THREE.Group(); world.sc.add(car);
-  { // low-poly hatchback side profile, extruded; matte white like a clay model
-    const pr = [[-21,1.2],[-21.5,4.5],[-20,6.5],[-15,7.2],[-9,12.6],[4,13],[10,8.2],[19.5,7],[21.5,5],[21.5,1.2]];
-    const sh = new THREE.Shape(pr.map(([x, y]) => new THREE.Vector2(x, y)));
-    [[-14,3.2],[14,3.2]].forEach(([x, y]) => { const h = new THREE.Path(); h.absarc(x, y, 3.7, 0, Math.PI * 2, false); sh.holes.push(h); });
-    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 17, bevelEnabled: true, bevelSize: .8, bevelThickness: .8, bevelSegments: 2 }), matte('#e3e5ea', .5, .05));
-    body.position.z = -8.5; car.add(body);
-    const win = new THREE.Shape([[-8.3,8.2],[-14,7.6],[-9,12],[3.6,12.3],[8.8,8.2]].map(([x, y]) => new THREE.Vector2(x, y)));
-    const glass = new THREE.Mesh(new THREE.ExtrudeGeometry(win, { depth: 17.9, bevelEnabled: false }), matte('#1a1d26', .2, .4)); glass.position.z = -8.95; car.add(glass);
-    const wheelG = new THREE.CylinderGeometry(3.4, 3.4, 2.6, 28); wheelG.rotateX(Math.PI / 2);
-    [[-14,-8.2],[14,-8.2],[-14,8.2],[14,8.2]].forEach(([x, z]) => { const w = new THREE.Mesh(wheelG, matte('#22252e', .9)); w.position.set(x, 3.2, z); car.add(w); });
-    // four parking sensors in the rear bumper
-    [-5.5,-1.8,1.8,5.5].forEach(z => { const d = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, .4, 20), matte('#c7cad2', .4, .6)); d.rotation.z = Math.PI / 2; d.position.set(-21.9, 3.6, z); d.name = 'sensor'; car.add(d); });
-  }
+  const wheels = [];
+  { const cg = await new Promise((ok, no) => new GLTFLoader().load('models/carconcept.glb', ok, undefined, no));
+    const cm = cg.scene;
+    const all = await cg.parser.getDependencies('material'), byName = Object.fromEntries(all.map(mt => [mt.name, mt]));
+    cm.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true;
+      const mt = o.material, nm = mt && mt.name || '';
+      const pick = /Paint 2/.test(nm) ? nm.replace('Carmine', 'Graphite').replace('Pearl', 'Graphite') : nm.replace('Carmine', 'Pearl').replace('Graphite', 'Pearl'); if (nm !== pick && byName[pick]) o.material = byName[pick];   // two-tone: pearl body, graphite lower panels
+      if (/Paint/.test(o.material.name)) { o.material.iridescence = 0; o.material.envMapIntensity = .9; }
+      if (/License/.test(nm) || /Emblem/.test(o.name)) o.visible = false;          // no logos or plate text
+      if (o.material.emissive && !/Brakelight|Signallight/.test(nm)) { o.material = o.material.clone(); o.material.emissiveIntensity = 0; o.material.emissiveMap = null; }
+      if (/Brakelight|Signallight/.test(nm)) { o.material = o.material.clone(); o.material.emissive = new THREE.Color('#ff2a2a'); o.material.emissiveIntensity = 2.2; }
+      if (/Headlight/.test(nm)) { o.material = o.material.clone(); o.material.emissiveIntensity = 0; } });
+    // stand it upright (y up), length along x, nose toward +x so the rear faces the wall
+    let bb = new THREE.Box3().setFromObject(cm), sz = bb.getSize(new THREE.Vector3());
+    if (sz.z < sz.y && sz.z < sz.x) cm.rotation.x = -Math.PI / 2;
+    cm.updateMatrixWorld(true);
+    const hood = cm.getObjectByName('BodyHood'), rear = cm.getObjectByName('BodyRearPanelsColor1');
+    const hv = new THREE.Box3().setFromObject(hood).getCenter(new THREE.Vector3()), rv = new THREE.Box3().setFromObject(rear).getCenter(new THREE.Vector3());
+    const pivot = new THREE.Group(); pivot.add(cm); pivot.rotation.y = -Math.atan2(-(hv.z - rv.z), hv.x - rv.x) + Math.PI;      // rear toward -x (the wall): it reverses in
+    pivot.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(pivot); sz = bb.getSize(new THREE.Vector3());
+    const k = 44 / sz.x; pivot.scale.setScalar(k); pivot.updateMatrixWorld(true);
+    bb = new THREE.Box3().setFromObject(pivot); const c = bb.getCenter(new THREE.Vector3());
+    pivot.position.set(-c.x, -bb.min.y, -c.z); car.add(pivot); car.updateMatrixWorld(true);
+    world.carBox = new THREE.Box3().setFromObject(car);
+    ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'].forEach(n => { const w = cm.getObjectByName(n); if (!w) return;
+      const wb = new THREE.Box3().setFromObject(w), ctr = wb.getCenter(new THREE.Vector3()).sub(car.position), rad = wb.getSize(new THREE.Vector3()).y / 2;
+      wheels.push({ o: w, ctrLocal: ctr, rad, rest: w.matrix.clone() }); }); }
   world.wall = new THREE.Group(); world.sc.add(world.wall);
   { const w = new THREE.Mesh(new THREE.BoxGeometry(2, 40, 90), matte('#454b5e', .9)); w.position.y = 20; world.wall.add(w);
     const top = mkLine(world.sc, [new THREE.Vector3(1.05, 40, -45), new THREE.Vector3(1.05, 40, 45), new THREE.Vector3(1.05, 0, 45), new THREE.Vector3(1.05, 0, -45), new THREE.Vector3(1.05, 40, -45)], INK, 2); world.sc.remove(top); world.wall.add(top);
@@ -131,10 +162,24 @@ window.boot = async S => {
     const curb = new THREE.Mesh(new THREE.BoxGeometry(6, 2, 90), matte('#1f2330', .95)); curb.position.set(-67, 1, 0); world.sc.add(curb); }
   world.mid = new THREE.Vector3(-30, 6, 0);
   world.find = n => { if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
-    if (n === 'bumper') return new THREE.Vector3(-21.9, 3.6, 1.8).applyMatrix4(car.matrixWorld);
+    if (n === 'bumper') return new THREE.Vector3(world.carBox.min.x - .3, 5, 0).add(car.position);
     if (n === 'wall') return new THREE.Vector3(world.wall.position.x + 1, 4, 0); return null; };
 
   const scenes = { part, world };
+  // ---- cinematic post: depth of field on the camera's target, bloom on lights, vignette + film grain + slight lens fringe
+  const PR = S.fast ? 1 : 1.5, composer = new EffectComposer(r); composer.setPixelRatio(PR); composer.setSize(W, H);
+  const rpass = new RenderPass(part.sc, cam); composer.addPass(rpass);
+  const bokeh = new BokehPass(part.sc, cam, { focus: 100, aperture: 0.00009, maxblur: 0.006 }); composer.addPass(bokeh);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.25, 0.35, 0.985));
+  const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, seed: { value: 0 }, asp: { value: W / H } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float seed; uniform float asp; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + seed) * 43758.5453); }
+      void main(){ vec2 d = vUv - .5; float r2 = dot(d*vec2(asp,1.), d*vec2(asp,1.));
+        vec3 c = vec3(texture2D(tDiffuse, vUv - d*.002).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv + d*.002).b);
+        c *= 1. - .5*smoothstep(.15, .9, r2); c += (h(vUv*vec2(1080.,1920.)) - .5) * .03;
+        gl_FragColor = vec4(c, 1.); }` });
+  composer.addPass(grade); composer.addPass(new OutputPass());
   const sceneOf = b => spec.beats[b].scene || 'part';
 
   // ---- timeline: every command gets an absolute start; state at time t is rebuilt from scratch (frame-exact, seekable)
@@ -167,6 +212,10 @@ window.boot = async S => {
 
     // scene state first (car position, wall position), because points depend on it
     car.position.x = tween(t, 'drive', 'world', v => v.x, 30); car.updateMatrixWorld(true);
+    wheels.forEach(w => { const par = w.o.parent, c = w.ctrLocal.clone().add(car.position), ang = -(car.position.x - 30) / w.rad;
+      const restW = new THREE.Matrix4().multiplyMatrices(par.matrixWorld, w.rest);
+      const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationZ(ang)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
+      new THREE.Matrix4().copy(par.matrixWorld).invert().multiply(R).multiply(restW).decompose(w.o.position, w.o.quaternion, w.o.scale); });
     const wallY = tween(t, 'wall', 'part', v => v.y, 70); part.wall.position.set(mid.x, wallY, mid.z);
     const wShow = last(t, 'wall', 'part') ? 1 : 0; part.wall.visible = !!wShow;
 
@@ -215,7 +264,8 @@ window.boot = async S => {
       [-1, 1].forEach((sg, i) => { const e = new THREE.Vector3(src.x + Math.sin(a * sg) * L * u, src.y + Math.cos(a) * L * u, src.z);
         SC.cone[i].geometry.setPositions([src.x, src.y, src.z, e.x, e.y, e.z]); SC.cone[i].computeLineDistances(); SC.cone[i].visible = true; }); }
 
-    r.render(SC.sc, cam);
+    rpass.scene = SC.sc; bokeh.scene = SC.sc; bokeh.uniforms.focus.value = cam.position.distanceTo(tg);
+    grade.uniforms.seed.value = (t * 60) % 97; composer.render();
 
     // fade through black on a scene cut
     let fade = 0; for (let i = 1; i < tl.length; i++) if (sceneOf(i) !== sceneOf(i - 1)) { const dt = t - tl[i].start; if (dt > -.3 && dt < .3) fade = Math.max(fade, 1 - Math.abs(dt) / .3); }
@@ -224,7 +274,7 @@ window.boot = async S => {
     // parking display: bars fill as the car nears the wall
     const pk = last(t, 'park', 'world'), pkOn = pk && pk.v.show !== false && sn === 'world';
     $('#park').style.opacity = pkOn ? easeOut((t - pk.t0) / .5) : 0;
-    if (pkOn) { const gap = car.position.x - 21.9 - (world.wall.position.x + 1), lvl = Math.round(clamp(1 - (gap - 8) / 70) * 5);
+    if (pkOn) { const gap = car.position.x + world.carBox.min.x - (world.wall.position.x + 1), lvl = Math.round(clamp(1 - (gap - 8) / 70) * 5);
       [...$('#park .bars').children].forEach((e, i) => e.classList.toggle('on', i < lvl)); }
 
     // tags pinned to points of the current scene

@@ -5,9 +5,9 @@
  "voice": "af_heart",
  "speed": 1.1,
  "format": "how it works",
- "topic": "studio:hc-sr04:parking",
+ "topic": "studio:hc-sr04:parking-v2",
  "title": "How Does a Parking Sensor Know the Wall Is There? #shorts",
- "description": "From the car bumper down to the chip: how an ultrasonic sensor times an echo.\nQuick test at the end: what would you answer?",
+ "description": "From the car bumper down to the chip: how an ultrasonic sensor times an echo.\nQuick test at the end: what would you answer?\nCar model: \"Car Concept\", Khronos glTF Sample Assets (CC BY 4.0), based on a CC0 model by Unity Fan.",
  "hashtags": [
   "engineering",
   "electronics",
@@ -25,16 +25,26 @@
    "do": [
     {
      "cam": {
+      "target": "car",
+      "dist": 120,
+      "az": 62,
+      "el": 5
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.2,
+     "cam": {
       "target": [
-       2,
+       -14,
        8,
        0
       ],
-      "dist": 330,
-      "az": 42,
-      "el": 12
+      "dist": 300,
+      "az": 40,
+      "el": 11
      },
-     "dur": 0.01
+     "dur": 3.2
     },
     {
      "drive": {
@@ -87,9 +97,9 @@
     {
      "cam": {
       "target": "bumper",
-      "dist": 150,
-      "az": 40,
-      "el": 10
+      "dist": 130,
+      "az": 48,
+      "el": 7
      },
      "dur": 2.2
     },
@@ -277,12 +287,12 @@
      "cam": {
       "target": [
        0,
-       27,
+       22,
        0
       ],
-      "dist": 165,
+      "dist": 175,
       "az": 12,
-      "el": -3
+      "el": -4
      },
      "dur": 1.6
     },
@@ -367,12 +377,12 @@
      "cam": {
       "target": [
        0,
-       26,
+       22,
        0
       ],
-      "dist": 160,
+      "dist": 170,
       "az": -10,
-      "el": -2
+      "el": -3
      },
      "dur": 2
     },
@@ -556,12 +566,12 @@
      "cam": {
       "target": [
        0,
-       28,
+       24,
        0
       ],
-      "dist": 170,
+      "dist": 180,
       "az": 0,
-      "el": -3
+      "el": -4
      },
      "dur": 0.01
     },
@@ -642,8 +652,8 @@
    ]
   },
   {
-   "say": "Quick test. Your sensor suddenly reads maximum range. Why? A, a soft, angled target. B, 5 volts on ECHO. C, the 15 degree cone. D, the 10 microsecond trigger. Drop your answer in the comments, and follow for more.",
-   "show": "Quick test. Your sensor suddenly reads maximum range. Why? A, a soft, angled target. B, 5 V on ECHO. C, the 15° cone. D, the 10 µs trigger. Drop your answer in the comments, and follow for more.",
+   "say": "Quick test. Your sensor suddenly reads maximum range. Which one is the cause? Drop your answer in the comments, and follow for more.",
+   "show": "Quick test. Your sensor suddenly reads maximum range. Which one is the cause? Drop your answer in the comments, and follow for more.",
    "scene": "part",
    "do": [
     {
