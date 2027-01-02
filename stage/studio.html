@@ -1,0 +1,290 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=block" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+/* Studio: the flagship look. Near-black, thin white linework, matte grey models, ONE accent (violet), red only for errors. */
+:root{--bg:#05060a;--ink:#f2f3f7;--mut:#7d8396;--dim:#3a3f52;--ac:#8d7dff;--bad:#ff5a5f}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body.wide,body.wide html{width:1920px;height:1080px}
+#stage{position:absolute;inset:0}#stage canvas{display:block}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,#05060acc 100%)}
+#wm{position:absolute;top:86px;right:64px;font:500 24px/1 'JetBrains Mono',monospace;color:var(--mut);opacity:.75}
+#code{position:absolute;left:64px;top:150px;right:64px;font:500 30px/1.55 'JetBrains Mono',monospace;color:#c9cdd8;white-space:pre}
+#code .c{color:var(--mut)} #code .k{color:var(--ac)} #code .r{color:var(--bad)} #code .cur{display:inline-block;width:.55em;height:1.05em;background:var(--ac);vertical-align:-.15em}
+#cap{position:absolute;left:60px;right:60px;top:1655px;text-align:center;font:700 74px/1.12 Inter;letter-spacing:-.02em;text-shadow:0 4px 24px #000}
+#cap span{opacity:.98}#cap span.on{color:var(--ac)}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;opacity:0}
+.tag .pt{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.tag .ln{position:absolute;height:2px;background:var(--ink);transform-origin:0 50%;opacity:.8}
+.tag .bx{position:absolute;white-space:nowrap;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:#05060ae6;font:600 26px/1 'JetBrains Mono',monospace;color:var(--ink)}
+.tag.ac .pt{border-color:var(--ac)}.tag.ac .ln{background:var(--ac)}.tag.ac .bx{border-color:var(--ac);color:var(--ac)}
+#scope{position:absolute;left:64px;right:64px;top:1390px;height:230px;opacity:0}
+#scope svg{width:100%;height:100%;overflow:visible}
+#quiz{position:absolute;left:64px;right:64px;top:520px;opacity:0}
+#dim{position:absolute;inset:0;background:#05060a;opacity:0;pointer-events:none}
+#quiz .q{font:700 50px/1.15 Inter;letter-spacing:-.02em;margin-bottom:34px;text-align:center}
+#quiz .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#quiz .o{border:2px solid var(--dim);border-radius:14px;padding:22px 24px;min-height:170px;background:#0a0c14e6}
+#quiz .o b{display:block;font:700 44px/1 'JetBrains Mono',monospace;color:var(--ac);margin-bottom:14px}
+#quiz .o span{font:600 34px/1.2 Inter}
+#quiz .cta{margin-top:30px;text-align:center;font:600 34px/1.2 Inter;color:var(--mut)}
+#bar{position:absolute;left:0;top:0;height:6px;background:var(--ac);opacity:.9}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#park{position:absolute;left:50%;top:230px;width:420px;margin-left:-210px;padding:22px 26px;border:2px solid var(--dim);border-radius:18px;background:#0a0c14ee;opacity:0}
+#park .t{font:600 22px/1 'JetBrains Mono',monospace;color:var(--mut);letter-spacing:.2em;margin-bottom:16px;text-align:center}
+#park .bars{display:flex;gap:10px;justify-content:center;align-items:flex-end;height:90px}
+#park .bars i{display:block;width:52px;border-radius:6px;background:#1c2030}
+#park .bars i.on{background:var(--ac);box-shadow:0 0 18px #8d7dff88}
+</style></head><body>
+<div id="stage"></div><div id="vig"></div><div id="tags"></div><div id="code"></div><div id="scope"></div><div id="dim"></div><div id="quiz"></div><div id="cap"></div>
+<div id="park"><div class="t">REAR</div><div class="bars"></div><div class="d"></div></div><div id="fade"></div>
+<div id="wm">@wiredmindlabs</div><div id="bar"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeOut = u => 1 - Math.pow(1 - clamp(u), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const D2R = THREE.MathUtils.degToRad;
+const AC = new THREE.Color('#8d7dff'), INK = new THREE.Color('#f2f3f7'), BAD = new THREE.Color('#ff5a5f');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+window.boot = async S => {
+  const { spec, tl, total } = S, wide = spec.aspect === '16:9', W = wide ? 1920 : 1080, H = wide ? 1080 : 1920;
+  if (wide) document.body.classList.add('wide');
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(S.fast ? 1 : 1.5); r.setSize(W, H); r.setClearColor('#05060a', 1);
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  $('#stage').appendChild(r.domElement);
+  const envTex = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(wide ? 32 : 34, W / H, 0.5, 4000);
+  if (!wide) cam.setViewOffset(W, H, 0, 0.09 * H, W, H);      // scene centred in the band between the code panel and the scope/captions
+
+  const mkScene = (fogNear, fogFar) => { const sc = new THREE.Scene(); sc.fog = new THREE.Fog('#05060a', fogNear, fogFar); sc.environment = envTex;
+    sc.add(new THREE.HemisphereLight('#dfe3ff', '#05060a', 0.35));
+    const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(40, 80, 60); sc.add(key);
+    const rim = new THREE.DirectionalLight('#8d7dff', 0.6); rim.position.set(-60, 30, -60); sc.add(rim); return sc; };
+  const grid = (sz, div, c1, c2, op = .55) => { const gh = new THREE.GridHelper(sz, div, c1, c2); gh.material.transparent = true; gh.material.opacity = op; return gh; };
+  const matte = (color, rough = .6, metal = .1) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+
+  // fat lines (crisp 3 px strokes); each line belongs to one scene
+  const mkLine = (sc, pts, color = INK, width = 3, dashed = false) => {
+    const geo = new LineGeometry(); geo.setPositions(pts.flatMap(p => [p.x, p.y, p.z]));
+    const mat = new LineMaterial({ color, linewidth: width, transparent: true, dashed, dashSize: 2, gapSize: 1.6 });
+    mat.resolution.set(W, H); const l = new Line2(geo, mat); l.computeLineDistances(); sc.add(l); return l; };
+
+  // ============ PART scene: the real component, restyled matte ============
+  const part = { sc: mkScene(60, 300), named: {} };
+  const g = await new Promise((ok, no) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(S.modelUrl, ok, undefined, no));
+  const m = g.scene; part.sc.add(m);
+  const mats = {}, matFor = name => { const n = name.toLowerCase();
+    const k = /pcb/.test(n) ? 'board' : /silk/.test(n) ? 'silk' : /mesh|inner/.test(n) ? 'mesh' : /pin|pad|ring|spacer/.test(n) ? 'metal' : 'part';
+    return mats[k] || (mats[k] = { board: matte('#1b1e27', .85, .05), silk: matte('#6f7587', .9), mesh: matte('#2b2f3b', .95), metal: matte('#c7cad2', .35, .8), part: matte('#d4d7de', .55, .25) }[k]); };
+  const meshes = [];
+  m.traverse(o => { if (o.isMesh) { let p = o, nm = ''; while (p && p !== m) { nm = (p.name || '') + ' ' + nm; p = p.parent; }
+    o.material = matFor(nm).clone(); o.material.emissive = new THREE.Color(0); meshes.push({ o, nm }); } });
+  const box = new THREE.Box3().setFromObject(m), mid = box.getCenter(new THREE.Vector3());
+  part.mid = mid; { const fl = grid(600, 60, '#2a2f44', '#151825'); fl.position.y = box.min.y - .5; part.sc.add(fl); }
+  part.find = n => { const o = m.getObjectByName(n) || m.getObjectByName('C__' + n) || m.getObjectByName('P__' + n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
+  // the surface the chirp hits in the close-up: a framed grid panel, moved by "wall": {"y": ...}
+  part.wall = new THREE.Group(); part.sc.add(part.wall);
+  { const slab = new THREE.Mesh(new THREE.BoxGeometry(90, 7, 46), matte('#2a2e3a', .95)); slab.position.y = 3.5; part.wall.add(slab);
+    const gr = grid(1, 12, '#5a6080', '#3a4060', .95); gr.scale.set(90, 1, 46); gr.position.y = -.05; part.wall.add(gr);
+    const e = mkLine(part.sc, [[-45,-23],[45,-23],[45,23],[-45,23],[-45,-23]].map(([x, z]) => new THREE.Vector3(x, 0, z)), INK, 2); part.sc.remove(e); part.wall.add(e); }
+
+  // ============ WORLD scene: the real situation (1 unit = 10 cm) ============
+  const world = { sc: mkScene(120, 700), named: {} };
+  world.sc.add(grid(2000, 100, '#2a2f44', '#141724', .6));
+  const car = new THREE.Group(); world.sc.add(car);
+  { // low-poly hatchback side profile, extruded; matte white like a clay model
+    const pr = [[-21,1.2],[-21.5,4.5],[-20,6.5],[-15,7.2],[-9,12.6],[4,13],[10,8.2],[19.5,7],[21.5,5],[21.5,1.2]];
+    const sh = new THREE.Shape(pr.map(([x, y]) => new THREE.Vector2(x, y)));
+    [[-14,3.2],[14,3.2]].forEach(([x, y]) => { const h = new THREE.Path(); h.absarc(x, y, 3.7, 0, Math.PI * 2, false); sh.holes.push(h); });
+    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 17, bevelEnabled: true, bevelSize: .8, bevelThickness: .8, bevelSegments: 2 }), matte('#e3e5ea', .5, .05));
+    body.position.z = -8.5; car.add(body);
+    const win = new THREE.Shape([[-8.3,8.2],[-14,7.6],[-9,12],[3.6,12.3],[8.8,8.2]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const glass = new THREE.Mesh(new THREE.ExtrudeGeometry(win, { depth: 17.9, bevelEnabled: false }), matte('#1a1d26', .2, .4)); glass.position.z = -8.95; car.add(glass);
+    const wheelG = new THREE.CylinderGeometry(3.4, 3.4, 2.6, 28); wheelG.rotateX(Math.PI / 2);
+    [[-14,-8.2],[14,-8.2],[-14,8.2],[14,8.2]].forEach(([x, z]) => { const w = new THREE.Mesh(wheelG, matte('#22252e', .9)); w.position.set(x, 3.2, z); car.add(w); });
+    // four parking sensors in the rear bumper
+    [-5.5,-1.8,1.8,5.5].forEach(z => { const d = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, .4, 20), matte('#c7cad2', .4, .6)); d.rotation.z = Math.PI / 2; d.position.set(-21.9, 3.6, z); d.name = 'sensor'; car.add(d); });
+  }
+  world.wall = new THREE.Group(); world.sc.add(world.wall);
+  { const w = new THREE.Mesh(new THREE.BoxGeometry(2, 40, 90), matte('#454b5e', .9)); w.position.y = 20; world.wall.add(w);
+    const top = mkLine(world.sc, [new THREE.Vector3(1.05, 40, -45), new THREE.Vector3(1.05, 40, 45), new THREE.Vector3(1.05, 0, 45), new THREE.Vector3(1.05, 0, -45), new THREE.Vector3(1.05, 40, -45)], INK, 2); world.sc.remove(top); world.wall.add(top);
+    const gr = grid(1, 12, '#8a90b0', '#5a6080', .9); gr.rotation.z = Math.PI / 2; gr.scale.set(40, 1, 90); gr.position.set(1.08, 20, 0); world.wall.add(gr);
+    world.wall.position.x = -70; }
+  { // a parking bay: painted lines on the floor and a curb at the wall, so the scene reads as a real garage
+    const paint = matte('#6f7587', .9);
+    [-13, 13].forEach(z => { const ln = new THREE.Mesh(new THREE.BoxGeometry(56, .1, .5), paint); ln.position.set(-38, .05, z); world.sc.add(ln); });
+    const stop = new THREE.Mesh(new THREE.BoxGeometry(3, 1.6, 18), matte('#3a3f50', .9)); stop.position.set(-63, .8, 0); world.sc.add(stop);
+    const curb = new THREE.Mesh(new THREE.BoxGeometry(6, 2, 90), matte('#1f2330', .95)); curb.position.set(-67, 1, 0); world.sc.add(curb); }
+  world.mid = new THREE.Vector3(-30, 6, 0);
+  world.find = n => { if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
+    if (n === 'bumper') return new THREE.Vector3(-21.9, 3.6, 1.8).applyMatrix4(car.matrixWorld);
+    if (n === 'wall') return new THREE.Vector3(world.wall.position.x + 1, 4, 0); return null; };
+
+  const scenes = { part, world };
+  const sceneOf = b => spec.beats[b].scene || 'part';
+
+  // ---- timeline: every command gets an absolute start; state at time t is rebuilt from scratch (frame-exact, seekable)
+  const cmds = [];
+  spec.beats.forEach((b, i) => (b.do || []).forEach(a => { const [k, v] = Object.entries(a).find(([k]) => k !== 'at' && k !== 'dur');
+    cmds.push({ k, v, t0: tl[i].start + (a.at || 0), dur: a.dur ?? 1, beat: i, sc: sceneOf(i) }); }));
+  const upto = (t, k, sc) => cmds.filter(c => c.k === k && c.t0 <= t && (!sc || c.sc === sc));
+  const last = (t, k, sc) => { const u = upto(t, k, sc); return u.length ? u[u.length - 1] : null; };
+  const prev = (t, k, sc) => { const u = upto(t, k, sc); return u.length > 1 ? u[u.length - 2] : null; };
+  // a value that eases from the previous command's value to the latest one
+  const tween = (t, k, sc, get, def) => { const B = last(t, k, sc), A = prev(t, k, sc);
+    if (!B) return def; const a = A ? get(A.v) : def, b = get(B.v), kk = ease((t - B.t0) / (B.dur || 1));
+    return typeof a === 'number' ? lerp(a, b, kk) : kk < 1 ? a : b; };
+
+  const arc = (c, dir, side, rad, half, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const a = lerp(-half, half, i / n);
+    return c.clone().addScaledVector(dir, Math.cos(a) * rad).addScaledVector(side, Math.sin(a) * rad); });
+  for (const sc of Object.values(scenes)) { sc.pool = []; sc.cone = [mkLine(sc.sc, [new THREE.Vector3(), new THREE.Vector3(0,1,0)], AC, 2, true), mkLine(sc.sc, [new THREE.Vector3(), new THREE.Vector3(0,1,0)], AC, 2, true)]; }
+  const getArc = (sc, i) => sc.pool[i] || (sc.pool[i] = mkLine(sc.sc, [new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], INK, 3));
+
+  const phrases = tl.map(b => { const out = []; let cur = []; (b.words || []).forEach((w, i) => { cur.push(w);
+    if (/[.,!?:]$/.test(w.w) || cur.length >= 3 || cur.map(x => x.w).join(' ').length > 15 || i === b.words.length - 1) { out.push(cur); cur = []; } }); return out; });
+  const v3 = new THREE.Vector3(), proj = p => { v3.copy(p).project(cam); return [(v3.x * .5 + .5) * W, (-v3.y * .5 + .5) * H, v3.z]; };
+  const tagEls = {}; let lastCap = null;
+  for (let i = 0; i < 5; i++) $('#park .bars').appendChild(Object.assign(document.createElement('i'), { style: `height:${30 + i * 15}px` }));
+
+  window.seek = t => {
+    let b = 0; while (b + 1 < tl.length && tl[b + 1].start <= t) b++;
+    const sn = sceneOf(b), SC = scenes[sn];
+    const P = v => Array.isArray(v) ? new THREE.Vector3(...v) : (SC.find(v) || SC.mid.clone());
+
+    // scene state first (car position, wall position), because points depend on it
+    car.position.x = tween(t, 'drive', 'world', v => v.x, 30); car.updateMatrixWorld(true);
+    const wallY = tween(t, 'wall', 'part', v => v.y, 70); part.wall.position.set(mid.x, wallY, mid.z);
+    const wShow = last(t, 'wall', 'part') ? 1 : 0; part.wall.visible = !!wShow;
+
+    // camera: ease between this scene's last two cam commands, plus a slow drift
+    const shot = c => { const v = c ? c.v : {}; return { tg: P(v.target || SC.mid.toArray()), d: v.dist ?? 120, az: D2R(v.az ?? 25), el: D2R(v.el ?? 14) }; };
+    const cB = last(t, 'cam', sn), cA = prev(t, 'cam', sn), A = shot(cA || cB), Bs = shot(cB);
+    const k = cB ? ease((t - cB.t0) / (cB.dur || 1.4)) : 1;
+    const tg = A.tg.clone().lerp(Bs.tg, k), d = lerp(A.d, Bs.d, k), az = lerp(A.az, Bs.az, k) + t * 0.012, el = lerp(A.el, Bs.el, k);
+    cam.position.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).multiplyScalar(d).add(tg); cam.lookAt(tg); cam.updateMatrixWorld();
+    const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd);
+
+    // highlight (close-up only): matching parts glow in the accent
+    const hl = last(t, 'hl', 'part'), rx = hl && hl.v ? new RegExp(hl.v, 'i') : null, hk = hl ? easeOut((t - hl.t0) / .5) : 0;
+    meshes.forEach(({ o, nm }) => o.material.emissive.copy(AC).multiplyScalar(rx && rx.test(nm) ? .55 * hk : 0));
+
+    // the surface the sound hits, as a plane (point p, unit direction dir = the way the sound travels toward it)
+    const plane = sn === 'world' ? { p: new THREE.Vector3(world.wall.position.x + 1, 0, 0), dir: new THREE.Vector3(-1, 0, 0) }
+                                 : { p: new THREE.Vector3(mid.x, wallY, mid.z), dir: new THREE.Vector3(0, 1, 0) };
+    // waves: bursts of arcs leaving `from`, travelling to the plane, reflecting back to `to`
+    let used = 0;
+    for (const c of upto(t, 'wave', sn)) {
+      const v = c.v, src = P(v.from), dst = v.to ? P(v.to) : null, n = v.n ?? 8, gap = v.gap ?? .09, speed = v.speed ?? 42;
+      const dir = plane.dir, side = new THREE.Vector3().crossVectors(dir, fwd).normalize(), half = D2R(v.spread ?? 24);
+      const go = plane.p.clone().sub(src).dot(dir), color = v.color === 'bad' ? BAD : v.color === 'ac' ? AC : INK;
+      let speed2 = speed; if (v.arrive && dst) { const mm = /^b(\d+)([+-][\d.]+)?$/.exec(v.arrive), ta = tl[+mm[1]].start + parseFloat(mm[2] || 0);
+        speed2 = (go + Math.abs(dst.clone().sub(plane.p).dot(dir))) / Math.max(.3, ta - c.t0 - (n - 1) * gap); }
+      if (v.until != null && t > tl[c.beat].start + v.until) continue;
+      for (let i = 0; i < n; i++) {
+        const age = t - c.t0 - i * gap; if (age < 0) continue;
+        const s = age * speed2; let pts, op;
+        if (s < go) { pts = arc(src, dir, side, Math.max(.4, s), half); op = 1 - .3 * s / Math.max(go, 1); }
+        else if (dst) { const back = dst.clone().sub(plane.p).dot(dir) * -1, rs = s - go; if (rs > back) continue;
+          const img = dst.clone().addScaledVector(dir, 2 * back);                 // mirror image of the receiver behind the surface
+          pts = arc(img, dir.clone().negate(), side, back + rs, half).filter(q => q.clone().sub(plane.p).dot(dir) <= .01); op = .8 - .45 * rs / Math.max(back, 1); }
+        else continue;
+        if (pts.length < 2) continue;
+        const l = getArc(SC, used++); l.geometry.setPositions(pts.flatMap(q => [q.x, q.y, q.z])); l.material.color.copy(color); l.material.opacity = clamp(op); l.visible = true;
+      }
+    }
+    for (const sc of Object.values(scenes)) sc.pool.forEach((l, i) => l.visible = sc === SC && i < used);
+
+    // measuring cone (close-up)
+    const cc = last(t, 'cone', sn);
+    SC.cone.forEach(l => l.visible = false);
+    if (cc && cc.v.show !== false) { const src = P(cc.v.from), L = cc.v.len ?? 90, a = D2R((cc.v.angle ?? 15) / 2), u = easeOut((t - cc.t0) / .8);
+      [-1, 1].forEach((sg, i) => { const e = new THREE.Vector3(src.x + Math.sin(a * sg) * L * u, src.y + Math.cos(a) * L * u, src.z);
+        SC.cone[i].geometry.setPositions([src.x, src.y, src.z, e.x, e.y, e.z]); SC.cone[i].computeLineDistances(); SC.cone[i].visible = true; }); }
+
+    r.render(SC.sc, cam);
+
+    // fade through black on a scene cut
+    let fade = 0; for (let i = 1; i < tl.length; i++) if (sceneOf(i) !== sceneOf(i - 1)) { const dt = t - tl[i].start; if (dt > -.3 && dt < .3) fade = Math.max(fade, 1 - Math.abs(dt) / .3); }
+    $('#fade').style.opacity = fade;
+
+    // parking display: bars fill as the car nears the wall
+    const pk = last(t, 'park', 'world'), pkOn = pk && pk.v.show !== false && sn === 'world';
+    $('#park').style.opacity = pkOn ? easeOut((t - pk.t0) / .5) : 0;
+    if (pkOn) { const gap = car.position.x - 21.9 - (world.wall.position.x + 1), lvl = Math.round(clamp(1 - (gap - 8) / 70) * 5);
+      [...$('#park .bars').children].forEach((e, i) => e.classList.toggle('on', i < lvl)); }
+
+    // tags pinned to points of the current scene
+    const live = cmds.filter(c => c.k === 'tag' && c.sc === sn && c.t0 <= t && t < (c.v.until != null ? tl[c.beat].start + c.v.until : tl[c.beat].end + .05));
+    const keys = new Set(live.map(c => c.t0 + c.v.text));
+    Object.entries(tagEls).forEach(([k2, e]) => { if (!keys.has(k2)) e.style.opacity = 0; });
+    live.forEach(c => { const id = c.t0 + c.v.text; let e = tagEls[id];
+      if (!e) { e = document.createElement('div'); e.className = 'tag' + (c.v.accent ? ' ac' : ''); e.innerHTML = `<div class="ln"></div><div class="pt"></div><div class="bx">${esc(c.v.text)}</div>`; $('#tags').appendChild(e); tagEls[id] = e; }
+      const [x, y, z] = proj(P(c.v.on)), u = easeOut((t - c.t0) / .4), side = c.v.side ?? (x > W / 2 ? -1 : 1), bx = e.querySelector('.bx');
+      const bw = bx.offsetWidth, bh = bx.offsetHeight, dx = c.v.dx ?? 130, dy = c.v.dy ?? -90;
+      let ax = side > 0 ? x + dx : x - dx - bw, ay = y + dy - bh / 2;
+      ax = clamp(ax, 40, W - 40 - bw); ay = clamp(ay, 360, 1350 - bh);
+      e.style.opacity = z < 1 ? u : 0; e.style.transform = `translate(${x}px,${y}px)`; bx.style.left = (ax - x) + 'px'; bx.style.top = (ay - y) + 'px';
+      const ex = clamp(x, ax, ax + bw) - x, ey = clamp(y, ay, ay + bh) - y, ln = e.querySelector('.ln');
+      ln.style.width = Math.hypot(ex, ey) * u + 'px'; ln.style.transform = `rotate(${Math.atan2(ey, ex)}rad)`; });
+
+    // code panel: lines typed in; {"code": {"clear": true}} starts over
+    const cl = upto(t, 'code'); let lastClear = -1; cl.forEach((c, i) => { if (c.v.clear) lastClear = i; });
+    const shown = cl.slice(lastClear + 1).filter(c => !c.v.clear);
+    $('#code').innerHTML = shown.map((c, i) => { const txt = c.v.line, n = Math.floor(clamp((t - c.t0) / Math.max(.35, txt.length * .028)) * txt.length);
+      const part = esc(txt.slice(0, n)).replace(/(#.*)$/, '<span class="c">$1</span>').replace(/\b(HIGH|LOW|burst|echo_time|distance)\b/g, '<span class="k">$1</span>');
+      return part + (i === shown.length - 1 && n < txt.length ? '<span class="cur"></span>' : ''); }).join('\n');
+
+    // oscilloscope: TRIG / ECHO traces with a sweeping cursor; signal times are relative to the scope's start
+    const scp = last(t, 'scope'), scEl = $('#scope');
+    if (scp && scp.v.show !== false && (scp.v.until == null || t < tl[scp.beat].start + scp.v.until)) {
+      const t0 = scp.t0, tv = x => { if (typeof x !== 'string') return x; const mm = /^b(\d+)([+-][\d.]+)?$/.exec(x); return tl[+mm[1]].start + parseFloat(mm[2] || 0) - t0; };
+      const win = tv(scp.v.window ?? 4), el2 = t - t0, names = Object.keys(scp.v.signals || {}), rowH = 250 / names.length, Wp = W - 128;
+      const sigs = Object.fromEntries(names.map(nm => [nm, scp.v.signals[nm].map(([a, bb]) => [tv(a), tv(bb)])]));
+      const marks = (scp.v.marks || []).map(mk => ({ ...mk, from: tv(mk.from), to: tv(mk.to), at: tv(mk.at) }));
+      const xAt = s2 => 130 + (Wp - 140) * clamp(s2 / win);
+      let svg = `<svg viewBox="0 0 ${Wp} 250">`;
+      names.forEach((nm, ri) => { const y0 = ri * rowH + rowH * .8, y1 = ri * rowH + rowH * .25, highs = sigs[nm];
+        svg += `<text x="0" y="${y0}" fill="#7d8396" font-family="JetBrains Mono" font-size="24">${nm}</text><line x1="130" y1="${y0}" x2="${Wp - 10}" y2="${y0}" stroke="#262a3d" stroke-width="2"/>`;
+        let dp = `M 130 ${y0}`, hi = false;
+        highs.forEach(([a, bb]) => { if (a > el2) return; dp += ` L ${xAt(a)} ${y0} L ${xAt(a)} ${y1}`; if (bb <= el2) dp += ` L ${xAt(bb)} ${y1} L ${xAt(bb)} ${y0}`; else hi = true; });
+        dp += ` L ${xAt(el2)} ${hi ? y1 : y0}`;
+        svg += `<path d="${dp}" fill="none" stroke="${nm === scp.v.accent ? '#8d7dff' : '#f2f3f7'}" stroke-width="4" stroke-linejoin="round"/>`;
+        marks.filter(mk => mk.sig === nm && mk.at <= el2).forEach(mk => {
+          svg += `<line x1="${xAt(mk.from)}" y1="${y1 - 16}" x2="${xAt(mk.to)}" y2="${y1 - 16}" stroke="#8d7dff" stroke-width="2"/><text x="${(xAt(mk.from) + xAt(mk.to)) / 2}" y="${y1 - 26}" fill="#8d7dff" font-family="JetBrains Mono" font-size="24" text-anchor="middle">${esc(mk.text)}</text>`; }); });
+      svg += `<line x1="${xAt(el2)}" y1="0" x2="${xAt(el2)}" y2="250" stroke="#8d7dff" stroke-width="2" opacity=".45"/></svg>`;
+      scEl.innerHTML = svg; scEl.style.opacity = easeOut(el2 / .4);
+    } else scEl.style.opacity = 0;
+
+    // quiz card (the comment-driving ending)
+    const qz = last(t, 'quiz'), qe = $('#quiz');
+    if (qz) { if (!qe.dataset.on) { qe.innerHTML = `<div class="q">${esc(qz.v.q)}</div><div class="grid">${qz.v.options.map((o, i) => `<div class="o"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></div>`).join('')}</div><div class="cta">${esc(qz.v.cta || 'Drop your answer in the comments')}</div>`; qe.dataset.on = 1; }
+      qe.style.opacity = easeOut((t - qz.t0) / .5); $('#dim').style.opacity = .72 * easeOut((t - qz.t0) / .5); [...qe.querySelectorAll('.o')].forEach((e, i) => { const u = easeOut((t - qz.t0 - .3 - i * .35) / .4); e.style.opacity = u; e.style.transform = `translateY(${(1 - u) * 30}px)`; });
+      $('#code').style.opacity = 1 - easeOut((t - qz.t0) / .4); }
+    else { qe.style.opacity = 0; $('#dim').style.opacity = 0; $('#code').style.opacity = 1; }
+
+    // captions: 1-3 words at a time, the spoken word in the accent
+    const PH = phrases[b] || [], cur = PH.find(p => t < p[p.length - 1].t1 + .05) || PH[PH.length - 1];
+    if (cur && cur !== lastCap) { $('#cap').innerHTML = cur.map(w => `<span>${esc(w.w)}</span>`).join(' '); lastCap = cur; }
+    if (cur) [...$('#cap').children].forEach((e, i) => e.classList.toggle('on', t >= cur[i].t0 && t < cur[i].t1 + .08));
+    $('#cap').style.opacity = qz ? 0 : 1;
+    $('#bar').style.width = (W * t / total) + 'px';
+  };
+  window.seek(0);
+  return { meshes: meshes.length, mid: mid.toArray().map(x => +x.toFixed(1)), cmds: cmds.length };
+};
+document.title = 'stage-ready';
+</script></body></html>

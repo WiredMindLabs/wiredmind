@@ -109,6 +109,9 @@ async def frames(spec, tl, total, comp, mp4, wav, only=None):
         m = json.loads((HERE / "data" / "eng_models.json").read_text(encoding="utf-8"))[spec["model"]]
         S, page = {"spec": spec, "tl": tl, "total": total, "model": {"url": m["url"], "rig": m.get("rig", {})},
                    "fast": bool(os.environ.get("CI") or os.environ.get("FAST")), "opts": json.loads(os.environ.get("OPTS", "{}"))}, "eng.html"
+    elif spec.get("kind") == "studio":        # flagship, hand-built videos (stage/studio.html)
+        S, page = {"spec": spec, "tl": tl, "total": total, "modelUrl": f"{SITE}components/{spec['part']}/model.glb",
+                   "fast": bool(os.environ.get("CI") or os.environ.get("FAST"))}, "studio.html"
     else:
         S, page = {"spec": spec, "tl": tl, "total": total, "pins": comp["pins"], "camera": comp.get("camera"),
                    "modelUrl": f"{SITE}components/{spec['part']}/model.glb"}, "stage.html"
@@ -165,7 +168,8 @@ def main():
         if p and p not in pins: raise SystemExit(f"unknown pin {p}")
     wav = out / "voice.wav"
     cache = out / "timeline.json"
-    if cache.exists() and json.loads(cache.read_text())["beats"] == spec["beats"]:
+    says = [b.get("say") for b in spec["beats"]]          # the voice depends only on the words, not on the animation
+    if cache.exists() and [b.get("say") for b in json.loads(cache.read_text())["beats"]] == says:
         d = json.loads(cache.read_text()); tl, total = d["tl"], d["total"]
     else:
         tl, total = voice(spec, wav)
