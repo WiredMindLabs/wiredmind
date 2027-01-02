@@ -1,0 +1,1 @@
+studio:mpu6050:phone
