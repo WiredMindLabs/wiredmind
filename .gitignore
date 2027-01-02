@@ -13,3 +13,5 @@ iotv/
 shorts_local/
 assets/models_cache/
 data/uses_cache.json
+scripts/packets/
+scripts/drafts/

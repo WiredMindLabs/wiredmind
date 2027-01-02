@@ -73,6 +73,11 @@ def plan(n):
     ts = [t["key"] for t in topics.next_topics(2 * n)] if n else []
     stamp, jobs = datetime.now(IST).strftime("%y%m%d%H%M"), []     # ids like 2701011930-1-saturn-v: unique even across overlapping runs
     for r in redo: jobs.append({"keys": r["topic"], "redo": r["id"], "notes": r["notes"]})
+    used = topics.used()
+    ready = [f for f in sorted((HERE / "scripts" / "ready").glob("*.json")) if json.loads(f.read_text(encoding="utf-8")).get("topic") not in used]
+    for f in ready[:n]: jobs.append({"keys": "file:" + f.relative_to(HERE).as_posix()})       # finished scripts go first
+    taken = {json.loads(f.read_text(encoding="utf-8")).get("topic") for f in ready}
+    n = max(0, n - len(ready[:n])); ts = [k for k in ts if k not in taken]
     mains = ts[:n]; used_parts = {k.split(":")[1] for k in mains}
     backups = [k for k in ts[n:] if k.split(":")[1] not in used_parts]      # a backup never repeats a part already in this run
     for i in range(n): jobs.append({"keys": ",".join(mains[i:i + 1] + backups[i:i + 1])})
@@ -83,6 +88,10 @@ def plan(n):
 def make_job(keys, num, redo="", notes=""):
     """Parallel nightly run, step 2 (one machine per short): try the main topic, then the backup."""
     import topics
+    if keys.startswith("file:"):         # a finished script from scripts/ready/ (already checked by scripts/handwrite.py)
+        spec = json.loads(Path(keys[5:]).read_text(encoding="utf-8"))
+        spec["id"] = f"{num}-{spec['part']}"[:60]
+        out = render(spec); review.send(out); topics.mark_used(spec["topic"]); return
     by_key = {t["key"]: t for t in topics.chip_topics() + topics.gotcha_topics() + topics.how_topics() + topics.eng_topics()}
     why = []
     for k in [k for k in keys.split(",") if k in by_key]:
