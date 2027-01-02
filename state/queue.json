@@ -256,11 +256,11 @@
     "x": "x init: {'title': 'Forbidden', 'type': 'about:blank', 'status': 403, 'detail': 'Forbidden'}"
    },
    "retries": {
-    "x": {
+    "instagram": {
      "n": 1,
      "at": "2027-01-02T07:26:52.160145+00:00"
     },
-    "instagram": {
+    "x": {
      "n": 1,
      "at": "2027-01-02T07:26:52.160145+00:00"
     }
@@ -324,11 +324,11 @@
     "x": "x init: {'title': 'Forbidden', 'type': 'about:blank', 'status': 403, 'detail': 'Forbidden'}"
    },
    "retries": {
-    "x": {
+    "instagram": {
      "n": 1,
      "at": "2027-01-02T07:29:04.342902+00:00"
     },
-    "instagram": {
+    "x": {
      "n": 1,
      "at": "2027-01-02T07:29:04.342902+00:00"
     }
