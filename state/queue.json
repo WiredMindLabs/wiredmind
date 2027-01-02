@@ -1,5 +1,4 @@
 {
- "offset": 413605610,
  "shorts": {
   "0001-esp32-gpio12": {
    "id": "0001-esp32-gpio12",
@@ -307,7 +306,7 @@
   },
   "2701011940-1-hc-sr501": {
    "id": "2701011940-1-hc-sr501",
-   "status": "pending",
+   "status": "approved",
    "title": "How HC-SR501 PIR Motion Sensors Work #shorts",
    "description": "Learn how PIR motion sensors detect body heat and trigger outputs.\nExplore HC-SR501 specs and key timing behaviors.",
    "hashtags": [
@@ -348,11 +347,12 @@
    "posted": {},
    "msg_id": 17,
    "file_id": "BAACAgUAAxkDAAMRaze3nSuddXSOh-Ty1Q_MYGn6HLsAAikkAALMQLlVlPjYikVIqCk9BA",
-   "replaces": "0004-hc-sr501"
+   "replaces": "0004-hc-sr501",
+   "decided": "2027-01-02T07:00:03.103073+00:00"
   },
   "2701011940-2-tsop38238": {
    "id": "2701011940-2-tsop38238",
-   "status": "pending",
+   "status": "approved",
    "title": "How IR Receivers Decode TV Remotes #shorts",
    "description": "Learn how 38 kHz infrared receivers detect signals from TV remotes.\nHere is how the TSOP38238 sensor handles carrier frequencies and pinout.",
    "hashtags": [
@@ -393,11 +393,12 @@
    "posted": {},
    "msg_id": 16,
    "file_id": "BAACAgUAAxkDAAMQaze11hYaIe4fojlB69aSD8eo6hAAAhwkAALMQLlVlVjku2GZSZE9BA",
-   "replaces": "0006-tsop38238"
+   "replaces": "0006-tsop38238",
+   "decided": "2027-01-02T07:00:04.103073+00:00"
   },
   "2701011940-3-jwst": {
    "id": "2701011940-3-jwst",
-   "status": "pending",
+   "status": "approved",
    "title": "Aligning Space Mirrors to 10 Nanometers #shorts",
    "description": "How the James Webb Space Telescope adjusts its optics in deep space.\n132 motors work with wavefront sensing for extreme precision.",
    "hashtags": [
@@ -435,7 +436,8 @@
    "created": "2027-01-01T14:30:10.281571+00:00",
    "posted": {},
    "msg_id": 18,
-   "file_id": "BAACAgUAAxkDAAMSaze4dQW8oHhGrNrpfFSL-fTou5wAAiokAALMQLlVLTgPqsFW-zs9BA"
+   "file_id": "BAACAgUAAxkDAAMSaze4dQW8oHhGrNrpfFSL-fTou5wAAiokAALMQLlVLTgPqsFW-zs9BA",
+   "decided": "2027-01-02T07:00:05.103073+00:00"
   },
   "2701012003-1-arduino-uno-r4-wifi": {
    "id": "2701012003-1-arduino-uno-r4-wifi",

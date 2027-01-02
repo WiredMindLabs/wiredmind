@@ -1,5 +1,5 @@
 name: tick
-# Every 15 minutes: read the owner's Approve/Reject/Redo taps from Telegram; at a posting slot, post the oldest APPROVED short.
+# Runs ~55 min each: long-polls Telegram (taps answered in ~1 s) and posts the oldest APPROVED short at each slot. A new run queues every 15 min and takes over.
 on:
   schedule: [{cron: "*/15 * * * *"}]
   workflow_dispatch:
@@ -8,7 +8,7 @@ concurrency: {group: state, cancel-in-progress: false}
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +29,7 @@ jobs:
           SLOTS: ${{ vars.SLOTS || '18:30' }}
           EXTRA_SLOTS: ${{ vars.EXTRA_SLOTS || '' }}
           PLATFORMS: ${{ vars.PLATFORMS || 'youtube,instagram,x' }}
+          TICK_MINUTES: "55"
         run: |
           python - <<'PY'
           import run; run.tick()

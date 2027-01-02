@@ -2,7 +2,7 @@
   python run.py produce [N]   nightly: apply review decisions, remake 'redo' shorts with the owner's notes, make N new ones, send all to Telegram
   python run.py tick          every 15 min: read Telegram taps; at a posting slot, post the oldest approved short
 Nothing is posted unless the owner tapped Approve on that exact short."""
-import json, os, subprocess, sys, traceback
+import json, os, subprocess, sys, time, traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import review          # topics and writer need the IoT Visualized checkout; only produce() imports them
@@ -105,8 +105,31 @@ def produce_long():
     print("long video ready for review:", spec["id"], yt_id)
 
 
-def tick():
-    review.poll()
+def push_state(msg="tick: review state"):
+    """Commit and push state from inside the long tick loop, so decisions land in the repo right away."""
+    import subprocess
+    if not os.environ.get("CI"): return
+    sh = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True)
+    sh("add", "state")
+    if sh("diff", "--cached", "--quiet").returncode == 0: return
+    sh("commit", "-qm", msg)
+    for _ in range(5):
+        if sh("pull", "-q", "--rebase").returncode == 0 and sh("push", "-q").returncode == 0: return
+        time.sleep(5)
+
+
+def tick(minutes=None):
+    """Listen to Telegram (long polling, taps answered within a second) and post at slot times, for about `minutes`.
+    GitHub starts a new tick every 15 min; with concurrency 'state' the next one waits and takes over when this one ends."""
+    minutes = float(minutes if minutes is not None else os.environ.get("TICK_MINUTES", 0))
+    end = time.time() + minutes * 60
+    while True:
+        if review.poll(wait=25 if minutes else 0): push_state()
+        slot_check(); push_state()
+        if time.time() >= end: break
+
+
+def slot_check():
     q = review.load(); now = datetime.now(IST); today = now.strftime("%Y-%m-%d")
     done = q.setdefault("slots_done", [])
     todays = sorted(SLOTS + [e.split(" ")[1] for e in EXTRA if e.startswith(today + " ")])

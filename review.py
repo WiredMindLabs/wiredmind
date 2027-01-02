@@ -92,12 +92,22 @@ def send(out_dir, yt_id=None, replaces=None):
     print("sent for review:", sid)
 
 
-def poll():
-    """Apply button presses and redo notes from the owner. Returns the list of changes."""
+_OFF = None       # in-process offset only. A saved offset once ran ahead of Telegram's ids and silently discarded every tap.
+
+
+def poll(wait=0):
+    """Apply button presses and redo notes from the owner. Returns the list of changes.
+    wait > 0 long-polls, so a tap is answered within about a second while the tick loop runs."""
+    global _OFF
     q, changes = load(), []
-    ups = tg("getUpdates", offset=q["offset"], timeout=0, allowed_updates=["callback_query", "message"])
+    seen = set(q.get("seen", []))
+    extra = {"offset": _OFF} if _OFF else {}          # first call: every unconfirmed update; later calls confirm what was handled
+    ups = tg("getUpdates", timeout=wait, allowed_updates=["callback_query", "message"], **extra)
+    q.pop("offset", None)
     for u in ups:
-        q["offset"] = u["update_id"] + 1
+        _OFF = u["update_id"] + 1
+        if u["update_id"] in seen: continue
+        seen.add(u["update_id"]); q["seen"] = sorted(seen)[-300:]
         if "callback_query" in u:
             cq = u["callback_query"]
             if cq["from"]["id"] != OWNER():
@@ -124,6 +134,7 @@ def poll():
                 s["status"], s["notes"] = "redo", msg["text"]
                 tg("sendMessage", chat_id=OWNER(), reply_to_message_id=s["msg_id"], text="Got it. I'll remake this one with your notes and send it again.")
                 changes.append((s["id"], "redo"))
+    q["seen"] = sorted(seen)[-300:]
     save(q)
     return changes
 
