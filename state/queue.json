@@ -1604,7 +1604,7 @@
   },
   "2701030018-adafruit-reed-door-sensor-flag": {
    "id": "2701030018-adafruit-reed-door-sensor-flag",
-   "status": "pending",
+   "status": "rejected",
    "title": "How Does Your Laptop Know You Closed the Lid? #shorts",
    "description": "From the laptop lid down to two metal reeds in glass: how a reed switch works.\nQuick test at the end: what would you answer?\nDesk and lamp models: Poly Haven (CC0).",
    "hashtags": [
@@ -1624,7 +1624,7 @@
    "posted": {},
    "msg_id": 77,
    "file_id": "BAACAgUAAxkDAANNazlMcntxkBcbgYrCr7X7oDJKa38AAtEuAALXGclV9Xqb7WNlX3E9BA",
-   "decided": null
+   "decided": "2027-01-02T19:15:19.150998+00:00"
   }
  },
  "slots_done": [
@@ -1684,7 +1684,8 @@
   413605664,
   413605666,
   413605667,
-  413605668
+  413605668,
+  413605669
  ],
  "report_sent": "2027-01-02"
 }
