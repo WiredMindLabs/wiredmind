@@ -1,0 +1,139 @@
+{
+ "title": "How 5V Magnetic Buzzers Work #shorts",
+ "description": "Discover how magnetic buzzer indicators create steady warning tones in household appliances.\nLearn their operating voltage range and current draw.",
+ "hashtags": [
+  "electronics",
+  "microcontroller",
+  "engineering",
+  "tech",
+  "hardware",
+  "maker"
+ ],
+ "beats": [
+  {
+   "say": "How does your microwave oven beep when food is done?",
+   "show": "How does your microwave oven beep when food is done?",
+   "head": "Household <em>beepers</em>",
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "This 12 millimeter round magnetic buzzer indicator is how.",
+   "show": "This 12 mm round magnetic buzzer indicator is how.",
+   "head": "Magnetic <em>buzzer</em>",
+   "cards": [
+    {
+     "k": "Body",
+     "v": "12 mm diameter",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "body"
+   },
+   "end": false
+  },
+  {
+   "say": "Give it its rated 5 volts and it sounds a steady tone.",
+   "show": "Give it its rated 5 V and it sounds a steady tone.",
+   "head": "Steady <em>tone</em>",
+   "cards": [
+    {
+     "k": "Rated voltage",
+     "v": "5 Vdc",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "pin": "PLUS"
+   },
+   "end": false
+  },
+  {
+   "say": "It makes a sound about 85 decibels loud at 10 centimeters.",
+   "show": "It makes a sound about 85 dB loud at 10 cm.",
+   "cards": [
+    {
+     "k": "Sound level",
+     "v": "85 dB at 10 cm",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "part": "coil"
+   },
+   "end": false
+  },
+  {
+   "say": "Keep the voltage in its 4 to 7 volts operating range.",
+   "show": "Keep the voltage in its 4 to 7 V operating range.",
+   "cards": [
+    {
+     "k": "Operating voltage",
+     "v": "4 to 7 Vdc",
+     "tone": ""
+    }
+   ],
+   "cam": {
+    "pin": "MINUS"
+   },
+   "end": false
+  },
+  {
+   "say": "At 5 volts it draws about 30 milliamps, fitting a 40 milliamp Uno pin.",
+   "show": "At 5 V it draws about 30 mA, fitting a 40 mA Uno pin.",
+   "head": "Power <em>draw</em>",
+   "cards": [
+    {
+     "k": "Current",
+     "v": "30 mA",
+     "tone": "ok"
+    }
+   ],
+   "cam": {
+    "view": "overview"
+   },
+   "end": false
+  },
+  {
+   "say": "Have you used this buzzer in a project? Tell me below and follow for one daily.",
+   "show": "Have you used this buzzer in a project? Tell me below and follow for one daily.",
+   "cam": {
+    "view": "overview",
+    "az": 40
+   },
+   "end": true
+  }
+ ],
+ "format": "how it works",
+ "part": "cmi-1295-0585t",
+ "topic": "how:cmi-1295-0585t",
+ "source": "Same Sky CMI-1295-0585T datasheet (PDF) · Wikipedia",
+ "facts": [
+  {
+   "text": "Microwave ovens and other household appliances",
+   "ref": "",
+   "source": "Wikipedia: Buzzer"
+  },
+  {
+   "text": "A 12 mm round buzzer with two pins. Give it its rated 5 V and it sounds a steady tone about 85 dB loud at 10 cm.",
+   "ref": "",
+   "source": "IoT Visualized: Magnetic buzzer indicator 5 V (CMI-1295-0585T)"
+  },
+  {
+   "text": "Keep the voltage in its 4 to 7 V range. Above it the current and loudness change; this is an indicator, not a sound source you can tune.",
+   "ref": "",
+   "source": "IoT Visualized notes on the Magnetic buzzer indicator 5 V (CMI-1295-0585T)"
+  },
+  {
+   "text": "A Uno pin is rated 40 mA and this part draws about 30 mA at 5 V. Use it alone on its pin, or switch it with a transistor for a louder or longer job.",
+   "ref": "",
+   "source": "IoT Visualized notes on the Magnetic buzzer indicator 5 V (CMI-1295-0585T)"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.15,
+ "id": "2701021429-7-cmi-1295-0585t"
+}
