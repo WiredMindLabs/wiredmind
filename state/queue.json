@@ -765,7 +765,7 @@
   },
   "2701021429-7-cmi-1295-0585t": {
    "id": "2701021429-7-cmi-1295-0585t",
-   "status": "pending",
+   "status": "approved",
    "title": "How 5V Magnetic Buzzers Work #shorts",
    "description": "Discover how magnetic buzzer indicators create steady warning tones in household appliances.\nLearn their operating voltage range and current draw.",
    "hashtags": [
@@ -806,7 +806,7 @@
    "posted": {},
    "msg_id": 35,
    "file_id": "BAACAgUAAxkDAAMjazi_v_1OXS9cl2wrt89vWEBa_vsAArQtAALXGclVEhlw9CYVvzQ9BA",
-   "decided": null
+   "decided": "2027-01-02T09:37:19.480895+00:00"
   },
   "2701021429-4-hc-sr04": {
    "id": "2701021429-4-hc-sr04",
@@ -905,7 +905,8 @@
   413605627,
   413605628,
   413605631,
-  413605632
+  413605632,
+  413605633
  ],
  "report_sent": "2027-01-02"
 }
