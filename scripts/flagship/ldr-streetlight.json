@@ -1,0 +1,449 @@
+{
+ "kind": "studio",
+ "part": "ldr-gl5528",
+ "aspect": "9:16",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "world": {
+  "preset": "street"
+ },
+ "format": "how it works",
+ "topic": "studio:ldr:streetlight",
+ "title": "How Does a Street Light Know It's Dark? #shorts",
+ "description": "From the street lamp down to the sensor: how a photoresistor turns darkness into a signal.\nQuick test at the end: what would you answer?\nStreet lamp model: Poly Haven (CC0).",
+ "hashtags": [
+  "engineering",
+  "electronics",
+  "howitworks",
+  "streetlight",
+  "sensors",
+  "physics"
+ ],
+ "source": "GL55 photoresistor datasheet · Wikipedia: Photoresistor",
+ "beats": [
+  {
+   "say": "How does a street light know when to switch on?",
+   "show": "How does a street light know when to switch on?",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": [
+       -2,
+       20,
+       0
+      ],
+      "dist": 135,
+      "az": 28,
+      "el": 3
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": [
+       -2,
+       22,
+       0
+      ],
+      "dist": 125,
+      "az": 18,
+      "el": 6
+     },
+     "dur": 3.5
+    },
+    {
+     "sky": {
+      "night": 0
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "sky": {
+      "night": 0.35
+     },
+     "dur": 3.6
+    },
+    {
+     "at": 0.4,
+     "meter": {
+      "label": "LIGHT LEVEL",
+      "value": 1
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.5,
+     "meter": {
+      "label": "LIGHT LEVEL",
+      "value": 0.7
+     },
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "A photoresistor can sit in a street light and decide when the light comes on.",
+   "show": "A photoresistor can sit in a street light and decide when the light comes on.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "sensor",
+      "dist": 38,
+      "az": 35,
+      "el": 14
+     },
+     "dur": 2.2
+    },
+    {
+     "sky": {
+      "night": 0.5
+     },
+     "dur": 4
+    },
+    {
+     "at": 1.2,
+     "tag": {
+      "on": "sensor",
+      "text": "light sensor",
+      "accent": true,
+      "side": 1
+     }
+    },
+    {
+     "meter": {
+      "label": "LIGHT LEVEL",
+      "value": 0.55
+     },
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "This is one. Between two electrodes runs a zig-zag track of cadmium sulphide.",
+   "show": "This is one. Between two electrodes runs a zig-zag track of cadmium sulphide.",
+   "scene": "part",
+   "do": [
+    {
+     "cam": {
+      "target": "track",
+      "dist": 26,
+      "az": 20,
+      "el": 55
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": "track",
+      "dist": 30,
+      "az": 35,
+      "el": 62
+     },
+     "dur": 3
+    },
+    {
+     "at": 0.8,
+     "hl": "cds"
+    },
+    {
+     "at": 1.0,
+     "tag": {
+      "on": "track",
+      "text": "cadmium sulphide track",
+      "accent": true,
+      "side": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "When light hits the track, it frees electrons, so its resistance drops.",
+   "show": "When light hits the track, it frees electrons, so its resistance drops.",
+   "scene": "part",
+   "do": [
+    {
+     "light": {
+      "on": "track",
+      "level": 0,
+      "span": 4
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.3,
+     "light": {
+      "on": "track",
+      "level": 1,
+      "span": 4
+     },
+     "dur": 1.2
+    },
+    {
+     "at": 0.5,
+     "code": {
+      "line": "light up  ->  resistance down"
+     }
+    }
+   ]
+  },
+  {
+   "say": "In room light, it reads about 10 to 20 kilohms.",
+   "show": "In room light, it reads about 10 to 20 kΩ.",
+   "scene": "part",
+   "do": [
+    {
+     "light": {
+      "on": "track",
+      "level": 0.75,
+      "span": 4
+     },
+     "dur": 1.2
+    },
+    {
+     "cam": {
+      "target": "track",
+      "dist": 40,
+      "az": 50,
+      "el": 40
+     },
+     "dur": 2.5
+    },
+    {
+     "at": 0.4,
+     "code": {
+      "line": "R (10 lux) = 10-20 kΩ"
+     }
+    }
+   ]
+  },
+  {
+   "say": "With no light, it climbs to at least 1 megohm.",
+   "show": "With no light, it climbs to at least 1 MΩ.",
+   "scene": "part",
+   "do": [
+    {
+     "light": {
+      "on": "track",
+      "level": 0,
+      "span": 4
+     },
+     "dur": 1.6
+    },
+    {
+     "at": 0.4,
+     "code": {
+      "line": "R (dark)   >= 1 MΩ"
+     }
+    }
+   ]
+  },
+  {
+   "say": "On its own, nothing can read that. It needs a fixed resistor to make a voltage divider.",
+   "show": "On its own, nothing can read that. It needs a fixed resistor to make a voltage divider.",
+   "scene": "part",
+   "do": [
+    {
+     "cam": {
+      "target": [
+       0,
+       -2,
+       0
+      ],
+      "dist": 60,
+      "az": 20,
+      "el": 35
+     },
+     "dur": 2
+    },
+    {
+     "at": 0.2,
+     "hl": ""
+    },
+    {
+     "at": 1.2,
+     "circuit": {
+      "show": true,
+      "dark": 0
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.3,
+     "light": {
+      "on": "track",
+      "level": 0.8,
+      "span": 4
+     },
+     "dur": 1
+    }
+   ]
+  },
+  {
+   "say": "Read the voltage in the middle, and it changes as the light fades.",
+   "show": "Read the voltage in the middle, and it changes as the light fades.",
+   "scene": "part",
+   "do": [
+    {
+     "at": 0.6,
+     "circuit": {
+      "show": true,
+      "dark": 1
+     },
+     "dur": 3
+    },
+    {
+     "at": 0.6,
+     "light": {
+      "on": "track",
+      "level": 0,
+      "span": 4
+     },
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "When it gets dark enough, the lamp switches on.",
+   "show": "When it gets dark enough, the lamp switches on.",
+   "scene": "world",
+   "do": [
+    {
+     "circuit": {
+      "show": false
+     }
+    },
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "cam": {
+      "target": [
+       0,
+       22,
+       0
+      ],
+      "dist": 110,
+      "az": -20,
+      "el": 3
+     },
+     "dur": 0.01
+    },
+    {
+     "at": 0.1,
+     "cam": {
+      "target": [
+       0,
+       18,
+       0
+      ],
+      "dist": 135,
+      "az": -8,
+      "el": 9
+     },
+     "dur": 4
+    },
+    {
+     "sky": {
+      "night": 0.75
+     },
+     "dur": 0.01
+    },
+    {
+     "sky": {
+      "night": 1
+     },
+     "dur": 2
+    },
+    {
+     "meter": {
+      "label": "LIGHT LEVEL",
+      "value": 0.35
+     },
+     "dur": 0.01
+    },
+    {
+     "meter": {
+      "label": "LIGHT LEVEL",
+      "value": 0.1
+     },
+     "dur": 1.6
+    },
+    {
+     "at": 1.8,
+     "lamp": {
+      "on": 1
+     },
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "say": "It is slow, tens of milliseconds, and not calibrated. Great for light or dark, not for measuring lux.",
+   "show": "It is slow, tens of milliseconds, and not calibrated. Great for light or dark, not for measuring lux.",
+   "scene": "world",
+   "do": [
+    {
+     "cam": {
+      "target": "ground",
+      "dist": 95,
+      "az": 40,
+      "el": 24
+     },
+     "dur": 4
+    },
+    {
+     "at": 0.5,
+     "code": {
+      "line": "response  = 20 ms rise, 30 ms decay"
+     }
+    },
+    {
+     "at": 2.2,
+     "code": {
+      "line": "use it for: light or dark"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Quick test. Why does a photoresistor need a second resistor? Drop your answer in the comments, and follow for more.",
+   "show": "Quick test. Why does a photoresistor need a second resistor? Drop your answer in the comments, and follow for more.",
+   "scene": "world",
+   "do": [
+    {
+     "code": {
+      "clear": true
+     }
+    },
+    {
+     "cam": {
+      "target": "lamp",
+      "dist": 80,
+      "az": 60,
+      "el": 6
+     },
+     "dur": 4
+    },
+    {
+     "at": 0.3,
+     "quiz": {
+      "q": "Why does a photoresistor need a second resistor?",
+      "options": [
+       "To speed it up",
+       "To make a voltage divider",
+       "To block green light",
+       "To stop it overheating"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

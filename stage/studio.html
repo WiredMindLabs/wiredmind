@@ -10,10 +10,10 @@ body.wide,body.wide html{width:1920px;height:1080px}
 #stage{position:absolute;inset:0}#stage canvas{display:block}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,#05060acc 100%)}
 #wm{position:absolute;top:86px;right:64px;font:500 24px/1 'JetBrains Mono',monospace;color:var(--mut);opacity:.75}
-#code{position:absolute;left:48px;top:140px;max-width:984px;width:fit-content;padding:10px 16px;border-radius:12px;background:#05060ae0;font:500 30px/1.55 'JetBrains Mono',monospace;color:#c9cdd8;white-space:pre}
+#code{position:absolute;left:48px;top:140px;max-width:660px;white-space:pre-wrap;width:fit-content;padding:10px 16px;border-radius:12px;background:#05060ae0;font:500 30px/1.55 'JetBrains Mono',monospace;color:#c9cdd8;white-space:pre}
 #code:empty{display:none}
 #code .c{color:var(--mut)} #code .k{color:var(--ac)} #code .r{color:var(--bad)} #code .cur{display:inline-block;width:.55em;height:1.05em;background:var(--ac);vertical-align:-.15em}
-#cap{position:absolute;left:60px;right:60px;top:1655px;text-align:center;font:700 74px/1.12 Inter;letter-spacing:-.02em;text-shadow:0 4px 24px #000}
+#cap{position:absolute;z-index:7;left:60px;right:60px;top:1655px;text-align:center;font:700 74px/1.12 Inter;letter-spacing:-.02em;text-shadow:0 4px 24px #000}
 #cap span{opacity:.98}#cap span.on{color:var(--ac)}
 #tags{position:absolute;inset:0;pointer-events:none}
 .tag{position:absolute;left:0;top:0;opacity:0}
@@ -23,8 +23,9 @@ body.wide,body.wide html{width:1920px;height:1080px}
 .tag.ac .pt{border-color:var(--ac)}.tag.ac .ln{background:var(--ac)}.tag.ac .bx{border-color:var(--ac);color:var(--ac)}
 #scope{position:absolute;left:64px;right:64px;top:1390px;height:230px;opacity:0}
 #scope svg{width:100%;height:100%;overflow:visible}
-#quiz{position:absolute;left:64px;right:64px;top:520px;opacity:0}
-#dim{position:absolute;inset:0;background:#05060a;opacity:0;pointer-events:none}
+#circuit{position:absolute;z-index:6;left:40px;right:40px;top:820px;height:300px;opacity:0;padding:20px 24px;border:2px solid #3a3f52;border-radius:18px;background:#0a0c14f0}#circuit svg{width:100%;height:100%;overflow:visible}
+#quiz{position:absolute;z-index:6;left:64px;right:64px;top:520px;opacity:0}
+#dim{position:absolute;z-index:5;inset:0;background:#05060a;opacity:0;pointer-events:none}
 #quiz .q{font:700 50px/1.15 Inter;letter-spacing:-.02em;margin-bottom:34px;text-align:center}
 #quiz .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 #quiz .o{border:2px solid var(--dim);border-radius:14px;padding:22px 24px;min-height:170px;background:#0a0c14e6}
@@ -38,8 +39,9 @@ body.wide,body.wide html{width:1920px;height:1080px}
 #park .bars{display:flex;gap:10px;justify-content:center;align-items:flex-end;height:90px}
 #park .bars i{display:block;width:52px;border-radius:6px;background:#1c2030}
 #park .bars i.on{background:var(--ac);box-shadow:0 0 18px #8d7dff88}
+#park.side{left:auto;right:48px;margin-left:0;top:150px;width:300px;padding:16px 18px}#park.side .t{font-size:18px;letter-spacing:.14em;white-space:nowrap}#park.side .bars{height:64px}#park.side .bars i{width:38px}
 </style></head><body>
-<div id="stage"></div><div id="vig"></div><div id="tags"></div><div id="code"></div><div id="scope"></div><div id="dim"></div><div id="quiz"></div><div id="cap"></div>
+<div id="stage"></div><div id="vig"></div><div id="tags"></div><div id="code"></div><div id="scope"></div><div id="circuit"></div><div id="dim"></div><div id="quiz"></div><div id="cap"></div>
 <div id="park"><div class="t">REAR</div><div class="bars"></div><div class="d"></div></div><div id="fade"></div>
 <div id="wm">@wiredmindlabs</div><div id="bar"></div>
 <script type="module">
@@ -82,7 +84,7 @@ window.boot = async S => {
   if (!wide) cam.setViewOffset(W, H, 0, 0.09 * H, W, H);      // scene centred in the band between the code panel and the scope/captions
 
   const mkScene = (fogNear, fogFar, rimI = .6) => { const sc = new THREE.Scene(); sc.fog = new THREE.Fog('#05060a', fogNear, fogFar); sc.environment = envTex;
-    sc.add(new THREE.HemisphereLight('#dfe3ff', '#05060a', 0.35));
+    const hemi = new THREE.HemisphereLight('#dfe3ff', '#05060a', 0.35); sc.add(hemi); sc.userData.hemi = hemi;
     const key = new THREE.DirectionalLight('#ffffff', 1.5); key.position.set(60, 120, 80); key.castShadow = true;
     key.shadow.mapSize.set(S.fast ? 1024 : 2048, S.fast ? 1024 : 2048); const sc2 = key.shadow.camera; sc2.left = -160; sc2.right = 160; sc2.top = 160; sc2.bottom = -160; sc2.near = 1; sc2.far = 500; key.shadow.bias = -0.0004; key.shadow.radius = 4;
     sc.add(key); sc.userData.key = key;
@@ -136,8 +138,11 @@ window.boot = async S => {
       for (let k = 0; k < 3; k++) { const a = V[k][p], b = V[k][q]; V[k][p] = c * a - s2 * b; V[k][q] = s2 * a + c * b; } }
     const i = [0, 1, 2].reduce((m, k) => C[k][k] < C[m][m] ? k : m, 0), ax = new THREE.Vector3(V[0][i], V[1][i], V[2][i]).normalize();
     return ax.z < 0 ? ax.negate() : ax; };
-  const car = new THREE.Group(); world.sc.add(car);
-  const wheels = [];
+  const preset = (spec.world && spec.world.preset) || 'parking';
+  const car = new THREE.Group(); world.sc.add(car); const wheels = [];
+  world.wall = new THREE.Group(); world.sc.add(world.wall); world.wall.position.x = -70; world.carBox = new THREE.Box3(new THREE.Vector3(), new THREE.Vector3());
+  const street = {};
+  if (preset === 'parking') {
   { const cg = await new Promise((ok, no) => new GLTFLoader().load('models/carconcept.glb', ok, undefined, no));
     const cm = cg.scene;
     const all = await cg.parser.getDependencies('material'), byName = Object.fromEntries(all.map(mt => [mt.name, mt]));
@@ -176,7 +181,6 @@ window.boot = async S => {
         new THREE.Matrix4().copy(c.parent.matrixWorld).invert().multiply(straighten).multiply(c.matrixWorld).decompose(c.position, c.quaternion, c.scale); c.updateMatrix(); });
       const axle = new THREE.Vector3(0, 0, 1);
       w.children.filter(c => !/BrakePad/.test(c.name)).forEach(c => wheels.push({ o: c, ctrLocal: ctr, rad, axle, rest: c.matrix.clone() })); }); }
-  world.wall = new THREE.Group(); world.sc.add(world.wall);
   { const w = new THREE.Mesh(new THREE.BoxGeometry(2, 40, 90), matte('#454b5e', .9)); w.position.y = 20; world.wall.add(w);
     const top = mkLine(world.sc, [new THREE.Vector3(1.05, 40, -45), new THREE.Vector3(1.05, 40, 45), new THREE.Vector3(1.05, 0, 45), new THREE.Vector3(1.05, 0, -45), new THREE.Vector3(1.05, 40, -45)], INK, 2); world.sc.remove(top); world.wall.add(top);
     const gr = grid(1, 12, '#8a90b0', '#5a6080', .9); gr.rotation.z = Math.PI / 2; gr.scale.set(40, 1, 90); gr.position.set(1.08, 20, 0); world.wall.add(gr);
@@ -186,11 +190,70 @@ window.boot = async S => {
     [-13, 13].forEach(z => { const ln = new THREE.Mesh(new THREE.BoxGeometry(56, .1, .5), paint); ln.position.set(-38, .05, z); world.sc.add(ln); });
     const stop = new THREE.Mesh(new THREE.BoxGeometry(3, 1.6, 18), matte('#3a3f50', .9)); stop.position.set(-63, .8, 0); world.sc.add(stop);
     const curb = new THREE.Mesh(new THREE.BoxGeometry(6, 2, 90), matte('#1f2330', .95)); curb.position.set(-67, 1, 0); world.sc.add(curb); }
-  world.mid = new THREE.Vector3(-30, 6, 0);
-  world.find = n => { if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
+  }
+  if (preset === 'street') await buildStreet();
+  world.mid = preset === 'street' ? street.mid : new THREE.Vector3(-30, 6, 0);
+  world.find = n => { if (preset === 'street') return street.find(n); if (n === 'car') return car.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 6, 0));
     if (n === 'bumper') return new THREE.Vector3(world.carBox.min.x - .3, 5, 0).add(car.position);
     if (n === 'wall') return new THREE.Vector3(world.wall.position.x + 1, 4, 0); return null; };
 
+
+  // ---- STREET preset: a real street lamp (Poly Haven "Street Lamp 01" by Josh Dean, CC0) on a kerb at dusk
+  async function buildStreet() {
+    const lg = await new Promise((ok, no) => new GLTFLoader().load('models/ph/street_lamp_01/street_lamp_01.gltf', ok, undefined, no));
+    const lamp = lg.scene; let bulbMat = null;
+    lamp.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true;
+      if (/bulb/i.test(o.material.name)) { o.material = o.material.clone(); o.material.emissive = new THREE.Color('#ffd9a0'); o.material.emissiveIntensity = 0; bulbMat = o.material; } });
+    let bb = new THREE.Box3().setFromObject(lamp), sz = bb.getSize(new THREE.Vector3());
+    if (sz.z > sz.y * 1.5) lamp.rotation.x = -Math.PI / 2;          // some exports are z-up
+    lamp.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(lamp); sz = bb.getSize(new THREE.Vector3());
+    const k = 39 / sz.y; lamp.scale.setScalar(k); lamp.updateMatrixWorld(true);       // 3.9 m tall (1 unit = 10 cm)
+    bb = new THREE.Box3().setFromObject(lamp); lamp.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); lamp.updateMatrixWorld(true);
+    world.sc.add(lamp);
+    // where the bulb is: centre of the bulb mesh (fallback: top of the lamp)
+    let bulbPos = null; lamp.traverse(o => { if (o.isMesh && o.material === bulbMat) bulbPos = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); });
+    bb = new THREE.Box3().setFromObject(lamp); if (!bulbPos) bulbPos = new THREE.Vector3(0, bb.max.y - 2, 0);
+    // pavement, kerb and road
+    const pave = new THREE.Mesh(new THREE.BoxGeometry(400, .8, 40), new THREE.MeshStandardMaterial({ color: '#23262f', roughness: .85 })); pave.position.set(0, -.4 + .8, 0); pave.receiveShadow = true; world.sc.add(pave);
+    const kerb = new THREE.Mesh(new THREE.BoxGeometry(400, 1.2, 1.4), matte('#3a3e4b', .8)); kerb.position.set(0, .6, 20.5); kerb.receiveShadow = kerb.castShadow = true; world.sc.add(kerb);
+    [-1, 1].forEach(i => { const ln = new THREE.Mesh(new THREE.BoxGeometry(18, .06, .6), matte('#8f94a3', .9)); ln.position.set(i * 30, .05, 46); world.sc.add(ln); });
+    lamp.position.y += .8; lamp.updateMatrixWorld(true); bulbPos.y += .8;
+    const prop = async (name, size, axis, pos, rotY, drop) => { const g2 = await new Promise((ok, no) => new GLTFLoader().load(`models/ph/${name}/${name}.gltf`, ok, undefined, no));
+      const o = g2.scene; if (drop) o.children.filter(c => drop.test(c.name)).forEach(c => c.removeFromParent()); o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); o.rotation.y = rotY || 0; o.updateMatrixWorld(true);
+      let b2 = new THREE.Box3().setFromObject(o); o.scale.setScalar(size / b2.getSize(new THREE.Vector3())[axis]); o.updateMatrixWorld(true);
+      b2 = new THREE.Box3().setFromObject(o); o.position.set(pos[0] - (b2.min.x + b2.max.x) / 2, pos[1] - b2.min.y, pos[2] - (b2.min.z + b2.max.z) / 2); world.sc.add(o); };
+    await prop('modular_street_seating', 18, 'x', [-26, .8, -6], 0);          // a 1.8 m bench
+    await prop('fire_hydrant', 8, 'y', [22, .8, 12], .6, /aged/);             // a 0.8 m hydrant (the file also holds an aged variant)
+    // the light it makes: a warm spotlight with soft shadows, a faint beam and a pool on the pavement
+    const spot = new THREE.SpotLight('#ffd9a0', 0, 120, .62, .7, 1.2); spot.position.copy(bulbPos); spot.target.position.set(bulbPos.x, 0, bulbPos.z);
+    spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); world.sc.add(spot, spot.target);
+    const beamH = bulbPos.y - .8, beam = new THREE.Mesh(new THREE.ConeGeometry(beamH * .62, beamH, 48, 1, true),
+      new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { k: { value: 0 } },
+        vertexShader: 'varying float vY; void main(){ vY = uv.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+        fragmentShader: 'uniform float k; varying float vY; void main(){ gl_FragColor = vec4(1.,.82,.55, k*.16*pow(vY,1.6)); }' }));
+    beam.position.set(bulbPos.x, .8 + beamH / 2, bulbPos.z); world.sc.add(beam);
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,214,160,1)'); gr.addColorStop(.5, 'rgba(255,200,140,.35)'); gr.addColorStop(1, 'rgba(255,200,140,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 256, 256);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(beamH * 1.5, beamH * 1.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(bulbPos.x, .85, bulbPos.z); world.sc.add(pool);
+    // the light sensor: a small photocell dome on top of the lamp head
+    bb = new THREE.Box3().setFromObject(lamp);
+    const sensorPos = new THREE.Vector3(bulbPos.x, bb.max.y + .6, bulbPos.z);
+    const cell = new THREE.Mesh(new THREE.SphereGeometry(1.1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#cfd3dc', roughness: .15, transmission: .4, thickness: .5 }));
+    cell.position.copy(sensorPos).y -= .6; world.sc.add(cell);
+    street.set = (on, night) => { bulbMat && (bulbMat.emissiveIntensity = 6 * on); spot.intensity = 900 * on; beam.material.uniforms.k.value = on; pool.material.opacity = .85 * on;
+      const sky = new THREE.Color('#2d3150').lerp(new THREE.Color('#05060a'), night); world.sc.background = sky; world.sc.fog.color.copy(sky);
+      world.sc.userData.hemi.intensity = lerp(.55, .12, night); world.sc.userData.key.intensity = lerp(1.2, .12, night); world.sc.userData.key.color.set(night > .5 ? '#9fb0ff' : '#ffffff'); };
+    street.mid = new THREE.Vector3(bulbPos.x, bulbPos.y * .55, bulbPos.z);
+    street.find = n => ({ lamp: new THREE.Vector3(bulbPos.x, bulbPos.y + 1, bulbPos.z), bulb: bulbPos.clone(), sensor: sensorPos.clone(),
+      ground: new THREE.Vector3(bulbPos.x, 1, bulbPos.z), base: new THREE.Vector3(0, 6, 0) })[n] || null;
+  }
+  // photons and electrons on the light sensor (close-up)
+  const eGeo = new THREE.BufferGeometry(), eMax = 60; eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(eMax * 3), 3));
+  const electrons = new THREE.Points(eGeo, new THREE.PointsMaterial({ color: '#8d7dff', size: 7, sizeAttenuation: false, transparent: true, depthWrite: false })); part.sc.add(electrons);
+  const trackBox = () => { const b = new THREE.Box3(); meshes.forEach(({ o, nm }) => { if (/cds|track/i.test(nm)) b.expandByObject(o); }); return b.isEmpty() ? null : b; };
+  const trackTop = (name, fallback) => { const b = trackBox(); return b ? b.max.y : fallback; };
+  const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const scenes = { part, world };
   // ---- cinematic post: depth of field on the camera's target, bloom on lights, vignette + film grain + slight lens fringe
   const PR = S.fast ? 1 : 1.5, composer = new EffectComposer(r); composer.setPixelRatio(PR); composer.setSize(W, H);
@@ -243,6 +306,7 @@ window.boot = async S => {
       const restW = new THREE.Matrix4().multiplyMatrices(par.matrixWorld, w.rest);
       const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationAxis(w.axle, ang)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
       new THREE.Matrix4().copy(par.matrixWorld).invert().multiply(R).multiply(restW).decompose(w.o.position, w.o.quaternion, w.o.scale); });
+    if (street.set) street.set(tween(t, 'lamp', 'world', v => v.on, 0), tween(t, 'sky', 'world', v => v.night, 0));
     const wallY = tween(t, 'wall', 'part', v => v.y, 70); part.wall.position.set(mid.x, wallY, mid.z);
     const wShow = last(t, 'wall', 'part') ? 1 : 0; part.wall.visible = !!wShow;
 
@@ -295,6 +359,18 @@ window.boot = async S => {
           const l = getArc(SC, used++); setPts(l, pts.flatMap(q => [q.x, q.y, q.z])); l.material.color.copy(color); l.material.opacity = clamp(fade * k); l.visible = true; }
       }
     }
+    // light falling on the sensor: photon streaks land on the track; electrons appear on it in proportion to the light
+    const lit = tween(t, 'light', 'part', v => v.level, 0), lc = last(t, 'light', 'part');
+    electrons.visible = false;
+    if (sn === 'part' && lc) { const tr = P(lc.v.on || 'track'), span = lc.v.span ?? 8, nP = Math.round(lit * 14);
+      const surf = trackTop(lc.v.on || 'track', tr.y), fall = span * 2.2, streak = span * .22;     // everything sized to the part, never to the street
+      for (let i = 0; i < nP; i++) { const ph = (t * .9 + rnd(i)) % 1, x = tr.x + (rnd(i + 7) - .5) * span * 1.4, z = tr.z + (rnd(i + 13) - .5) * span * 1.4;
+        const y = surf + (1 - ph) * fall, l = getArc(SC, used++); setPts(l, [x, y + streak, z, x, y, z]); l.material.color.set('#ffe2b0'); l.material.opacity = Math.min(1, ph * 4) * .9 * (ph < .97 ? 1 : 0); l.visible = true; }
+      const nE = Math.round(lit * eMax), pa = eGeo.attributes.position;
+      const tb = trackBox(), cx0 = tb ? (tb.min.x + tb.max.x) / 2 : tr.x, cz0 = tb ? (tb.min.z + tb.max.z) / 2 : tr.z, rad = tb ? Math.min(tb.max.x - tb.min.x, tb.max.z - tb.min.z) * .42 : span * .4;
+      for (let i = 0; i < eMax; i++) { const j = i < nE ? 1 : 0, w = t * 2 + rnd(i) * 6.28, a = rnd(i + 3) * 6.283, r = rad * Math.sqrt(rnd(i + 5));
+        pa.setXYZ(i, cx0 + Math.cos(a) * r + Math.sin(w) * rad * .04, j ? surf + rad * .03 : -999, cz0 + Math.sin(a) * r + Math.cos(w) * rad * .04); }
+      pa.needsUpdate = true; electrons.visible = nE > 0; }
     for (const sc of Object.values(scenes)) sc.pool.forEach((l, i) => l.visible = sc === SC && i < used);
 
     // measuring cone (close-up)
@@ -316,6 +392,33 @@ window.boot = async S => {
     $('#park').style.opacity = pkOn ? easeOut((t - pk.t0) / .5) : 0;
     if (pkOn) { const gap = car.position.x + world.carBox.min.x - (world.wall.position.x + 1), lvl = Math.round(clamp(1 - (gap - 8) / 70) * 5);
       [...$('#park .bars').children].forEach((e, i) => e.classList.toggle('on', i < lvl)); }
+
+    // generic meter: {"meter": {"label": "LIGHT LEVEL", "value": 0..1}}
+    const mt = last(t, 'meter');
+    $('#park').classList.toggle('side', !!(mt && !pkOn));
+    if (mt && mt.v.show !== false && !pkOn) { $('#park').style.opacity = easeOut((t - mt.t0) / .5); $('#park .t').textContent = mt.v.label || '';
+      const lvl = Math.round(clamp(tween(t, 'meter', null, v => v.value, 1)) * 5); [...$('#park .bars').children].forEach((e, i) => e.classList.toggle('on', i < lvl)); }
+    else if (!pkOn) $('#park').style.opacity = 0;
+    // voltage divider diagram: {"circuit": {"show": true, "dark": 0..1}}
+    const ci = last(t, 'circuit'), ciEl = $('#circuit'); let ciDim = 0;
+    if (ci && ci.v.show !== false) { const dk = clamp(tween(t, 'circuit', null, v => v.dark ?? 0, 0)), Wc = W - 128;
+      const zig = (x0, x1, y) => { let d = `M ${x0} ${y}`; const n = 8, w = (x1 - x0) / n; for (let i = 0; i < n; i++) d += ` L ${x0 + w * (i + .5)} ${y + (i % 2 ? 16 : -16)}`; return d + ` L ${x1} ${y}`; };
+      const y = 90, xA = 40, r1a = 110, r1b = 300, node = 420, r2a = 560, r2b = 760, xB = Wc - 40;
+      const ldrTxt = dk > .5 ? 'about 1 MΩ (dark)' : '10–20 kΩ (light)';
+      ciEl.innerHTML = `<svg viewBox="0 0 ${Wc} 230">
+        <text x="${xA}" y="${y - 34}" fill="#7d8396" font-family="JetBrains Mono" font-size="24" text-anchor="middle">5 V</text>
+        <text x="${xB}" y="${y - 34}" fill="#7d8396" font-family="JetBrains Mono" font-size="24" text-anchor="middle">GND</text>
+        <path d="M ${xA} ${y} L ${r1a} ${y} ${zig(r1a, r1b, y).slice(1)} L ${node} ${y}" fill="none" stroke="#f2f3f7" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M ${node} ${y} L ${r2a} ${y} ${zig(r2a, r2b, y).slice(1)} L ${xB} ${y}" fill="none" stroke="#8d7dff" stroke-width="4" stroke-linejoin="round"/>
+        <text x="${(r1a + r1b) / 2}" y="${y + 50}" fill="#c9cdd8" font-family="JetBrains Mono" font-size="24" text-anchor="middle">fixed resistor</text>
+        <text x="${(r2a + r2b) / 2}" y="${y + 50}" fill="#8d7dff" font-weight="700" font-family="JetBrains Mono" font-size="24" text-anchor="middle">LDR: ${ldrTxt}</text>
+        <path d="M ${r2a + 40} ${y - 60} l 22 22 m -10 -2 l 10 2 l -2 -10 M ${r2a + 80} ${y - 64} l 22 22 m -10 -2 l 10 2 l -2 -10" stroke="#ffe2b0" stroke-width="3" fill="none" opacity="${1 - dk}"/>
+        <circle cx="${node}" cy="${y}" r="9" fill="#f2f3f7"/><line x1="${node}" y1="${y}" x2="${node}" y2="${y + 100}" stroke="#f2f3f7" stroke-width="3"/>
+        <text x="${node}" y="${y + 130}" fill="#f2f3f7" font-family="JetBrains Mono" font-size="24" text-anchor="middle">read the middle</text>
+        <rect x="${node + 30}" y="${y - 90}" width="22" height="70" rx="4" fill="none" stroke="#3a3f52" stroke-width="2"/>
+        <rect x="${node + 32}" y="${y - 22 - 66 * (.15 + .85 * dk)}" width="18" height="${66 * (.15 + .85 * dk)}" rx="3" fill="#8d7dff"/></svg>`;
+      ciEl.style.opacity = easeOut((t - ci.t0) / .5); ciDim = .6 * easeOut((t - ci.t0) / .5); }
+    else ciEl.style.opacity = 0;
 
     // tags pinned to points of the current scene
     const live = cmds.filter(c => c.k === 'tag' && c.sc === sn && c.t0 <= t && t < (c.v.until != null ? tl[c.beat].start + c.v.until : tl[c.beat].end + .05));
@@ -364,7 +467,7 @@ window.boot = async S => {
     if (qz) { if (!qe.dataset.on) { qe.innerHTML = `<div class="q">${esc(qz.v.q)}</div><div class="grid">${qz.v.options.map((o, i) => `<div class="o"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></div>`).join('')}</div><div class="cta">${esc(qz.v.cta || 'Drop your answer in the comments')}</div>`; qe.dataset.on = 1; }
       qe.style.opacity = easeOut((t - qz.t0) / .5); $('#dim').style.opacity = .72 * easeOut((t - qz.t0) / .5); [...qe.querySelectorAll('.o')].forEach((e, i) => { const u = easeOut((t - qz.t0 - .3 - i * .35) / .4); e.style.opacity = u; e.style.transform = `translateY(${(1 - u) * 30}px)`; });
       $('#code').style.opacity = 1 - easeOut((t - qz.t0) / .4); }
-    else { qe.style.opacity = 0; $('#dim').style.opacity = 0; $('#code').style.opacity = 1; }
+    else { qe.style.opacity = 0; $('#dim').style.opacity = ciDim; $('#code').style.opacity = 1; }
 
     // captions: 1-3 words at a time, the spoken word in the accent
     const PH = phrases[b] || [], cur = PH.find(p => t < p[p.length - 1].t1 + .05) || PH[PH.length - 1];
