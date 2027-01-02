@@ -110,17 +110,55 @@ def produce_long():
     print("long video ready for review:", spec["id"], yt_id)
 
 
+def merge_queue(mine, theirs):
+    """Combine two versions of queue.json without ever losing a post record or a decision."""
+    out = dict(theirs); out.update({k: v for k, v in mine.items() if k not in ("shorts", "slots_done", "seen", "report_sent")})
+    out["slots_done"] = sorted(set(theirs.get("slots_done", [])) | set(mine.get("slots_done", [])))[-60:]
+    out["seen"] = sorted(set(theirs.get("seen", [])) | set(mine.get("seen", [])))[-300:]
+    out["report_sent"] = max(theirs.get("report_sent", ""), mine.get("report_sent", ""))
+    shorts = dict(theirs.get("shorts", {}))
+    for k, v in mine.get("shorts", {}).items():
+        t = shorts.get(k)
+        if not t: shorts[k] = v; continue
+        m = dict(t); m.update(v)
+        m["posted"] = {**t.get("posted", {}), **v.get("posted", {})}
+        later = v if v.get("decided", "") >= t.get("decided", "") else t
+        m["status"] = "posted" if "posted" in (t["status"], v["status"]) else later["status"]
+        m["decided"] = later.get("decided", m.get("decided"))
+        r = {}
+        for p in set(t.get("retries", {})) | set(v.get("retries", {})):
+            a, b = t.get("retries", {}).get(p, {}), v.get("retries", {}).get(p, {})
+            r[p] = a if a.get("n", 0) >= b.get("n", 0) else b
+        if r: m["retries"] = r
+        shorts[k] = m
+    out["shorts"] = shorts
+    return out
+
+
 def push_state(msg="tick: review state"):
-    """Commit and push state from inside the long tick loop, so decisions land in the repo right away."""
+    """Save state to the repo. Never rebases: it merges our queue.json into the latest one field by field, so a post
+    record can't be lost to a conflict. Returns True only when the push is confirmed."""
     import subprocess
-    if not os.environ.get("CI"): return
+    if not os.environ.get("CI"): return True
     sh = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True)
-    sh("add", "state")
-    if sh("diff", "--cached", "--quiet").returncode == 0: return
-    sh("-c", "user.name=WiredMindLabs", "-c", "user.email=376109463+WiredMindLabs@users.noreply.github.com", "commit", "-qm", msg)
-    for _ in range(5):
-        if sh("pull", "-q", "--rebase").returncode == 0 and sh("push", "-q").returncode == 0: return
+    sh("rebase", "--abort")
+    xtok = HERE / "state" / "x_token.enc"
+    for _ in range(6):
+        mine = json.loads((HERE / "state" / "queue.json").read_text(encoding="utf-8"))
+        xbytes = xtok.read_bytes() if xtok.exists() else None
+        if sh("fetch", "-q", "origin", "main").returncode != 0: time.sleep(5); continue
+        r = sh("show", "origin/main:state/queue.json")
+        merged = merge_queue(mine, json.loads(r.stdout)) if r.returncode == 0 else mine
+        sh("reset", "-q", "--hard", "origin/main")
+        review.save(merged)
+        if xbytes is not None: xtok.write_bytes(xbytes)
+        sh("add", "-A", "state")
+        if sh("diff", "--cached", "--quiet").returncode == 0: return True
+        sh("-c", "user.name=WiredMindLabs", "-c", "user.email=376109463+WiredMindLabs@users.noreply.github.com", "commit", "-qm", msg)
+        if sh("push", "-q", "origin", "HEAD:main").returncode == 0: return True
         time.sleep(5)
+    print("push_state: could not save state")
+    return False
 
 
 def tick(minutes=None):
@@ -158,10 +196,12 @@ def slot_check():
         key = f"{today} {slot}"
         start = now.replace(hour=h, minute=m, second=0, microsecond=0)
         if start <= now < start + timedelta(minutes=90) and key not in done:      # a missed slot is skipped, never posted late
-            if any(s["status"] == "approved" for s in q["shorts"].values()):
+            if any(s["status"] == "approved" and not s.get("posted") for s in q["shorts"].values()):
                 done.append(key); review.save(q)
+                if not push_state():            # the slot claim must be in the repo before anything is posted
+                    print("slot", key, "not claimed: state could not be saved; not posting"); return
                 import publish; publish.run(1)
-                q = review.load(); q["slots_done"] = done[-60:]; review.save(q)
+                push_state()
             break
 
 

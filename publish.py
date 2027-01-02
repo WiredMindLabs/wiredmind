@@ -158,6 +158,30 @@ def x(s, mp4):
     return f"https://x.com/wiredmindlabs/status/{post['data']['id']}"
 
 
+def existing(p, s):
+    """Safety net against double posts: look on the platform itself for a post with this short's title.
+    Returns its URL if it is already there (whatever our records say), else None."""
+    title = s["title"][:100]; bare = s["title"].replace(" #shorts", "").strip()
+    if p == "youtube":
+        yt = _yt()
+        up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        for i in yt.playlistItems().list(part="snippet,contentDetails", playlistId=up, maxResults=50).execute().get("items", []):
+            if i["snippet"]["title"].strip() == title.strip(): return f"https://youtube.com/shorts/{i['contentDetails']['videoId']}"
+    if p == "instagram":
+        r = requests.get(f"https://graph.facebook.com/v21.0/{env('IG_USER_ID')}/media", params={"fields": "caption,permalink", "limit": 50, "access_token": env("IG_TOKEN")}, timeout=60).json()
+        if "error" in r: raise RuntimeError(f"ig list: {r['error']}")
+        for m in r.get("data", []):
+            if (m.get("caption") or "").startswith(bare): return m["permalink"]
+    return None
+
+
+def post_once(p, s, mp4):
+    """Upload to one platform unless the post is already there."""
+    url = existing(p, s)
+    if url: return url
+    return {"youtube": youtube, "instagram": instagram, "x": x}[p](s, mp4)
+
+
 def run(limit=1):
     q = review.load()
     # a short that already went out on at least one platform has had its slot; failed platforms are retried by hand, never at the cost of the next short
@@ -177,7 +201,7 @@ def run(limit=1):
         for p in PLATFORMS:
             if p in s["posted"]: continue
             try:
-                s["posted"][p] = {"url": {"youtube": youtube, "instagram": instagram, "x": x}[p](s, tmp), "at": datetime.now(timezone.utc).isoformat()}
+                s["posted"][p] = {"url": post_once(p, s, tmp), "at": datetime.now(timezone.utc).isoformat()}
                 done.append(f"{p}: {s['posted'][p]['url']}")
             except Exception as e:
                 s.setdefault("errors", {})[p] = str(e)[:500]; done.append(f"{p}: FAILED {str(e)[:200]}")
@@ -203,7 +227,7 @@ def retry_missing():
         for p in missing:
             t = tries.setdefault(p, {"n": 0}); t["n"] += 1; t["at"] = now.isoformat()
             try:
-                s["posted"][p] = {"url": {"youtube": youtube, "instagram": instagram, "x": x}[p](s, tmp), "at": now.isoformat()}
+                s["posted"][p] = {"url": post_once(p, s, tmp), "at": now.isoformat()}
                 review.tell(f"📤 <b>{s['title']}</b> (late)\n{p}: {s['posted'][p]['url']}")
             except Exception as e:
                 s.setdefault("errors", {})[p] = str(e)[:500]

@@ -214,7 +214,7 @@
   },
   "0007-lolin-d1-mini": {
    "id": "0007-lolin-d1-mini",
-   "status": "approved",
+   "status": "posted",
    "title": "The LOLIN D1 Mini GPIO 15 Trap #shorts",
    "description": "GPIO 15 on the LOLIN D1 mini must be pulled low at boot.\nLearn how to avoid this common boot failure.",
    "hashtags": [
@@ -267,7 +267,7 @@
   },
   "0008-ldr-gl5528": {
    "id": "0008-ldr-gl5528",
-   "status": "approved",
+   "status": "posted",
    "title": "How Photoresistors Detect Light #shorts",
    "description": "Discover how street lights sense the darkness using light dependent resistors. Simple electronics explained.",
    "hashtags": [
@@ -335,7 +335,7 @@
   },
   "2701011940-1-hc-sr501": {
    "id": "2701011940-1-hc-sr501",
-   "status": "approved",
+   "status": "posted",
    "title": "How HC-SR501 PIR Motion Sensors Work #shorts",
    "description": "Learn how PIR motion sensors detect body heat and trigger outputs.\nExplore HC-SR501 specs and key timing behaviors.",
    "hashtags": [
@@ -373,7 +373,16 @@
    "music": "Electro Softie.mp3",
    "duration": 31.28,
    "created": "2027-01-01T14:26:33.852930+00:00",
-   "posted": {},
+   "posted": {
+    "youtube": {
+     "url": "https://youtube.com/shorts/uQ0Lt-VYXNA",
+     "at": "2027-01-02T09:01:02+00:00"
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhsAYRJgzEu/",
+     "at": "2027-01-02T09:01:01+00:00"
+    }
+   },
    "msg_id": 17,
    "file_id": "BAACAgUAAxkDAAMRaze3nSuddXSOh-Ty1Q_MYGn6HLsAAikkAALMQLlVlPjYikVIqCk9BA",
    "replaces": "0004-hc-sr501",
@@ -545,7 +554,10 @@
  "slots_done": [
   "2027-01-01 20:30",
   "2027-01-01 22:00",
-  "2027-01-02 08:00"
+  "2027-01-02 07:30",
+  "2027-01-02 08:00",
+  "2027-01-02 11:00",
+  "2027-01-02 14:30"
  ],
  "seen": [
   413605620,

@@ -47,7 +47,7 @@ jobs:
       - name: Save state
         if: always()
         run: |
-          git config user.name WiredMindLabs
-          git config user.email 376109463+WiredMindLabs@users.noreply.github.com
-          git add state
-          git diff --cached --quiet || (git commit -qm "tick: review state" && git pull -q --rebase && git push -q)
+          python - <<'PY'
+          import run, sys
+          sys.exit(0 if run.push_state() else 1)
+          PY
