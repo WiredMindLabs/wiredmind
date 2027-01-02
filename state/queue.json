@@ -730,7 +730,7 @@
   },
   "2701021429-6-hc-sr04": {
    "id": "2701021429-6-hc-sr04",
-   "status": "pending",
+   "status": "rejected",
    "title": "HC-SR04 ECHO Pin 5 V Warning #shorts",
    "description": "The HC-SR04 ECHO pin outputs 5 V.\nLearn how to use a voltage divider with 3.3 V boards.",
    "hashtags": [
@@ -761,7 +761,7 @@
    "posted": {},
    "msg_id": 31,
    "file_id": "BAACAgUAAxkDAAMfazi_alJw7XRtvC0_XtIt3B6TRdwAAqktAALXGclV5IvLS_2GXdA9BA",
-   "decided": null
+   "decided": "2027-01-02T09:39:09.138754+00:00"
   },
   "2701021429-7-cmi-1295-0585t": {
    "id": "2701021429-7-cmi-1295-0585t",
@@ -909,7 +909,8 @@
   413605633,
   413605634,
   413605635,
-  413605636
+  413605636,
+  413605637
  ],
  "report_sent": "2027-01-02"
 }
