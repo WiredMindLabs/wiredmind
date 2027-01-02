@@ -8,7 +8,7 @@ on:
       chunks: {description: "parallel machines", default: "8"}
       replaces: {description: "queue id of the short this remakes (optional)", default: ""}
 permissions: {contents: write}
-concurrency: {group: flagship, cancel-in-progress: false}
+concurrency: {group: "flagship-${{ github.event.inputs.file }}", cancel-in-progress: false}    # one queue per script: different flagships render side by side
 env:
   IOTV_REPO: ${{ github.workspace }}/iotv
 jobs:
