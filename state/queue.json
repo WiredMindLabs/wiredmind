@@ -1344,7 +1344,7 @@
   },
   "2701022025-hc-sr04-flag": {
    "id": "2701022025-hc-sr04-flag",
-   "status": "redo",
+   "status": "replaced",
    "title": "How Does a Parking Sensor Know the Wall Is There? #shorts",
    "description": "From the car bumper down to the chip: how an ultrasonic sensor times an echo.\nQuick test at the end: what would you answer?\nCar model: \"Car Concept\", Khronos glTF Sample Assets (CC BY 4.0), based on a CC0 model by Unity Fan.",
    "hashtags": [
@@ -1391,6 +1391,30 @@
    "file_id": "BAACAgUAAxkDAAM_azkcrQ6DBrs6vkvX59Ucv41JmpMAApguAALXGclVZu3tAvlQGRQ9BA",
    "decided": "2027-01-02T16:00:07.550449+00:00",
    "notes": "Bro again the same mistake tyres are weird as heck and rotating weirdly and car is going towards wall in forward direction not reversing towards it, if u can't use this then change car else learn how to correct it"
+  },
+  "2701022103-hc-sr04-flag": {
+   "id": "2701022103-hc-sr04-flag",
+   "status": "pending",
+   "title": "How Does a Parking Sensor Know the Wall Is There? #shorts",
+   "description": "From the car bumper down to the chip: how an ultrasonic sensor times an echo.\nQuick test at the end: what would you answer?\nCar model: \"Car Concept\", Khronos glTF Sample Assets (CC BY 4.0), based on a CC0 model by Unity Fan.",
+   "hashtags": [
+    "engineering",
+    "electronics",
+    "howitworks",
+    "cars",
+    "sensors",
+    "physics"
+   ],
+   "format": "how it works",
+   "topic": "studio:hc-sr04:parking-v2",
+   "facts": [],
+   "music": "Electro Chill C.mp3",
+   "duration": 61.78,
+   "created": "2027-01-02T16:07:10.165258+00:00",
+   "posted": {},
+   "msg_id": 67,
+   "file_id": "BAACAgUAAxkDAANDazkgsWDQXNXlcC-o_S_i-5n5GVIAApwuAALXGclV4nnL9CC9bqw9BA",
+   "replaces": "2701022025-hc-sr04-flag"
   }
  },
  "slots_done": [
