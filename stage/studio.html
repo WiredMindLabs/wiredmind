@@ -277,17 +277,20 @@ window.boot = async S => {
   const reedG = new THREE.Group(); part.sc.add(reedG); reedG.position.set(0, -140, 0); reedG.visible = false;
   const glass = new THREE.Mesh(new THREE.CapsuleGeometry(3.2, 26, 8, 32), new THREE.MeshPhysicalMaterial({ color: '#dfe6ff', roughness: .05, transmission: .9, thickness: .6, transparent: true, opacity: .35 }));
   glass.rotation.z = Math.PI / 2; reedG.add(glass);
-  const reedMat = matte('#c7cad2', .3, .85);
+  const reedMat = matte('#c7cad2', .3, .85); reedMat.emissive = new THREE.Color('#8d7dff'); reedMat.emissiveIntensity = 0;
   const reedA = new THREE.Group(), reedB = new THREE.Group(); reedG.add(reedA, reedB);
   const mkReed = (grp, sgn) => { const lead = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 14, 12), reedMat); lead.rotation.z = Math.PI / 2; lead.position.x = sgn * 22; reedG.add(lead);
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(12, .5, 1.6), reedMat); blade.position.x = -sgn * 6; grp.add(blade); grp.position.set(sgn * 14, sgn * .9, 0); };
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(16, .5, 1.6), reedMat); blade.position.x = -sgn * 8; grp.add(blade); grp.position.set(sgn * 14, sgn * .9, 0); };   // tips overlap by 4 with a small gap, like a real reed switch
   mkReed(reedA, -1); mkReed(reedB, 1);
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(.9, 20, 12), new THREE.MeshBasicMaterial({ color: '#b9adff', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  reedG.add(spark);                                   // the contact point glows while the reeds touch
   const magnet = new THREE.Group(); reedG.add(magnet);
   const mN = new THREE.Mesh(new THREE.BoxGeometry(8, 3, 3), new THREE.MeshStandardMaterial({ color: '#8d7dff', roughness: .5 })), mS = new THREE.Mesh(new THREE.BoxGeometry(8, 3, 3), matte('#d4d7de', .5, .2));
   mN.position.x = -4; mS.position.x = 4; magnet.add(mN, mS);
   const fieldLines = [0, 1, 2].map(() => { const l = mkLine(part.sc, [new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], AC, 2, true); part.sc.remove(l); reedG.add(l); return l; });
   part.reedSet = (m, show) => { reedG.visible = show; const k = clamp((m - .55) / .3);        // the reeds snap together once the field is strong enough
-    magnet.position.set(0, 34 - 24 * m, 0); reedA.rotation.z = -.066 * k; reedB.rotation.z = -.066 * k;
+    magnet.position.set(0, 34 - 24 * m, 0); reedA.rotation.z = .041 * k; reedB.rotation.z = .041 * k;      // both tips bend toward each other and touch
+    const on = k > .97 ? 1 : 0; reedMat.emissiveIntensity = .7 * on; spark.material.opacity = on * (.75 + .25 * Math.sin(m * 40)); spark.position.set(0, 0, 0);
     fieldLines.forEach((l, i) => { const r = 6 + i * 3.5, pts = []; for (let j = 0; j <= 24; j++) { const a = Math.PI * j / 24; pts.push(-Math.cos(a) * (r + 2), magnet.position.y - Math.sin(a) * r * .8, 0); } setPts(l, pts); l.material.opacity = m * .9; }); };
   // photons and electrons on the light sensor (close-up)
   const eGeo = new THREE.BufferGeometry(), eMax = 60; eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(eMax * 3), 3));

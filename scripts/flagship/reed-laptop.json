@@ -175,10 +175,14 @@
    "do": [
     {
      "cam": {
-      "target": "reedcap",
-      "dist": 70,
+      "target": [
+       0,
+       -140,
+       0
+      ],
+      "dist": 52,
       "az": 0,
-      "el": 6
+      "el": 3
      },
      "dur": 2
     },
@@ -199,12 +203,12 @@
      "cam": {
       "target": [
        0,
-       -128,
+       -131,
        0
       ],
-      "dist": 120,
-      "az": 6,
-      "el": 8
+      "dist": 80,
+      "az": 0,
+      "el": 2
      },
      "dur": 1.6
     },
@@ -229,6 +233,19 @@
    "show": "Take it away, and their spring force pulls them apart again.",
    "scene": "part",
    "do": [
+    {
+     "cam": {
+      "target": [
+       0,
+       -131,
+       0
+      ],
+      "dist": 80,
+      "az": 0,
+      "el": 2
+     },
+     "dur": 0.6
+    },
     {
      "at": 0.3,
      "reed": {
