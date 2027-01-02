@@ -518,7 +518,7 @@
   },
   "2701012003-2-hc-sr04": {
    "id": "2701012003-2-hc-sr04",
-   "status": "approved",
+   "status": "posted",
    "title": "How does your car know the wall is there? #shorts",
    "description": "See how ultrasonic distance sensors work.\nLearn the basics of the HC-SR04.",
    "hashtags": [
@@ -555,7 +555,16 @@
    "music": "Electro Chill A.mp3",
    "duration": 25.09,
    "created": "2027-01-01T14:42:29.817302+00:00",
-   "posted": {},
+   "posted": {
+    "youtube": {
+     "url": "https://youtube.com/shorts/lCYBfVQ-KAM",
+     "at": "2027-01-02T13:00:19.259650+00:00"
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/Dhsb0j_Ob_p/",
+     "at": "2027-01-02T13:00:56.529647+00:00"
+    }
+   },
    "msg_id": 19,
    "file_id": "BAACAgUAAxkDAAMTaze7WaXHbPc3p8IaY-EkDDYEJZgAAjwkAALMQLlVJ8EXixGdzeE9BA",
    "decided": "2027-01-02T07:12:50.528717+00:00"
