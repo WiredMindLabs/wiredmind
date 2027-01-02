@@ -1,0 +1,945 @@
+{
+ "title": "How Engineers Keep Voyager Working",
+ "description": "A computer fault fixed with a 45-hour round trip, nuclear batteries, a 3.7 m dish and a golden record.\nThe engineering that keeps the Voyager probes going.",
+ "hashtags": [
+  "voyager",
+  "nasa",
+  "space",
+  "engineering",
+  "spacecraft",
+  "science"
+ ],
+ "beats": [
+  {
+   "say": "In 2024, engineers fixed a failing memory chip on Voyager, and every test took 45 hours to answer.",
+   "show": "In 2024, engineers fixed a failing memory chip on Voyager, and every test took 45 hours to answer.",
+   "do": [
+    {
+     "env": "space"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.2,
+      "az": 20,
+      "el": 10
+     }
+    }
+   ],
+   "end": false,
+   "head": "Fixing <em>Voyager</em>",
+   "cards": [
+    {
+     "k": "Round trip",
+     "v": "45 hours",
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "say": "This is how the Voyager probes are powered, how they talk to Earth, and how engineers keep them working.",
+   "show": "This is how the Voyager probes are powered, how they talk to Earth, and how engineers keep them working.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.6,
+      "az": 60,
+      "el": 15
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Voyager is two identical interstellar probes, Voyager 1 and Voyager 2, each carrying the same systems.",
+   "show": "Voyager is two identical interstellar probes, Voyager 1 and Voyager 2, each carrying the same systems.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.4,
+      "az": 100,
+      "el": 8
+     }
+    }
+   ],
+   "end": false,
+   "head": "The <em>Bad</em> Chip",
+   "chapter": {
+    "n": "Chapter 1",
+    "title": "The Bad Chip"
+   }
+  },
+  {
+   "say": "Inside each one are three different computer types, two of each kind, sometimes used for redundancy.",
+   "show": "Inside each one are three different computer types, two of each kind, sometimes used for redundancy.",
+   "do": [
+    {
+     "explode": 0.35
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 140,
+      "el": 14
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Computer types",
+     "v": "three",
+     "tone": ""
+    },
+    {
+     "k": "Of each kind",
+     "v": "two",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "Two of each kind means that when one fails, there is another to take over some of the work.",
+   "show": "Two of each kind means that when one fails, there is another to take over some of the work.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 155,
+      "el": 10
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "They are custom-built, from CMOS and TTL circuits, mostly from the Texas Instruments 7400 series.",
+   "show": "They are custom-built, from CMOS and TTL circuits, mostly from the Texas Instruments 7400 series.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 170,
+      "el": 20
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Chips",
+     "v": "7400 series",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "You may have read online that Voyager is run by an RCA 1802 microprocessor.",
+   "show": "You may have read online that Voyager is run by an RCA 1802 microprocessor.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 185,
+      "el": 12
+     }
+    }
+   ],
+   "end": false,
+   "head": "A <em>myth</em>"
+  },
+  {
+   "say": "That claim is not supported by the primary design documents. Its guidance computers are custom-built, and identical on both craft.",
+   "show": "That claim is not supported by the primary design documents. Its guidance computers are custom-built, and identical on both craft.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 195,
+      "el": 16
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Then one of them developed a fault, and finding it took months of experiments.",
+   "show": "Then one of them developed a fault, and finding it took months of experiments.",
+   "do": [
+    {
+     "explode": 0
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 200,
+      "el": 10
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Every command and every reply needed a round trip of 45 hours.",
+   "show": "Every command and every reply needed a round trip of 45 hours.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.6,
+      "az": 230,
+      "el": 6
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Round trip",
+     "v": "45 hours",
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "say": "The cause was finally traced to one bad memory chip.",
+   "show": "The cause was finally traced to one bad memory chip.",
+   "do": [
+    {
+     "ghost": "slice1"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.0,
+      "az": 250,
+      "el": 18
+     }
+    }
+   ],
+   "end": false,
+   "head": "One bad <em>chip</em>"
+  },
+  {
+   "say": "The fix was new software, written to work around the bad memory block.",
+   "show": "The fix was new software, written to work around the bad memory block.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 280,
+      "el": 12
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Engineering data came back on 20 April 2024.",
+   "show": "Engineering data came back on 20 April 2024.",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.5,
+      "az": 320,
+      "el": 10
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Data back",
+     "v": "20 April 2024",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "say": "So where does the power for those computers come from?",
+   "show": "So where does the power for those computers come from?",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.8,
+      "az": 0,
+      "el": 20
+     }
+    }
+   ],
+   "end": false,
+   "head": "Nuclear <em>Power</em>",
+   "chapter": {
+    "n": "Chapter 2",
+    "title": "Nuclear Batteries"
+   }
+  },
+  {
+   "say": "Three radioisotope thermoelectric generators, called RTGs.",
+   "show": "Three radioisotope thermoelectric generators, called RTGs.",
+   "do": [
+    {
+     "ghost": "slice0"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 40,
+      "el": 8
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Generators",
+     "v": "three RTGs",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "They run on plutonium-238, a different isotope from the plutonium-239 used in nuclear weapons.",
+   "show": "They run on plutonium-238, a different isotope from the plutonium-239 used in nuclear weapons.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.0,
+      "az": 70,
+      "el": 12
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Fuel",
+     "v": "Pu-238",
+     "tone": "ok"
+    },
+    {
+     "k": "Not",
+     "v": "Pu-239",
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "say": "At launch, they gave about 470 watts at 30 volts.",
+   "show": "At launch, they gave about 470 W at 30 V.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 100,
+      "el": 16
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Power",
+     "v": "470 W",
+     "tone": "ok"
+    },
+    {
+     "k": "Voltage",
+     "v": "30 V",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "Thermocouples turn the heat from the plutonium into electricity.",
+   "show": "Thermocouples turn the heat from the plutonium into electricity.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.0,
+      "az": 130,
+      "el": 10
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "But plutonium-238 has a half-life of 87.74 years.",
+   "show": "But plutonium-238 has a half-life of 87.74 years.",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.5,
+      "az": 160,
+      "el": 14
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Half-life",
+     "v": "87.74 years",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "So the power output drops by about 0.79 percent every year.",
+   "show": "So the power output drops by about 0.79% every year.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.6,
+      "az": 190,
+      "el": 10
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Lost per year",
+     "v": "0.79%",
+     "tone": "bad"
+    }
+   ]
+  },
+  {
+   "say": "And the thermocouples wear down too, so the real power falls below even that.",
+   "show": "And the thermocouples wear down too, so the real power falls below even that.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.7,
+      "az": 220,
+      "el": 8
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "All long-range talking between Earth and the Voyagers goes through a 3.7 meter high-gain antenna.",
+   "show": "All long-range talking between Earth and the Voyagers goes through a 3.7 m high-gain antenna.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.4,
+      "az": 260,
+      "el": 25
+     }
+    }
+   ],
+   "end": false,
+   "head": "Calling <em>Home</em>",
+   "cards": [
+    {
+     "k": "Dish",
+     "v": "3.7 m",
+     "tone": ""
+    }
+   ],
+   "chapter": {
+    "n": "Chapter 3",
+    "title": "Calling Home"
+   }
+  },
+  {
+   "say": "That is 12 feet across, on a spacecraft built around it.",
+   "show": "That is 12 ft across, on a spacecraft built around it.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 275,
+      "el": 28
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Diameter",
+     "v": "12 ft",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "Its beam is narrow: 0.5 degrees wide on X-band, and 2.3 degrees on S-band.",
+   "show": "Its beam is narrow: 0.5° wide on X-band, and 2.3° on S-band.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 290,
+      "el": 30
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "X-band",
+     "v": "0.5°",
+     "tone": ""
+    },
+    {
+     "k": "S-band",
+     "v": "2.3°",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "To keep it pointed at Earth, each probe uses a three-axis guidance system, fed by gyroscopes and accelerometers.",
+   "show": "To keep it pointed at Earth, each probe uses a three-axis guidance system, fed by gyroscopes and accelerometers.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 320,
+      "el": 15
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The same system aims the science instruments at their targets.",
+   "show": "The same system aims the science instruments at their targets.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 350,
+      "el": 10
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Back on Earth, engineers found a way to get a more powerful signal.",
+   "show": "Back on Earth, engineers found a way to get a more powerful signal.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.0,
+      "az": 20,
+      "el": 5
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Between 1986 and 1989, they combined the signals from several ground dishes into one, like an antenna array.",
+   "show": "Between 1986 and 1989, they combined the signals from several ground dishes into one, like an antenna array.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.8,
+      "az": 50,
+      "el": 12
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Years",
+     "v": "1986 to 1989",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "say": "This was done at Goldstone in California, Canberra in Australia, and Madrid in Spain.",
+   "show": "This was done at Goldstone in California, Canberra in Australia, and Madrid in Spain.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.6,
+      "az": 80,
+      "el": 18
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Both Voyagers also carry a message.",
+   "show": "Both Voyagers also carry a message.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 110,
+      "el": 10
+     }
+    }
+   ],
+   "end": false,
+   "head": "The Golden <em>Record</em>",
+   "chapter": {
+    "n": "Chapter 4",
+    "title": "The Golden Record"
+   }
+  },
+  {
+   "say": "A 12-inch golden phonograph record.",
+   "show": "A 12-inch golden phonograph record.",
+   "do": [
+    {
+     "ghost": "slice2"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.0,
+      "az": 140,
+      "el": 20
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Record",
+     "v": "12 in",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "say": "It holds pictures and sounds of Earth.",
+   "show": "It holds pictures and sounds of Earth.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 170,
+      "el": 14
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Pictures, sounds, and directions for playing it, all on one disc.",
+   "show": "Pictures, sounds, and directions for playing it, all on one disc.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 185,
+      "el": 12
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Its cover shows, in symbols, how to play it, along with data on where Earth is.",
+   "show": "Its cover shows, in symbols, how to play it, along with data on where Earth is.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.0,
+      "az": 200,
+      "el": 10
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "It is meant as a time capsule, and a message to any civilization, alien or far-future human, that finds a Voyager.",
+   "show": "It is meant as a time capsule, and a message to any civilization, alien or far-future human, that finds a Voyager.",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.0,
+      "az": 230,
+      "el": 8
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "For pictures, each Voyager carries two television-type cameras.",
+   "show": "For pictures, each Voyager carries two television-type cameras.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 260,
+      "el": 15
+     }
+    }
+   ],
+   "end": false,
+   "head": "Eyes and <em>Memory</em>",
+   "chapter": {
+    "n": "Chapter 5",
+    "title": "Eyes and Memory"
+   }
+  },
+  {
+   "say": "One is wide-angle, with a 200 millimeter lens. The other is narrow-angle, with a 1,500 millimeter lens for more detail.",
+   "show": "One is wide-angle, with a 200 mm lens. The other is narrow-angle, with a 1,500 mm lens for more detail.",
+   "do": [
+    {
+     "explode": 0.3
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 290,
+      "el": 12
+     }
+    }
+   ],
+   "end": false,
+   "cards": [
+    {
+     "k": "Wide",
+     "v": "200 mm",
+     "tone": ""
+    },
+    {
+     "k": "Narrow",
+     "v": "1,500 mm",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "say": "The wide camera works at f/3, and the narrow one at f/8.5, in front of their vidicon tubes.",
+   "show": "The wide camera works at f/3, and the narrow one at f/8.5, in front of their vidicon tubes.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 305,
+      "el": 14
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Each camera has eight filters on a wheel that can be turned by command.",
+   "show": "Each camera has eight filters on a wheel that can be turned by command.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 320,
+      "el": 18
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "The smaller instruments and the cameras sit on a movable platform.",
+   "show": "The smaller instruments and the cameras sit on a movable platform.",
+   "do": [
+    {
+     "explode": 0
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 350,
+      "el": 22
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "That scan platform holds an infrared spectrometer, an ultraviolet spectrometer, the two cameras, and a photopolarimeter.",
+   "show": "That scan platform holds an infrared spectrometer, an ultraviolet spectrometer, the two cameras, and a photopolarimeter.",
+   "do": [
+    {
+     "ghost": "slice1"
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.1,
+      "az": 5,
+      "el": 20
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Pointing the platform aims all of them together.",
+   "show": "Pointing the platform aims all of them together.",
+   "do": [
+    {
+     "ghost": null
+    },
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.2,
+      "az": 15,
+      "el": 14
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "And data is stored on a single eight-track digital tape recorder.",
+   "show": "And data is stored on a single eight-track digital tape recorder.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.3,
+      "az": 20,
+      "el": 10
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "It records high-rate plasma wave data, which is played back every six months.",
+   "show": "It records high-rate plasma wave data, which is played back every six months.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 1.5,
+      "az": 50,
+      "el": 8
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "A patched memory chip, fading plutonium, a 0.5 degree beam, and a tape recorder. That is how Voyager keeps working.",
+   "show": "A patched memory chip, fading plutonium, a 0.5° beam, and a tape recorder. That is how Voyager keeps working.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.3,
+      "az": 80,
+      "el": 12
+     }
+    }
+   ],
+   "end": false
+  },
+  {
+   "say": "Which Voyager fix impressed you most? Tell me in the comments, and follow for more engineering stories.",
+   "show": "Which Voyager fix impressed you most? Tell me in the comments, and follow for more engineering stories.",
+   "do": [
+    {
+     "cam": {
+      "target": "all",
+      "dist": 2.0,
+      "az": 110,
+      "el": 10
+     }
+    }
+   ],
+   "end": true
+  }
+ ],
+ "format": "deep dive",
+ "part": "voyager",
+ "topic": "eng:voyager:long",
+ "source": "Wikipedia: Voyager program · NASA 3D model",
+ "facts": [
+  {
+   "text": "The Flight Data Subsystem (FDS) and a single eight-track digital tape recorder (DTR) provide the data handling functions.",
+   "source": "Wikipedia: Voyager program · NASA 3D model"
+  },
+  {
+   "text": "The DTR is used to record high-rate Plasma Wave Subsystem (PWS) data, which is played back every six months.",
+   "source": "Wikipedia: Voyager program · NASA 3D model"
+  },
+  {
+   "text": "The Imaging Science Subsystem consists of two television-type cameras, each with eight filters in a commandable filter wheel mounted in front of the vidicons.",
+   "source": "Wikipedia: Voyager program · NASA 3D model"
+  },
+  {
+   "text": "One has a low resolution 200 mm (7.9 in) focal length wide-angle lens with an aperture of f/3 (the wide-angle camera), while the other uses a higher resolution 1,500 mm (59 in) narrow-angle f/8.5 lens (the narrow-angle camera).",
+   "source": "Wikipedia: Voyager program · NASA 3D model"
+  },
+  {
+   "text": "The identical Voyager spacecraft use three-axis-stabilized guidance systems that use gyroscopic and accelerometer inputs to their attitude control computers to point their high-gain antennas towards the Earth and their scientific instruments towards their targets",
+   "source": "Wikipedia: Voyager program · NASA 3D model"
+  },
+  {
+   "text": "The custom-built AACS systems on both craft are identical. It has been erroneously reported on the Internet that the Voyager space probes were controlled by a version of the RCA 1802 (RCA CDP1802 \"COSMAC\" microprocessor), but such claims are not supported by the primary design documents.",
+   "source": "Wikipedia: Voyager program · NASA 3D model"
+  }
+ ],
+ "voice": "af_heart",
+ "speed": 1.08,
+ "kind": "eng",
+ "model": "voyager",
+ "aspect": "16:9",
+ "long": true,
+ "id": "2701021549-voyager-long"
+}
