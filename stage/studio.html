@@ -270,6 +270,12 @@ window.boot = async S => {
       const go = plane.p.clone().sub(src).dot(dir), color = v.color === 'bad' ? BAD : v.color === 'ac' ? AC : INK;
       // physics: the echo travels as if it came from the transmitter's mirror image behind the surface
       const img = src.clone().addScaledVector(dir, 2 * go), reach = dst ? img.distanceTo(dst) : go;
+      // aim along the real path: up to the bounce point on the surface between transmitter and receiver, then down to the receiver
+      const midP = dst ? src.clone().add(dst).multiplyScalar(.5) : src.clone(), hitP = midP.clone().addScaledVector(dir, plane.p.clone().sub(midP).dot(dir));
+      const axO = hitP.clone().sub(src).normalize(), goM = src.distanceTo(hitP);
+      const axR = dst ? dst.clone().sub(img).normalize() : dir.clone().negate();
+      const sideOf = ax => { const sd = new THREE.Vector3().crossVectors(ax, fwd); return sd.lengthSq() > 1e-6 ? sd.normalize() : side; };
+      const sideO = sideOf(axO), sideR = sideOf(axR);
       let speed = v.speed ?? 42;
       if (v.arrive && dst) { const mm = /^b(\d+)([+-][\d.]+)?$/.exec(v.arrive), ta = tl[+mm[1]].start + parseFloat(mm[2] || 0);
         speed = reach / Math.max(.3, ta - c.t0); }
@@ -280,11 +286,11 @@ window.boot = async S => {
       for (let i = 0; i < n; i++) {
         const age = t - c.t0 - i * gap; if (age < 0) continue;
         const sDist = age * speed; if (sDist > (dst ? reach + 2 : go)) continue;
-        const fade = dst && sDist > go ? .85 - .45 * (sDist - go) / Math.max(reach - go, 1) : 1 - .25 * sDist / Math.max(go, 1);
+        const fade = dst && sDist > goM ? .85 - .45 * (sDist - goM) / Math.max(reach - goM, 1) : 1 - .25 * sDist / Math.max(goM, 1);
         // outgoing front (clipped at the surface); once its middle has bounced, its leftover edges fade out within a few units
-        const outK = sDist <= go ? 1 : clamp(1 - (sDist - go) / 3);
-        const parts = outK > 0 ? runs(arc(src, dir, side, Math.max(.4, sDist), half, 60)).map(p => [p, outK]) : [];
-        if (dst && sDist > go) parts.push(...runs(arc(img, dir.clone().negate(), side, sDist, half, 60)).map(p => [p, 1]));   // the echo, growing back from the surface
+        const outK = sDist <= goM ? 1 : clamp(1 - (sDist - goM) / 3);
+        const parts = outK > 0 ? runs(arc(src, axO, sideO, Math.max(.4, sDist), half, 60)).map(p => [p, outK]) : [];
+        if (dst && sDist > goM - 2) parts.push(...runs(arc(img, axR, sideR, sDist, half, 60)).map(p => [p, 1]));   // the echo, heading for the receiver
         for (const [pts, k] of parts) { if (pts.length < 2) continue;
           const l = getArc(SC, used++); setPts(l, pts.flatMap(q => [q.x, q.y, q.z])); l.material.color.copy(color); l.material.opacity = clamp(fade * k); l.visible = true; }
       }

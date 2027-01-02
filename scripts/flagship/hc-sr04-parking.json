@@ -302,7 +302,8 @@
       "from": "tx",
       "to": "rx",
       "n": 6,
-      "arrive": "b6+1.6"
+      "arrive": "b6+1.6",
+      "spread": 18
      }
     },
     {
